@@ -307,6 +307,9 @@ button:active{transform:translateY(1px)}
 .chip input:checked+span{background:var(--accBg);border-color:var(--acc);color:var(--acc)}
 .chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 .r4 .kw{width:88px;height:50px}
+.ghh{font-size:12px;color:var(--mut);align-self:center}
+.kw.gw:before{background:light-dark(#fde7c2,#4a3a1c)}.kw.gw small{color:#b45309;font-size:16px}
+.kw.gw button[aria-pressed=true]:after{background:#f59e0b;height:5px}.kw.gw .l[aria-pressed=true]:after,.kw.gw .r[aria-pressed=true]:after{background:#f59e0b;width:5px;height:auto}
 .r3{margin-top:10px}
 @media(max-width:600px){.r2.pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px}}
 /* Ergebnis */
@@ -346,7 +349,7 @@ button:active{transform:translateY(1px)}
 const KEY='zuschnitt-v1';
 /* ---------- Sprachen ---------- */
 const D={
-en:{'Gehrung':'Miter','Gleiche Platten stapeln':'Stack identical sheets','Kantenarten':'Edge types','+ Kantenart':'+ Edge type','Kantendicke vom Zuschnitt abziehen':'Subtract edge thickness from cut size','Tippe bei einem Teil mehrmals auf eine Seite: keine Kante → 1. Kantenart → 2. Kantenart → …':'Tap a side of a part repeatedly: no edge → 1st type → 2nd type → …','Kantenart löschen':'Delete edge type','Dicke':'Thickness','Farbe':'Colour','Kantendicke abgezogen':'edge thickness subtracted','Plattenzuschnitt Optimierer':'Panel Cut Optimizer','Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.':'Enter parts, the plan updates instantly. Guillotine cuts only, like a panel saw, with kerf, trimming and edge banding.',
+en:{'Gehrung':'Miter','Seite für Gehrung antippen':'Tap the mitred side','Gleiche Platten stapeln':'Stack identical sheets','Kantenarten':'Edge types','+ Kantenart':'+ Edge type','Kantendicke vom Zuschnitt abziehen':'Subtract edge thickness from cut size','Tippe bei einem Teil mehrmals auf eine Seite: keine Kante → 1. Kantenart → 2. Kantenart → …':'Tap a side of a part repeatedly: no edge → 1st type → 2nd type → …','Kantenart löschen':'Delete edge type','Dicke':'Thickness','Farbe':'Colour','Kantendicke abgezogen':'edge thickness subtracted','Plattenzuschnitt Optimierer':'Panel Cut Optimizer','Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.':'Enter parts, the plan updates instantly. Guillotine cuts only, like a panel saw, with kerf, trimming and edge banding.',
 'Platten':'Sheets','Verschnitt':'Waste','Teile':'Parts','Kante lfm':'Edge band m','Kosten':'Cost','Einstellungen':'Settings','Projekt':'Project','Laden':'Load','Löschen':'Delete','Speichern':'Save','Als Datei sichern':'Save as file','Datei öffnen':'Open file',
 'Speichert unter dem Namen aus „Auftrag / Kunde“. „Datei öffnen“ nimmt Projekt-Dateien (.json) und Excel-Listen (.csv).':'Saves under the name in “Job / customer”. “Open file” accepts project files (.json) and Excel lists (.csv).',
 'Teile aus Excel einfügen':'Paste parts from Excel','Spalten: Bezeichnung; Länge; Breite; Stück; Drehen (ja/nein); Material; Kante (z. B. L1 L2). Einfach aus Excel kopieren und hier einfügen.':'Columns: name; length; width; qty; rotate (yes/no); material; edge (e.g. L1 L2). Copy from Excel and paste here.',
@@ -372,7 +375,7 @@ en:{'Gehrung':'Miter','Gleiche Platten stapeln':'Stack identical sheets','Kanten
 'Kleinster Streifen, den die Säge noch sauber abschneidet. Schmalere Reste werden vermieden (0 = aus).':'Smallest strip the saw can still cut cleanly. Narrower offcuts are avoided (0 = off).','Wie viel an jeder Plattenkante abgeschnitten wird. Tippe auf die Seiten, die besäumt werden.':'How much is cut off each sheet edge. Tap the sides to be trimmed.',
 'Millimeter (mm)':'Millimetres (mm)','Zentimeter (cm)':'Centimetres (cm)','Zoll (in)':'Inches (in)','pro Blatt':'per sheet','Spalten':'columns','Reihen':'rows','Etikettendrucker':'Label printer','1 pro Seite':'1 per page','z. B.':'e.g.','Etikettenformat':'Label format','Kanten':'Edges','Teil löschen':'Delete part','Platte löschen':'Delete sheet','Teil kopieren':'Copy part',
 'Länge oben':'length top','Länge unten':'length bottom','Breite links':'width left','Breite rechts':'width right','oben':'top','unten':'bottom','links':'left','rechts':'right','Schließen':'Close','SCHNITTLISTE':'CUT LIST','PASST NICHT':'DOES NOT FIT','Zuschnitt Länge':'Cut length','Zuschnitt Breite':'Cut width','Fertig Länge':'Finished length','Fertig Breite':'Finished width','ja':'yes','nein':'no','gedr.':'rot.'},
-bs:{'Gehrung':'Gerung','Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta','+ Kantenart':'+ Vrsta kanta','Kantendicke vom Zuschnitt abziehen':'Oduzmi debljinu kanta od rezne mjere','Tippe bei einem Teil mehrmals auf eine Seite: keine Kante → 1. Kantenart → 2. Kantenart → …':'Dodiruj stranu dijela više puta: bez kanta → 1. vrsta → 2. vrsta → …','Kantenart löschen':'Obriši vrstu kanta','Dicke':'Debljina','Farbe':'Boja','Kantendicke abgezogen':'debljina kanta oduzeta','Plattenzuschnitt Optimierer':'Optimizator rezanja ploča','Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.':'Unesi dijelove, plan se odmah računa. Samo prolazni rezovi kao na formatnoj pili, s listom pile, obrezivanjem i kantovanjem.',
+bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung','Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta','+ Kantenart':'+ Vrsta kanta','Kantendicke vom Zuschnitt abziehen':'Oduzmi debljinu kanta od rezne mjere','Tippe bei einem Teil mehrmals auf eine Seite: keine Kante → 1. Kantenart → 2. Kantenart → …':'Dodiruj stranu dijela više puta: bez kanta → 1. vrsta → 2. vrsta → …','Kantenart löschen':'Obriši vrstu kanta','Dicke':'Debljina','Farbe':'Boja','Kantendicke abgezogen':'debljina kanta oduzeta','Plattenzuschnitt Optimierer':'Optimizator rezanja ploča','Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.':'Unesi dijelove, plan se odmah računa. Samo prolazni rezovi kao na formatnoj pili, s listom pile, obrezivanjem i kantovanjem.',
 'Platten':'Ploče','Verschnitt':'Otpad','Teile':'Dijelovi','Kante lfm':'Kant m','Kosten':'Trošak','Einstellungen':'Postavke','Projekt':'Projekt','Laden':'Učitaj','Löschen':'Obriši','Speichern':'Spremi','Als Datei sichern':'Spremi kao datoteku','Datei öffnen':'Otvori datoteku',
 'Speichert unter dem Namen aus „Auftrag / Kunde“. „Datei öffnen“ nimmt Projekt-Dateien (.json) und Excel-Listen (.csv).':'Sprema pod imenom iz „Nalog / kupac“. „Otvori datoteku“ prima projektne datoteke (.json) i Excel liste (.csv).',
 'Teile aus Excel einfügen':'Zalijepi dijelove iz Excela','Spalten: Bezeichnung; Länge; Breite; Stück; Drehen (ja/nein); Material; Kante (z. B. L1 L2). Einfach aus Excel kopieren und hier einfügen.':'Kolone: naziv; dužina; širina; kom; okretanje (da/ne); materijal; kant (npr. L1 L2). Kopiraj iz Excela i zalijepi ovdje.',
@@ -472,7 +475,8 @@ const etCol=t=>(ET()[t-1]&&ET()[t-1].c)||'#e6007e';
 const etThick=t=>t>0&&ET()[t-1]?Math.max(0,num(ET()[t-1].d)):0;
 const kUsed=k=>{const m=new Map();(k||[]).forEach((v,j)=>{if(v){if(!m.has(v))m.set(v,[]);m.get(v).push(EN[j])}});return[...m.entries()].sort((a,b)=>a[0]-b[0])};
 const kTxt=k=>kUsed(k).map(([t,a])=>(ET().length>1?etName(t)+': ':'')+a.join(' ')).join(' · ');
-const kgTxt=(k,g)=>[kTxt(k),g?'∠ '+T('Gehrung'):''].filter(Boolean).join(' · ');
+const gSides=a=>(Array.isArray(a)?a:[]).map((v,j)=>v?EN[j]:'').filter(Boolean);
+const kgTxt=(k,g,a)=>[kTxt(k),g?('∠ '+T('Gehrung')+(gSides(a).length?' '+gSides(a).join(' '):'')):''].filter(Boolean).join(' · ');
 const kShort=k=>kUsed(k).map(([t,a])=>(ET().length>1?t+':':'')+a.join(' ')).join(' ');
 const standalone=(()=>{try{return window.top===window.self}catch(e){return false}})();
 
@@ -491,7 +495,7 @@ const sNum=v=>{if(v===''||v==null)return'';if(typeof v==='number')return isFinit
 const sBit=v=>v?1:0,sEnum=(v,a,d)=>a.includes(v)?v:d;
 function sanitize(o){
  o.parts=o.parts.filter(p=>p&&typeof p==='object').slice(0,5000).map(p=>{const q={n:sStr(p.n),l:sNum(p.l),b:sNum(p.b),q:sNum(p.q),r:sBit(p.r),k:(Array.isArray(p.k)?p.k:[0,0,0,0]).slice(0,4).map(v=>Math.max(0,Math.min(99,Math.floor(+v)||0)))};
-  while(q.k.length<4)q.k.push(0);if(p.m!=null)q.m=sStr(p.m);if(p.off)q.off=1;return q});
+  while(q.k.length<4)q.k.push(0);if(p.m!=null)q.m=sStr(p.m);if(p.off)q.off=1;if(p.gh){q.gh=1;q.ga=(Array.isArray(p.ga)?p.ga:[0,0,0,0]).slice(0,4).map(v=>v?1:0);while(q.ga.length<4)q.ga.push(0)}return q});
  o.stock=o.stock.filter(p=>p&&typeof p==='object').slice(0,500).map(p=>({n:sStr(p.n),l:sNum(p.l),b:sNum(p.b),q:sNum(p.q),p:sNum(p.p)}));
  if(Array.isArray(o.etypes))o.etypes=o.etypes.filter(e=>e&&typeof e==='object').slice(0,20).map(e=>({n:sStr(e.n,80),d:sNum(e.d),c:/^#[0-9a-f]{3,8}$/i.test(e.c)?e.c:'#e6007e'}));
  else delete o.etypes;
@@ -610,6 +614,7 @@ function partsHTML(){
   <label class="f"><span>${esc(T('Stk'))}</span><input type="number" inputmode="numeric" data-k="parts" data-i="${i}" data-f="q" value="${esc(o.q)}"></label></div>
  <div class="r4"><div class="tg">${st.oGrain?`<label class="chip"><input type="checkbox" data-k="parts" data-i="${i}" data-f="r" ${o.r?'checked':''}><span>⟲ ${esc(T('drehen'))}</span></label>`:''}<label class="chip"><input type="checkbox" data-k="parts" data-i="${i}" data-f="gh" ${o.gh?'checked':''}><span>∠ ${esc(T('Gehrung'))}</span></label></div>
   ${st.oEdge?`<div class="kw" role="group" aria-label="${esc(T('Kanten'))}">${['t','b','l','r'].map((c,j)=>`<button class="${c}" data-edge="${i}" data-j="${j}" aria-pressed="${o.k[j]?'true':'false'}" style="--ec:${esc(etCol(o.k[j]))}" aria-label="${esc(T('Kante')+' '+T(ENL[j]))}" title="${EN[j]}${o.k[j]?': '+esc(etName(o.k[j])):''}"></button>`).join('')}<small>${o.k.some(v=>v)?esc(T('Kante')):''}</small></div>`:''}
+  ${o.gh?`<div class="kw gw" role="group" aria-label="${esc(T('Gehrung'))}">${['t','b','l','r'].map((c,j)=>`<button class="${c}" data-gedge="${i}" data-j="${j}" aria-pressed="${o.ga&&o.ga[j]?'true':'false'}" aria-label="${esc(T('Gehrung')+' '+T(ENL[j]))}" title="∠ ${EN[j]}"></button>`).join('')}<small>∠</small></div><span class="ghh">${esc(T('Seite für Gehrung antippen'))}</span>`:''}
  </div>${M.length>1&&st.oMat?`<div class="r3"><select data-k="parts" data-i="${i}" data-f="m" aria-label="${esc(T('Material'))}">${M.map(n=>`<option${n===(M.includes(o.m)?o.m:M[0])?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`:''}</div>`).join('');
 }
 function stockHTML(){
@@ -722,7 +727,7 @@ function optimize(){
  st.parts.forEach((p,i)=>{if(p.off)return;const fl=num(p.l),fb=num(p.b),q=Math.floor(num(p.q)),k=st.oEdge?p.k.slice():[0,0,0,0];
   const th=j=>sub?etThick(k[j]):0,l=fl-th(2)-th(3),b=fb-th(0)-th(1),m=st.oMat?(M.includes(p.m)?p.m:M[0]):'*';
   const mn=st.oMat?m:(p.m||mats()[0]);
-  for(let j=0;j<q&&j<2000;j++)if(l>0&&b>0)items.push({n:p.n||(T('Teil')+' '+(i+1)),l,b,fl,fb,r:st.oGrain?!!p.r:true,c:i,k,m,mn,gh:p.gh?1:0})});
+  for(let j=0;j<q&&j<2000;j++)if(l>0&&b>0)items.push({n:p.n||(T('Teil')+' '+(i+1)),l,b,fl,fb,r:st.oGrain?!!p.r:true,c:i,k,m,mn,gh:p.gh?1:0,ga:p.gh&&Array.isArray(p.ga)?p.ga.slice(0,4):[0,0,0,0]})});
  const orders=[(a,b)=>b.l*b.b-a.l*a.b,(a,b)=>Math.max(b.l,b.b)-Math.max(a.l,a.b),(a,b)=>b.l-a.l||b.b-a.b,(a,b)=>b.b-a.b||b.l-a.l,(a,b)=>(b.l+b.b)-(a.l+a.b)];
  const splits=st.first==='laengs'?[0]:st.first==='quer'?[1]:[0,1,2],cutsGoal=st.goal==='cuts';
  items.forEach((x,i)=>x.ix=i);
@@ -873,6 +878,9 @@ function plan(g,V=PV()){
   const e=Math.min(M*0.006,x.w*0.08,x.h*0.08),X1=x.x+e,Y1=x.y+e,X2=x.x+x.w-e,Y2=x.y+x.h-e;
   const top=[X1,Y1,X2,Y1],bot=[X1,Y2,X2,Y2],lef=[X1,Y1,X1,Y2],rig=[X2,Y1,X2,Y2];
   const map=x.rot?[lef,rig,top,bot]:[top,bot,lef,rig];
+  if(x.p.gh)(x.p.ga||[]).forEach((v,j)=>{if(!v)return;const[a,b,c,d]=map[j],t2=Math.min(x.w,x.h)*0.22,sw=M*0.0022,gc='#d97706';const hor=b===d,sg=hor?(b===Y1?1:-1):(a===X1?1:-1);
+   if(hor){P.push({t:'l',x1:a-e,y1:b-sg*e,x2:a-e+t2,y2:b-sg*e+sg*t2,c:gc,sw});P.push({t:'l',x1:c+e,y1:d-sg*e,x2:c+e-t2,y2:d-sg*e+sg*t2,c:gc,sw})}
+   else{P.push({t:'l',x1:a-sg*e,y1:b-e,x2:a-sg*e+sg*t2,y2:b-e+t2,c:gc,sw});P.push({t:'l',x1:c-sg*e,y1:d+e,x2:c-sg*e+sg*t2,y2:d+e-t2,c:gc,sw})}});
   (x.p.k||[]).forEach((v,j)=>{if(v){const[a,b,c,d]=map[j],th=etThick(v);P.push({t:'l',x1:a,y1:b,x2:c,y2:d,c:etCol(v),sw:M*Math.min(0.0062,0.0026+0.0012*th),dash:[M*0.011,M*0.006]})}});
   const vert=x.h>x.w*1.4,L=vert?x.h:x.w,T2=vert?x.w:x.h,dims=dimStr(x.p.l,x.p.b);
   let fs=Math.min(T2*0.24,ts*1.7)*vf;
@@ -950,7 +958,7 @@ function toPDF(doc,pl,ox,oy,k){
 /* ---------- Ausgabe ---------- */
 function groupParts(pl,g){
  const m=new Map(),cnt=g?g.cnt:1;
- for(const x of pl){const k=x.p.n+'|'+x.p.l+'|'+x.p.b+'|'+kgTxt(x.p.k,x.p.gh);const e=m.get(k)||{n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh),q:0,rot:0,ids:[]};e.q+=cnt;e.ids.push(g?gId(g,x):x.id);if(x.rot)e.rot+=cnt;m.set(k,e)}
+ for(const x of pl){const k=x.p.n+'|'+x.p.l+'|'+x.p.b+'|'+kgTxt(x.p.k,x.p.gh,x.p.ga);const e=m.get(k)||{n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh,x.p.ga),q:0,rot:0,ids:[]};e.q+=cnt;e.ids.push(g?gId(g,x):x.id);if(x.rot)e.rot+=cnt;m.set(k,e)}
  return[...m.values()].sort((a,b)=>b.l*b.b-a.l*a.b);
 }
 const FMTS=()=>[
@@ -1062,9 +1070,9 @@ function renderOut(){
 function partList(){
  const ok=new Map();res.sheets.forEach(s=>s.pl.forEach(x=>ok.set(x.p.c,(ok.get(x.p.c)||0)+1)));
  const M=mats();
- return st.parts.map((p,i)=>({n:p.n||(T('Teil')+' '+(i+1)),l:num(p.l),b:num(p.b),q:Math.max(0,Math.floor(num(p.q))),k:kgTxt(st.oEdge?p.k:[0,0,0,0],p.gh),m:M.includes(p.m)?p.m:M[0],g:st.oGrain&&!p.r,ok:ok.get(i)||0})).filter(r=>r.l>0&&r.b>0&&r.q>0);
+ return st.parts.map((p,i)=>({n:p.n||(T('Teil')+' '+(i+1)),l:num(p.l),b:num(p.b),q:Math.max(0,Math.floor(num(p.q))),k:kgTxt(st.oEdge?p.k:[0,0,0,0],p.gh,p.ga),m:M.includes(p.m)?p.m:M[0],g:st.oGrain&&!p.r,ok:ok.get(i)||0})).filter(r=>r.l>0&&r.b>0&&r.q>0);
 }
-function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
+function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh,x.p.ga),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
 /* Geführter Zuschnitt */
 function gdOpen(){const steps=[];res.G.forEach(g=>g.sh.seq.forEach((n,k)=>steps.push({g,k,n})));if(!steps.length)return;
  gd={steps,i:gd&&gd.steps.length===steps.length?gd.i:0};gdPrev=null;gdDraw(0)}
@@ -1250,7 +1258,7 @@ function makeListPDF(out){
 }
 function labelList(){
  const out=[],job=(st.job||'').trim(),d=new Date().toLocaleDateString(loc());
- res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,mat:sh.S.n,sheet:sh.n,ns:res.sheets.length,grain:!x.p.r,k:kgTxt(x.p.k,x.p.gh),kk:x.p.k,job,d})));
+ res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,mat:sh.S.n,sheet:sh.n,ns:res.sheets.length,grain:!x.p.r,k:kgTxt(x.p.k,x.p.gh,x.p.ga),kk:x.p.k,job,d})));
  return out;
 }
 const qrText=L=>[`${T('Teil')}: ${L.n}`,`${T('Nr')}: ${L.id}`,`${T('Maß')}: ${dimStr(L.fl,L.fb)} ${ul()}`,L.fl!==L.l||L.fb!==L.b?`${T('Zuschnitt')}: ${dimStr(L.l,L.b)} ${ul()}`:'',`${T('Material')}: ${L.mat}`,`${T('Platte')}: ${L.sheet} ${T('von')} ${L.ns}`,
@@ -1381,7 +1389,7 @@ function cutText(){
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v)&&!/^-?\d+([.,]\d+)?$/.test(v))v="'"+v;return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function cutCSV(){
  const rows=[[T('Nr'),T('Teil'),T('Zuschnitt Länge'),T('Zuschnitt Breite'),T('Fertig Länge'),T('Fertig Breite'),T('Kante'),T('Material'),T('Platte'),T('gedreht')]];
- res.sheets.forEach(sh=>sh.pl.forEach(x=>rows.push([x.id,x.p.n,fmt(x.p.l),fmt(x.p.b),fmt(x.p.fl),fmt(x.p.fb),kgTxt(x.p.k,x.p.gh),sh.S.n,sh.n,x.rot?T('ja'):T('nein')])));
+ res.sheets.forEach(sh=>sh.pl.forEach(x=>rows.push([x.id,x.p.n,fmt(x.p.l),fmt(x.p.b),fmt(x.p.fl),fmt(x.p.fb),kgTxt(x.p.k,x.p.gh,x.p.ga),sh.S.n,sh.n,x.rot?T('ja'):T('nein')])));
  res.sheets.forEach(sh=>sh.rests.forEach(r=>rows.push(['',T('Reststück'),fmt(r.w),fmt(r.h),'','','',sh.S.n,sh.n,''])));
  return'\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
 }
@@ -1428,7 +1436,7 @@ const snap=()=>{last=JSON.stringify(st)};
 /* ---------- Ereignisse ---------- */
 document.addEventListener('input',e=>{
  const t=e.target,k=t.dataset.k,val=t.dataset.u&&t.value!==''?num(t.value)*uf():t.value;
- if(k){const o=st[k][+t.dataset.i];if(!o)return;const f=t.dataset.f;o[f]=f==='r'||f==='gh'?(t.checked?1:0):val;refresh();if((k==='stock'&&f==='n')||k==='etypes'){clearTimeout(tmM);tmM=setTimeout(()=>{$('parts').innerHTML=partsHTML()},k==='etypes'?150:600)}}
+ if(k){const o=st[k][+t.dataset.i];if(!o)return;const f=t.dataset.f;o[f]=f==='r'||f==='gh'?(t.checked?1:0):val;if(k==='parts'&&f==='gh'){if(o.gh&&!Array.isArray(o.ga))o.ga=[0,0,0,0];$('parts').innerHTML=partsHTML()}refresh();if((k==='stock'&&f==='n')||k==='etypes'){clearTimeout(tmM);tmM=setTimeout(()=>{$('parts').innerHTML=partsHTML()},k==='etypes'?150:600)}}
  else if(t.id==='kerf'||t.id==='kerf2'){st.kerf=val;const o2=$(t.id==='kerf'?'kerf2':'kerf');if(o2)o2.value=t.value;refresh()}
  else if(t.id==='trim'){st.trim=val;refresh()}
  else if(t.dataset.opt){const k=t.dataset.opt;st[k]=t.checked?1:0;if(k==='oLab'){save();renderOut();return}if(k==='oEdge')$('ecard').hidden=!st.oEdge;if(k!=='oOne')$('parts').innerHTML=partsHTML();refresh()}
@@ -1450,7 +1458,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.id==='run'||t.id==='stl'){compute();return}
- if(t.dataset.swp!==undefined){const p=st.parts[+t.dataset.swp];[p.l,p.b]=[p.b,p.l];p.k=[p.k[2],p.k[3],p.k[0],p.k[1]];drawInputs();refresh();return}
+ if(t.dataset.swp!==undefined){const p=st.parts[+t.dataset.swp];[p.l,p.b]=[p.b,p.l];p.k=[p.k[2],p.k[3],p.k[0],p.k[1]];if(Array.isArray(p.ga))p.ga=[p.ga[2],p.ga[3],p.ga[0],p.ga[1]];drawInputs();refresh();return}
  if(t.id==='onAll'||t.id==='offAll'){st.parts.forEach(p=>p.off=t.id==='offAll'?1:0);drawInputs();refresh();return}
  if(t.dataset.v){const v=t.dataset.v;if(v==='edit'){view.edit=view.edit?0:1;if(res)res.sel=null}else if(v==='zi')view.z=Math.min(4,+(view.z*1.25).toFixed(3));else if(v==='zo')view.z=Math.max(0.5,+(view.z/1.25).toFixed(3));else if(v==='zr')view.z=1;else if(v==='fi')view.f=Math.min(2.4,view.f*1.15);else if(v==='fo')view.f=Math.max(0.5,view.f/1.15);else view[v]=view[v]?0:1;saveView();renderOut();return}
  if(t.dataset.tab!==undefined){ovTab=+t.dataset.tab;renderOut();return}
@@ -1462,6 +1470,7 @@ document.addEventListener('click',e=>{
  if(t.id==='gp'||t.id==='gn'||t.id==='gr'){let dir=1;if(t.id==='gr'){gd.i=0;dir=-1}else if(t.id==='gp'){gd.i=Math.max(0,gd.i-1);dir=-1}else if(gd.i>=gd.steps.length-1){gdClose();gd=null;toast(T('Alle Schnitte erledigt.'));return}else gd.i++;gdDraw(dir);return}
  if(t.id==='lists'){if(libsOk())makeListPDF();return}
  if(t.dataset.ts!==undefined){const j=+t.dataset.ts;st.ts[j]=st.ts[j]?0:1;t.setAttribute('aria-pressed',st.ts[j]?'true':'false');refresh()}
+ else if(t.dataset.gedge!==undefined){const p=st.parts[+t.dataset.gedge],j=+t.dataset.j;if(!Array.isArray(p.ga))p.ga=[0,0,0,0];p.ga[j]=p.ga[j]?0:1;t.setAttribute('aria-pressed',p.ga[j]?'true':'false');refresh()}
  else if(t.dataset.edge!==undefined){const p=st.parts[+t.dataset.edge],j=+t.dataset.j,n=ET().length||1;p.k[j]=(p.k[j]+1)%(n+1);t.setAttribute('aria-pressed',p.k[j]?'true':'false');
   t.style.setProperty('--ec',etCol(p.k[j]));t.title=EN[j]+(p.k[j]?': '+etName(p.k[j]):'');t.parentNode.querySelector('small').textContent=p.k.some(v=>v)?T('Kante'):'';refresh()}
  else if(t.dataset.dele!==undefined){snap();const i=+t.dataset.dele,tt=i+1;st.etypes.splice(i,1);st.parts.forEach(p=>p.k=p.k.map(v=>v===tt?0:v>tt?v-1:v));drawInputs();refresh();toast(T('Zeile gelöscht'),1)}

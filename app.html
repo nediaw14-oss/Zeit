@@ -304,6 +304,8 @@ button{border-radius:10px;transition:background .15s,border-color .15s,transform
 button:active{transform:translateY(1px)}
 .pri{box-shadow:0 1px 2px #1d4ed84d}
 .dng{color:var(--red)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-inline:-4px}.tw .cl{min-width:100%;border-collapse:collapse}.tw .cl td,.tw .cl th{white-space:nowrap}.tw .cl thead th{position:sticky;top:0;background:var(--card)}.tw .cl tbody tr:nth-child(even){background:#8881}
+.ask .msg{padding:16px 20px 4px;margin:0;font-size:16px}.ask .btns{padding:8px 20px 20px;justify-content:flex-end}.ask .btns button{min-width:96px;padding:10px 16px;font-size:16px}.ask .yes{background:var(--red);border-color:var(--red);color:#fff}
 /* Teil-Karte */
 .prt{border-radius:14px;padding:12px;margin-bottom:10px;background:light-dark(#fafbfc,#1c2327);transition:border-color .15s}
 .prt:focus-within{border-color:var(--acc)}
@@ -460,6 +462,7 @@ bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung',
  ['Trag unter „Auftrag / Kunde“ einen Namen ein und tippe auf „Speichern“ – dann liegt das Projekt in deiner Cloud. Schnittplan, Listen und Etiketten mit QR-Code bekommst du nach dem Berechnen als PDF.','Enter a name under “Job / customer” and tap “Save” – the project is then stored in your cloud. After calculating you get the cutting plan, lists and labels with QR code as PDF.','Upiši naziv pod „Nalog / kupac“ i dodirni „Spremi“ – projekt je tada u tvom oblaku. Nakon izračuna dobiješ plan rezanja, liste i etikete s QR kodom kao PDF.'],
  ['Das war’s! Am schnellsten geht dein erster Auftrag mit dem Assistenten – oder du legst direkt selbst los.','That’s it! The quickest way to your first job is the wizard – or just get started yourself.','To je to! Najbrže do prvog naloga ide s čarobnjakom – ili odmah počni sam.']
 ].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+[['Wirklich löschen?','Really delete?','Stvarno obrisati?'],['Neues Projekt anfangen? Alle Teile werden gelöscht.','Start a new project? All parts will be deleted.','Započeti novi projekt? Svi dijelovi će biti obrisani.'],['Alle Teile aus der Liste löschen?','Delete all parts from the list?','Obrisati sve dijelove s liste?'],['Projekt „{n}“ wirklich löschen?','Really delete project “{n}”?','Stvarno obrisati projekt „{n}“?'],['ja','yes','da'],['Kantenanleimung','Edge banding','Kantovanje']].forEach(([de,en,bs])=>{if(!D.en[de])D.en[de]=en;if(!D.bs[de])D.bs[de]=bs});
 [["Teilen", "Share", "Podijeli"],["Schnittplan teilen", "Share cutting plan", "Podijeli plan rezanja"],["Was soll mit?", "What to include?", "Šta poslati?"],["Etiketten mit QR-Code (PDF)", "Labels with QR code (PDF)", "Etikete s QR kodom (PDF)"],["Projektdatei (zum Weiterbearbeiten)", "Project file (for editing)", "Projektna datoteka (za uređivanje)"],["Empfänger (optional)", "Recipient (optional)", "Primalac (opcionalno)"],["Handynummer oder E-Mail", "Mobile number or e-mail", "Broj mobitela ili e-mail"],["Nummer mit Ländervorwahl, z. B. +49 176 …", "Number with country code, e.g. +44 7700 …", "Broj s pozivnim brojem države, npr. +387 61 …"],["Mit Anhängen teilen (WhatsApp, E-Mail …)", "Share with attachments (WhatsApp, e-mail …)", "Podijeli s prilozima (WhatsApp, e-mail …)"],["E-Mail", "E-mail", "E-mail"],["Link kopieren", "Copy link", "Kopiraj link"],["Link kopiert", "Link copied", "Link kopiran"],["Dateien speichern", "Save files", "Spremi datoteke"],["„Mit Anhängen teilen“ hängt die Dateien direkt an. WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten.", "“Share with attachments” attaches the files directly. WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it.", "„Podijeli s prilozima“ direktno prilaže datoteke. WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama."],["WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten. Dateien zum Anhängen bekommst du über „Dateien speichern“.", "WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it. Use “Save files” to get files for attaching.", "WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama. Datoteke za prilaganje dobiješ preko „Spremi datoteke“."],["Kompletter Plan mit Listen und QR-Etiketten", "Complete plan with lists and QR labels", "Kompletan plan s listama i QR etiketama"],["Geteilter Schnittplan geöffnet", "Shared cutting plan opened", "Podijeljeni plan rezanja otvoren"],["Link ist beschädigt oder unvollständig.", "Link is damaged or incomplete.", "Link je oštećen ili nepotpun."]].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
 [["Liste fotografieren","Photograph list","Fotografiši listu"],["Foto aufnehmen","Take photo","Uslikaj"],["Bild wählen","Choose image","Izaberi sliku"],["Text einfügen","Paste text","Zalijepi tekst"],
 ["Foto von einer Stückliste oder einem Zettel machen – die Teile werden erkannt und du kannst sie vor dem Übernehmen prüfen.","Take a photo of a parts list or a note – the parts are recognised and you can check them before adding.","Uslikaj listu dijelova ili papir – dijelovi se prepoznaju i možeš ih provjeriti prije preuzimanja."],
@@ -506,6 +509,7 @@ const etThick=t=>t>0&&ET()[t-1]?Math.max(0,num(ET()[t-1].d)):0;
 const kUsed=k=>{const m=new Map();(k||[]).forEach((v,j)=>{if(v){if(!m.has(v))m.set(v,[]);m.get(v).push(EN[j])}});return[...m.entries()].sort((a,b)=>a[0]-b[0])};
 const kTxt=k=>kUsed(k).map(([t,a])=>(ET().length>1?etName(t)+': ':'')+a.join(' ')).join(' · ');
 const gSides=a=>(Array.isArray(a)?a:[]).map((v,j)=>v?EN[j]:'').filter(Boolean);
+const gTxt=(g,a)=>g?('∠ '+(gSides(a).length?gSides(a).join(' '):T('ja'))):'';
 const kgTxt=(k,g,a)=>[kTxt(k),g?('∠ '+T('Gehrung')+(gSides(a).length?' '+gSides(a).join(' '):'')):''].filter(Boolean).join(' · ');
 const kShort=k=>kUsed(k).map(([t,a])=>(ET().length>1?t+':':'')+a.join(' ')).join(' ');
 const standalone=(()=>{try{return window.top===window.self}catch(e){return false}})();
@@ -1080,10 +1084,10 @@ function renderOut(){
   <div class="pw${view.edit?' ed':''}" style="--z:${view.z}">${toSVG(plan(g,{...view,lab:st.oLab,sel,dn:doneOf(g)}),i,`data-g="${i}"`)}</div>
   ${sh.bad?`<div class="warn" style="margin:10px 0 0">${esc(T('Nicht mit durchgehenden Schnitten machbar – Teile anders anordnen.'))}</div>`:''}
   ${view.edit?`<div class="edb"><p class="note">${esc(T('Bearbeiten: Teil ziehen zum Verschieben, antippen zum Auswählen. ▶ rechnet neu und verwirft Änderungen.'))}</p>${sel!==undefined?`<div class="btns"><button data-ea="rot" data-g="${i}">${esc(T('Drehen'))}</button><button data-ea="del" data-g="${i}">${esc(T('Entfernen'))}</button><button data-ea="none">${esc(T('Abwählen'))}</button></div>`:''}</div>`:''}
-  <table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th>${esc(T('Kante'))}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Nr.'))}</th></tr></thead><tbody>
+  <div class="tw"><table class="cl"><thead><tr><th>${esc(T('Bezeichnung'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th>${esc(T('Kante'))}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Nr.'))}</th></tr></thead><tbody>
   ${groupParts(sh.pl,g).map(e=>`<tr><td>${esc(e.n)}${e.rot?` <small>(${e.rot}× ${esc(T('gedreht'))})</small>`:''}${e.fl!==e.l||e.fb!==e.b?` <small>${esc(T('fertig'))} ${dimStr(e.fl,e.fb)}</small>`:''}</td><td class="n">${fmt(e[c1])}</td><td class="n">${fmt(e[c2])}</td><td>${esc(e.k)||'–'}</td><td class="n">${esc(e.q)}</td><td><small>${esc(e.ids.join(', '))}</small></td></tr>`).join('')}
   ${sh.rests.map(r=>{const v={l:r.w,b:r.h};return`<tr class="rest"><td>${esc(T('Reststück'))}</td><td class="n">${fmt(v[c1])}</td><td class="n">${fmt(v[c2])}</td><td></td><td class="n">${g.cnt}</td><td></td></tr>`}).join('')}
-  </tbody></table></div>`;
+  </tbody></table></div></div>`;
  });
  /* Übersicht */
  const used=new Map();for(const s of sheets){const k=s.S.n+'|'+s.S.l+'|'+s.S.b;if(!used.has(k))used.set(k,{S:s.S,n:0});used.get(k).n++}
@@ -1118,18 +1122,18 @@ function renderOut(){
  if(nr)h+=`<div class="card"><h2>${nr} ${esc(T(nr>1?'Reststücke':'Reststück'))}</h2><p class="note" style="margin-top:0">${esc(T('Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.'))}</p><div class="btns"><button id="r2s">${esc(T('Reste ins Lager übernehmen'))}</button></div></div>`;
  /* Teileliste + Zuschnittliste */
  const PL=partList(),CL=cutList();
- h+=`<details class="card fold" data-fold="tl"${fold.tl?' open':''}><summary><h2>${esc(T('Teileliste'))}</h2><span class="fsub">${PL.reduce((n,r)=>n+r.q,0)} ${esc(T('Teile'))}</span></summary><table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Material'))}</th><th>${esc(T('Maserung'))}</th><th class="n">${esc(T('platziert'))}</th></tr></thead><tbody>
- ${PL.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r[c1])}</td><td class="n">${fmt(r[c2])}</td><td class="n">${r.q}</td><td>${esc(r.k)||'–'}</td><td>${esc(r.m)}</td><td>${r.g?'↔':'–'}</td><td class="n">${r.ok<r.q?`<b style="color:var(--red)">${r.ok}</b>`:r.ok}</td></tr>`).join('')}</tbody></table></details>
- <details class="card fold" data-fold="zl"${fold.zl?' open':''}><summary><h2>${esc(T('Zuschnittliste'))}</h2><span class="fsub">${CL.length} ${esc(T('Teile'))}</span></summary><table class="cl stack"><thead><tr><th>${esc(T('Nr.'))}</th><th>${esc(T('Teil'))}</th><th class="n">${esc(T('Zuschnitt'))}</th><th class="n">${esc(T('fertig'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Platte'))}</th></tr></thead><tbody>
- ${CL.map(r=>`<tr><td><small>${esc(r.id)}</small></td><td>${esc(r.n)}${r.rot?` <small>(${esc(T('gedreht'))})</small>`:''}</td><td class="n">${dimStr(r.l,r.b)}</td><td class="n">${dimStr(r.fl,r.fb)}</td><td>${esc(r.k)||'–'}</td><td>${r.sheet} · ${esc(r.mat)}</td></tr>`).join('')}</tbody></table></details>`;
+ h+=`<details class="card fold" data-fold="tl"${fold.tl?' open':''}><summary><h2>${esc(T('Teileliste'))}</h2><span class="fsub">${PL.reduce((n,r)=>n+r.q,0)} ${esc(T('Teile'))}</span></summary><div class="tw"><table class="cl"><thead><tr><th class="n">${esc(T('Nr.'))}</th><th>${esc(T('Bezeichnung'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Kantenanleimung'))}</th><th>${esc(T('Gehrung'))}</th><th>${esc(T('Material'))}</th><th>${esc(T('Maserung'))}</th><th class="n">${esc(T('platziert'))}</th></tr></thead><tbody>
+ ${PL.map((r,j)=>`<tr><td class="n">${j+1}</td><td>${esc(r.n)}</td><td class="n">${fmt(r[c1])}</td><td class="n">${fmt(r[c2])}</td><td class="n">${r.q}</td><td>${esc(r.kt)||'–'}</td><td>${esc(r.gt)||'–'}</td><td>${esc(r.m)}</td><td>${r.g?'↔':'–'}</td><td class="n">${r.ok<r.q?`<b style="color:var(--red)">${r.ok}</b>`:r.ok}</td></tr>`).join('')}</tbody></table></div></details>
+ <details class="card fold" data-fold="zl"${fold.zl?' open':''}><summary><h2>${esc(T('Zuschnittliste'))}</h2><span class="fsub">${CL.length} ${esc(T('Teile'))}</span></summary><div class="tw"><table class="cl"><thead><tr><th>${esc(T('Nr.'))}</th><th>${esc(T('Bezeichnung'))}</th><th class="n">${esc(T('Zuschnitt'))}</th><th class="n">${esc(T('fertig'))}</th><th>${esc(T('Kantenanleimung'))}</th><th>${esc(T('Gehrung'))}</th><th>${esc(T('Platte'))}</th></tr></thead><tbody>
+ ${CL.map(r=>`<tr><td><small>${esc(r.id)}</small></td><td>${esc(r.n)}${r.rot?` <small>(${esc(T('gedreht'))})</small>`:''}</td><td class="n">${dimStr(r.l,r.b)}</td><td class="n">${dimStr(r.fl,r.fb)}</td><td>${esc(r.kt)||'–'}</td><td>${esc(r.gt)||'–'}</td><td>${r.sheet} · ${esc(r.mat)}</td></tr>`).join('')}</tbody></table></div></details>`;
  o.innerHTML=h;updStale();
 }
 function partList(){
  const ok=new Map();res.sheets.forEach(s=>s.pl.forEach(x=>ok.set(x.p.c,(ok.get(x.p.c)||0)+1)));
  const M=mats();
- return st.parts.map((p,i)=>({n:p.n||(T('Teil')+' '+(i+1)),l:num(p.l),b:num(p.b),q:Math.max(0,Math.floor(num(p.q))),k:kgTxt(st.oEdge?p.k:[0,0,0,0],p.gh,p.ga),m:M.includes(p.m)?p.m:M[0],g:st.oGrain&&!p.r,ok:ok.get(i)||0})).filter(r=>r.l>0&&r.b>0&&r.q>0);
+ return st.parts.map((p,i)=>({n:p.n||(T('Teil')+' '+(i+1)),l:num(p.l),b:num(p.b),q:Math.max(0,Math.floor(num(p.q))),k:kgTxt(st.oEdge?p.k:[0,0,0,0],p.gh,p.ga),kt:kTxt(st.oEdge?p.k:[0,0,0,0]),gt:gTxt(p.gh,p.ga),m:M.includes(p.m)?p.m:M[0],g:st.oGrain&&!p.r,ok:ok.get(i)||0})).filter(r=>r.l>0&&r.b>0&&r.q>0);
 }
-function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh,x.p.ga),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
+function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh,x.p.ga),kt:kTxt(x.p.k),gt:gTxt(x.p.gh,x.p.ga),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
 /* Geführter Zuschnitt */
 function gdOpen(){deepStop();const steps=[];res.G.forEach(g=>g.sh.seq.forEach((n,k)=>steps.push({g,k,n})));if(!steps.length)return;
  gd={steps,i:gd&&gd.steps.length===steps.length?gd.i:0};gdPrev=null;gdDraw(0)}
@@ -1483,6 +1487,12 @@ async function loadCloud(){
 function drawProj(){const P=projs(),ks=Object.keys(P).sort((a,b)=>a.localeCompare(b,'de'));
  $('proj').innerHTML=`<option value="">${esc(ks.length?T('– gespeicherte Projekte ({n}) –',{n:ks.length}):T('– noch keine Projekte gespeichert –'))}</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')}
 function loadState(o){if(!o||!Array.isArray(o.parts)||!Array.isArray(o.stock))return false;snap();st=JSON.parse(JSON.stringify(o));fix();renderAll();save();return true}
+function ask(msg,yes){let ov=$('askov');if(ov)ov.remove();ov=document.createElement('div');ov.id='askov';ov.className='ovl';ov.style.zIndex=40;document.body.appendChild(ov);
+ ov.innerHTML=`<div class="dlg ask" role="alertdialog" aria-modal="true" aria-labelledby="askt" aria-describedby="askm"><div class="dh"><h2 id="askt">${esc(T('Wirklich löschen?'))}</h2></div><p class="msg" id="askm">${esc(msg)}</p><div class="btns"><button type="button" id="askn">${esc(T('Nein'))}</button><button type="button" class="yes" id="asky">${esc(T('Ja'))}</button></div></div>`;
+ const close=()=>{ov.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+ document.addEventListener('keydown',kd,true);
+ ov.addEventListener('click',e=>{e.stopPropagation();if(e.target.id==='asky'){close();yes()}else if(e.target.id==='askn'||e.target===ov)close()});
+ $('askn').focus()}
 function toast(msg,undo){
  $('tmsg').textContent=msg;$('undo').style.display=undo?'':'none';$('toast').style.display='flex';
  clearTimeout(tm);tm=setTimeout(()=>$('toast').style.display='none',4000);
@@ -1537,8 +1547,8 @@ document.addEventListener('click',e=>{
  else if(t.id==='addP'){const p=st.parts[st.parts.length-1];st.parts.push({n:'',l:'',b:'',q:1,r:p?p.r:1,k:[0,0,0,0],m:p?p.m:undefined});drawInputs();refresh();
   const ins=$('parts').querySelectorAll('.nm');ins[ins.length-1]?.focus()}
  else if(t.id==='addS'){st.stock.push({n:'',l:2800,b:2070,q:10,p:''});drawInputs();refresh()}
- else if(t.id==='nproj'){snap();st.parts=[];st.job='';st.done=null;res=null;const pj=$('proj');if(pj)pj.value='';renderAll();save();toast(T('Neues Projekt – alle Teile gelöscht'),1)}
- else if(t.id==='clr'){snap();st.parts=[];drawInputs();refresh();toast(T('Liste geleert'),1)}
+ else if(t.id==='nproj'){if(!st.parts.length&&!st.job){toast(T('Neues Projekt – alle Teile gelöscht'));return}ask(T('Neues Projekt anfangen? Alle Teile werden gelöscht.'),()=>{snap();st.parts=[];st.job='';st.done=null;res=null;const pj=$('proj');if(pj)pj.value='';renderAll();save();toast(T('Neues Projekt – alle Teile gelöscht'),1)})}
+ else if(t.id==='clr'){if(!st.parts.length)return;ask(T('Alle Teile aus der Liste löschen?'),()=>{snap();st.parts=[];drawInputs();refresh();toast(T('Liste geleert'),1)})}
  else if(t.id==='demo'){snap();st=demo();renderAll();save();toast(T('Beispiel geladen'),1)}
  else if(t.id==='undo'&&last){st=JSON.parse(last);last=null;fix();renderAll();save();$('toast').style.display='none'}
  else if(t.id==='rAll'||t.id==='rNone'){snap();st.parts.forEach(p=>p.r=t.id==='rAll'?1:0);drawInputs();refresh();toast(T(t.id==='rAll'?'Alle Teile dürfen gedreht werden':'Kein Teil wird gedreht'),1)}
@@ -1556,11 +1566,11 @@ document.addEventListener('click',e=>{
  else if(t.id==='psave'&&cloud){const n=(st.job||'').trim()||('Projekt '+new Date().toLocaleString(loc()));const data=JSON.parse(JSON.stringify(st));
   sb.from('projects').upsert({name:n,data,updated_at:new Date().toISOString()},{onConflict:'user_id,name'}).then(({error})=>{if(error){toast(T('Speichern hat nicht geklappt, bitte nochmal versuchen.'));return}cloud[n]=data;drawProj();$('proj').value=n;toast('☁ '+T('Gespeichert')+': '+n)})}
  else if(t.id==='pdel'&&cloud){const n=$('proj').value;if(!n){toast(T('Erst ein Projekt auswählen'));return}
-  sb.from('projects').delete().eq('name',n).then(({error})=>{if(error){toast(T('Cloud nicht erreichbar'));return}delete cloud[n];drawProj();toast(T('Gelöscht')+': '+n)})}
+  ask(T('Projekt „{n}“ wirklich löschen?',{n}),()=>sb.from('projects').delete().eq('name',n).then(({error})=>{if(error){toast(T('Cloud nicht erreichbar'));return}delete cloud[n];drawProj();toast(T('Gelöscht')+': '+n)}))}
  else if(t.id==='psave'){const n=(st.job||'').trim()||('Projekt '+new Date().toLocaleString(loc()));const P=projs();P[n]=st;
   try{localStorage.setItem(PK,JSON.stringify(P));drawProj();$('proj').value=n;toast(T('Gespeichert')+': '+n)}catch(er){toast(T('Speichern im Browser nicht möglich'))}}
  else if(t.id==='pload'){const n=$('proj').value;if(!n){toast(T('Erst ein Projekt auswählen'));return}if(loadState(projs()[n])){$('proj').value=n;toast(T('Geladen')+': '+n,1)}}
- else if(t.id==='pdel'){const n=$('proj').value;if(!n){toast(T('Erst ein Projekt auswählen'));return}const P=projs();delete P[n];try{localStorage.setItem(PK,JSON.stringify(P))}catch(er){}drawProj();toast(T('Gelöscht')+': '+n)}
+ else if(t.id==='pdel'){const n=$('proj').value;if(!n){toast(T('Erst ein Projekt auswählen'));return}ask(T('Projekt „{n}“ wirklich löschen?',{n}),()=>{const P=projs();delete P[n];try{localStorage.setItem(PK,JSON.stringify(P))}catch(er){}drawProj();toast(T('Gelöscht')+': '+n)})}
  else if(t.id==='pjson'){saveData(fname('Projekt','json'),JSON.stringify(st,null,1))}
  else if(t.id==='r2s'){snap();let n=0;res.sheets.forEach(sh=>sh.rests.forEach(r=>{st.stock.unshift({n:sh.S.n,l:Math.round(r.w),b:Math.round(r.h),q:1,p:''});n++}));drawInputs();refresh();toast(T('{n} Reste im Lager – für den neuen Auftrag „Liste leeren“',{n}),1)}
 });

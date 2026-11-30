@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /verifyforzoho.html
+
+Sitemap: https://schnittwunder.eu/sitemap.xml

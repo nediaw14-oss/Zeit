@@ -141,6 +141,8 @@ button:hover{border-color:var(--mut)}
 .fbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-weight:600;font-size:15px;cursor:pointer}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set .w2{grid-column:1/-1}
+.gs h2{margin-bottom:4px}.gsl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}.gsl li{display:flex;gap:12px;align-items:flex-start}.gsl h3{font-size:18px;margin:2px 0 0}.gsl .note{margin-top:4px}.gsl .btns{margin-top:8px}.gsl input{margin-top:8px;width:100%;max-width:420px}
+.gsn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accBg);color:var(--acc);display:grid;place-items:center;font-weight:700}.gsb{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .note{font-size:14px;color:var(--mut);margin:10px 0 0}
 details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
 textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
@@ -451,6 +453,17 @@ bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung',
  ['Das war’s! Am schnellsten geht dein erster Auftrag mit dem Assistenten – oder du legst direkt selbst los.','That’s it! The quickest way to your first job is the wizard – or just get started yourself.','To je to! Najbrže do prvog naloga ide s čarobnjakom – ili odmah počni sam.']
 ].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
 [["Teilen", "Share", "Podijeli"],["Schnittplan teilen", "Share cutting plan", "Podijeli plan rezanja"],["Was soll mit?", "What to include?", "Šta poslati?"],["Etiketten mit QR-Code (PDF)", "Labels with QR code (PDF)", "Etikete s QR kodom (PDF)"],["Projektdatei (zum Weiterbearbeiten)", "Project file (for editing)", "Projektna datoteka (za uređivanje)"],["Empfänger (optional)", "Recipient (optional)", "Primalac (opcionalno)"],["Handynummer oder E-Mail", "Mobile number or e-mail", "Broj mobitela ili e-mail"],["Nummer mit Ländervorwahl, z. B. +49 176 …", "Number with country code, e.g. +44 7700 …", "Broj s pozivnim brojem države, npr. +387 61 …"],["Mit Anhängen teilen (WhatsApp, E-Mail …)", "Share with attachments (WhatsApp, e-mail …)", "Podijeli s prilozima (WhatsApp, e-mail …)"],["E-Mail", "E-mail", "E-mail"],["Link kopieren", "Copy link", "Kopiraj link"],["Link kopiert", "Link copied", "Link kopiran"],["Dateien speichern", "Save files", "Spremi datoteke"],["„Mit Anhängen teilen“ hängt die Dateien direkt an. WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten.", "“Share with attachments” attaches the files directly. WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it.", "„Podijeli s prilozima“ direktno prilaže datoteke. WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama."],["WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten. Dateien zum Anhängen bekommst du über „Dateien speichern“.", "WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it. Use “Save files” to get files for attaching.", "WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama. Datoteke za prilaganje dobiješ preko „Spremi datoteke“."],["Kompletter Plan mit Listen und QR-Etiketten", "Complete plan with lists and QR labels", "Kompletan plan s listama i QR etiketama"],["Geteilter Schnittplan geöffnet", "Shared cutting plan opened", "Podijeljeni plan rezanja otvoren"],["Link ist beschädigt oder unvollständig.", "Link is damaged or incomplete.", "Link je oštećen ili nepotpun."]].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+[["Willkommen! Dein erstes Projekt","Welcome! Your first project","Dobrodošao! Tvoj prvi projekt"],["Neues Projekt starten","Start a new project","Započni novi projekt"],
+["Du hast noch keine Projekte und noch keine Listen. So kommst du in wenigen Schritten zum ersten Schnittplan:","You have no projects and no lists yet. Here is how to get your first cutting plan in a few steps:","Još nemaš projekata ni lista. Ovako u nekoliko koraka dolaziš do prvog plana rezanja:"],
+["Die Teileliste ist leer. So legst du ein neues Projekt an:","The parts list is empty. Here is how to set up a new project:","Lista dijelova je prazna. Ovako praviš novi projekt:"],
+["Projektname vergeben","Name your project","Daj ime projektu"],["Projektname","Project name","Ime projekta"],
+["Zum Beispiel Kunde und Möbel. Der Name steht auf Plan und Etiketten, und unter diesem Namen wird das Projekt gespeichert.","For example customer and piece of furniture. The name appears on the plan and labels, and the project is saved under it.","Na primjer kupac i komad namještaja. Ime stoji na planu i etiketama, i pod tim imenom se projekt sprema."],
+["Platten prüfen","Check your sheets","Provjeri ploče"],["Unter „Optionen“ → „Platten auf Lager“ Plattenmaß und Material eintragen. Gleicher Materialname = gleiches Material.","In “Options” → “Sheets in stock” enter sheet size and material. Same material name = same material.","U „Opcije“ → „Ploče na stanju“ unesi mjeru ploče i materijal. Isto ime materijala = isti materijal."],
+["Platten öffnen","Open sheets","Otvori ploče"],["Erste Teile hinzufügen","Add your first parts","Dodaj prve dijelove"],
+["Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal.","Tap “+ Part” and enter length, width and quantity. Length = grain direction. “+ Carcass” creates a whole cabinet at once.","Dodirni „+ Dio“ i unesi dužinu, širinu i količinu. Dužina = smjer godova. „+ Korpus“ pravi cijeli ormar odjednom."],
+["Beispiel laden","Load example","Učitaj primjer"],["Berechnen","Calculate","Izračunaj"],["Tippe auf ▶ – der Schnittplan erscheint hier.","Tap ▶ – the cutting plan appears here.","Dodirni ▶ – plan rezanja se pojavljuje ovdje."],
+["In „Optionen“ → „Projekt“ auf „Speichern“ tippen. Mit Konto liegt das Projekt in der Cloud und ist auf jedem Gerät da.","In “Options” → “Project” tap “Save”. With an account the project is stored in the cloud and available on every device.","U „Opcije“ → „Projekt“ dodirni „Spremi“. S računom je projekt u oblaku i dostupan na svakom uređaju."]
+].forEach(([de,en,bs])=>{if(!D.en[de])D.en[de]=en;if(!D.bs[de])D.bs[de]=bs});
 
 let cfg={lang:'de',unit:'mm',ord:'lb',dec:1,stack:'yes'};
 let view={z:1,f:1,col:1,dim:1,num:1,tr:0};
@@ -990,6 +1003,28 @@ function setKPI(){
  $('kTe').textContent=has?sh.reduce((s,x)=>s+x.pl.length,0):'–';$('kKa').textContent=has&&st.oEdge?pct(res.kl):'–';
  $('kCoW').hidden=!(has&&res.cost>0);$('kCo').textContent=has?res.cost.toLocaleString(loc(),{style:'currency',currency:'EUR'}):'';
 }
+/* Erste Schritte: wird gezeigt, solange noch keine Teile in der Liste sind */
+function startHTML(){
+ let np=true;try{np=!Object.keys(projs()).length}catch(e){}
+ const st_=(n,ttl,txt,extra)=>`<li><span class="gsn">${n}</span><div><h3>${esc(T(ttl))}</h3><p class="note">${esc(T(txt))}</p>${extra||''}</div></li>`;
+ return`<div class="card gs"><h2>${esc(T(np?'Willkommen! Dein erstes Projekt':'Neues Projekt starten'))}</h2>
+ <p class="note">${esc(T(np?'Du hast noch keine Projekte und noch keine Listen. So kommst du in wenigen Schritten zum ersten Schnittplan:':'Die Teileliste ist leer. So legst du ein neues Projekt an:'))}</p>
+ <ol class="gsl">
+ ${st_(1,'Projektname vergeben','Zum Beispiel Kunde und Möbel. Der Name steht auf Plan und Etiketten, und unter diesem Namen wird das Projekt gespeichert.',`<input type="text" id="gsJob" placeholder="${esc(T('z. B. Küche Huber'))}" value="${esc(st.job||'')}" aria-label="${esc(T('Projektname'))}">`)}
+ ${st_(2,'Platten prüfen','Unter „Optionen“ → „Platten auf Lager“ Plattenmaß und Material eintragen. Gleicher Materialname = gleiches Material.',`<div class="btns"><button type="button" data-gs="stock">${esc(T('Platten öffnen'))}</button></div>`)}
+ ${st_(3,'Erste Teile hinzufügen','Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal.',`<div class="btns"><button type="button" class="pri" data-gs="addP">${esc(T('+ Teil'))}</button><button type="button" data-gs="kopen">${esc(T('+ Korpus'))}</button><button type="button" data-gs="demo">${esc(T('Beispiel laden'))}</button></div>`)}
+ ${st_(4,'Berechnen','Tippe auf ▶ – der Schnittplan erscheint hier.')}
+ ${st_(5,'Speichern','In „Optionen“ → „Projekt“ auf „Speichern“ tippen. Mit Konto liegt das Projekt in der Cloud und ist auf jedem Gerät da.')}
+ </ol>
+ <div class="btns gsb"><button type="button" class="pri" data-gs="wiz">${esc(T('Mit dem Assistenten starten'))}</button><button type="button" data-gs="tour">${esc(T('Kurze Tour'))}</button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;const a=b.dataset.gs;
+ if(a==='wiz'){wizOpen();return}
+ if(a==='tour'){tourOpen();return}
+ const tgt=a==='stock'?$('stock'):$(a);
+ if(mob())sideSet(true);
+ if(a==='stock'){tgt?.scrollIntoView({block:'center',behavior:'smooth'});tgt?.querySelector('input')?.focus({preventScroll:true});return}
+ tgt?.click();
+ if(a==='addP'){const L=$('parts')?.querySelectorAll('input');const f=L&&L[0];if(f){f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}}});
 function tbHTML(){
  const b=(id,ic,lab,pr,dis)=>`<button data-v="${id}" aria-label="${esc(T(lab))}" title="${esc(T(lab))}"${pr!==undefined?` aria-pressed="${pr?'true':'false'}"`:''}${dis?' disabled':''}>${ic}</button>`;
  return`<div class="tb" role="toolbar" aria-label="${esc(T('Schnittplan'))}">${b('edit',ico(view.edit?'unlock':'lock'),'Bearbeiten',!!view.edit)}<i class="sep"></i>
@@ -1002,6 +1037,7 @@ const fold={sf:false,tl:false,zl:false};
 function renderOut(){
  const o=$('out');if(!o)return;
  if(!o.dataset.fold){o.dataset.fold=1;o.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.fold;if(k)fold[k]=ev.target.open},true)}
+ if(!res&&!st.parts.length){o.innerHTML=tbHTML()+startHTML();setKPI();updStale();return}
  if(!res){o.innerHTML=tbHTML()+`<div class="card"><h2>${esc(T('Schnittplan'))}</h2><p class="note">${esc(T('Erst auf ▶ tippen, dann wird der Schnittplan berechnet.'))}</p></div>`;setKPI();updStale();return}
  const{sheets,un,items}=res;
  const klT=new Map();for(const p of items)p.k.forEach((v,j)=>{if(v)klT.set(v,(klT.get(v)||0)+(j<2?p.fl:p.fb)/1000)});
@@ -1011,7 +1047,7 @@ function renderOut(){
  const trA=sheets.reduce((s,x)=>{const U=usable(x);return s+x.S.l*x.S.b-U.w*U.h},0);
  Object.assign(res,{kl,cost,waste:sa?(1-pa/sa)*100:0});
  setKPI();
- if(!items.length){o.innerHTML=tbHTML()+`<div class="card"><h2>${esc(T('Noch nichts zu schneiden'))}</h2><p class="note">${esc(T('Trag links deine Teile mit Länge, Breite und Stückzahl ein.'))}</p></div>`;updStale();return}
+ if(!items.length){o.innerHTML=tbHTML()+(st.parts.length?`<div class="card"><h2>${esc(T('Noch nichts zu schneiden'))}</h2><p class="note">${esc(T('Trag links deine Teile mit Länge, Breite und Stückzahl ein.'))}</p></div>`:startHTML());updStale();return}
  const G=res.G=groups(),[c1,c2]=colsLB(),hd={l:T('Länge'),b:T('Breite')};
  let h=tbHTML();
  if(un.length){const m=new Map();un.forEach(p=>{const k=p.c+'|'+p.l+'|'+p.b;const e=m.get(k)||{p,q:0,k};e.q++;m.set(k,e)});
@@ -1421,7 +1457,7 @@ async function loadCloud(){
  cloud={};for(const r of data)cloud[r.name]=r.data;
  const L=localP(),up=Object.keys(L).filter(n=>!(n in cloud)).map(n=>({name:n,data:L[n]}));
  if(up.length){const{error:e2}=await sb.from('projects').upsert(up,{onConflict:'user_id,name'});if(!e2){up.forEach(r=>cloud[r.name]=r.data);toast(T('{n} lokale Projekte in die Cloud übernommen',{n:up.length}))}}
- drawProj();
+ drawProj();if(!st.parts.length)renderOut();
 }
 function drawProj(){const P=projs(),ks=Object.keys(P).sort((a,b)=>a.localeCompare(b,'de'));
  $('proj').innerHTML=`<option value="">${esc(ks.length?T('– gespeicherte Projekte ({n}) –',{n:ks.length}):T('– noch keine Projekte gespeichert –'))}</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('')}
@@ -1440,7 +1476,7 @@ document.addEventListener('input',e=>{
  else if(t.id==='kerf'||t.id==='kerf2'){st.kerf=val;const o2=$(t.id==='kerf'?'kerf2':'kerf');if(o2)o2.value=t.value;refresh()}
  else if(t.id==='trim'){st.trim=val;refresh()}
  else if(t.dataset.opt){const k=t.dataset.opt;st[k]=t.checked?1:0;if(k==='oLab'){save();renderOut();return}if(k==='oEdge')$('ecard').hidden=!st.oEdge;if(k!=='oOne')$('parts').innerHTML=partsHTML();refresh()}
- else if(t.id==='job'){st.job=t.value;save()}
+ else if(t.id==='job'||t.id==='gsJob'){st.job=t.value;const o2=$(t.id==='job'?'gsJob':'job');if(o2)o2.value=t.value;save()}
  else if(t.id==='sub'){st.sub=t.checked?1:0;refresh()}
  else if(t.dataset.o){st[t.dataset.o]=val;refresh()}
  else if(t.dataset.c){const c=t.dataset.c;cfg[c]=t.value;saveCfg();if(c==='lang'||c==='unit'||c==='ord'){const x=document.querySelector('.nin')?.scrollLeft||0;renderAll();const n=document.querySelector('.nin');if(n)n.scrollLeft=x;document.querySelector(`[data-c="${c}"]`)?.focus()}else renderOut()}

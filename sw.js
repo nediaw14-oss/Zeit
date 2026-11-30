@@ -40,7 +40,6 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (/supabase\.co$/.test(u.hostname)) return; // Login & Cloud nie cachen
   const same = u.origin === self.location.origin;
-  if (same && u.pathname.startsWith('/zeiterfassung/')) return; // eigene App, nicht cachen
   if (!same && u.hostname !== 'cdn.jsdelivr.net') return;
 
   if (r.mode === 'navigate' || (same && /\.html?$|\/$/.test(u.pathname))) {

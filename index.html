@@ -79,6 +79,13 @@ section{padding:88px 0}
 .list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff17;font-size:15px}
 .list li:before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:3px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
 .end{text-align:center}.end h2{font-size:clamp(28px,3.6vw,42px)}.end p{color:var(--mut);margin:12px auto 28px;max-width:48ch}
+.faq{max-width:780px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--mut);font-size:15px;max-width:66ch}
 footer{background:var(--navy2);color:#8fa0b8;font-size:13px;padding:28px 0 96px}
 footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer b{color:#e8edf5;font-weight:600}
 /* 3D-Bühne */
@@ -120,11 +127,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwee
  <div>
   <span class="tag">SchnittWundeR · Zuschnitt-Optimierer für Plattenwerkstoffe</span>
   <h1>Professionelle Zuschnittplanung für Plattenwerkstoffe. <em>2 Monate kostenlos.</em></h1>
-  <p>Teile eintragen, ▶ drücken – fertig ist der Plan mit Maßketten, Schnittfolge und Etiketten. Nur durchgehende Schnitte, so wie an der Formatkreissäge.</p>
+  <p>Teile eintragen, ▶ drücken – fertig ist der Schnittplan mit Maßen und Etiketten.</p>
   <div class="cta"><a class="btn pri" href="login.html?neu=1">Kostenlos starten</a><a class="btn gh" href="app.html?demo=1">Ohne Anmeldung ausprobieren</a></div>
-  <p class="have" style="margin-bottom:6px"><b>Bis 31. Januar 2027 komplett kostenlos.</b> Danach wird SchnittWundeR kostenpflichtig (kleines Monatsabo). Du wirst vorher informiert – nichts verlängert sich automatisch.</p>
   <p class="have">Schon ein Konto? <a href="login.html">Anmelden</a></p>
-  <div class="facts"><div><b>0 €</b><span>bis 31.01.2027, ohne Limit</span></div><div><b>3</b><span>Sprachen: DE · EN · BS</span></div><div><b>Cloud</b><span>Projekte auf Handy und PC</span></div></div>
+  <div class="facts"><div><b>0 €</b><span>bis 31.01.2027, ohne Limit</span></div><div><b>∞</b><span>Platten und Teile</span></div><div><b>Cloud</b><span>Projekte auf Handy und PC</span></div></div>
  </div>
  <div class="stage" id="stage" role="img" aria-label="Schnittplan: Eine Spanplatte wird Schnitt für Schnitt zugeschnitten, danach heben sich die fertigen Teile ab">
   <div class="sheet">
@@ -165,44 +171,58 @@ footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwee
 </div></div>
 
 <section><div class="w">
- <div class="sh"><h2>Alles drin, was die Pro-Programme können.</h2><p>Ohne Abo und ohne Limit bei Platten oder Teilen. Gemacht von einem Schreiner für die Werkstatt.</p></div>
+ <div class="sh"><h2>Alles drin, was die Pro-Programme können.</h2><p>Von einem Schreiner für die Werkstatt.</p></div>
  <div class="grid">
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="4" y="8" width="36" height="28" rx="2"/><path d="M18 8v28M18 22h22M30 22v14"/></svg><h3>Wenig Verschnitt</h3><p>Guillotine-Optimierung mit Sägeblatt, Randbeschnitt und Mindest-Besäummaß. Gleiche Platten werden gestapelt.</p></div>
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke-width="4"><rect x="8" y="12" width="28" height="20" rx="1" stroke="#1d4ed8" stroke-width="3"/><path d="M8 12h28" stroke="#1d4ed8" stroke-dasharray="5 3"/><path d="M8 32h28" stroke="#1d4ed8" stroke-dasharray="5 3"/></svg><h3>Kanten & Maserung</h3><p>Mehrere Kantenarten mit Dicke und Farbe, Abzug vom Zuschnitt, Laufmeter. Maserung pro Teil festlegen.</p></div>
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="4" y="9" width="36" height="26" rx="3"/><path d="M9 14h9v9H9zM23 15h12M23 21h9M9 29h26" /></svg><h3>Etiketten mit QR</h3><p>Ein Etikett pro Teil mit QR-Code, Maß, Material und Kanten-Skizze. A4-Bögen oder Etikettendrucker.</p></div>
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><circle cx="22" cy="22" r="17"/><path d="M18 14l12 8-12 8z" fill="#1d4ed8"/></svg><h3>Geführter Zuschnitt</h3><p>Schnitt für Schnitt an der Säge: welches Stück, wo schneiden, was rauskommt. Rot im Plan markiert.</p></div>
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="5" y="5" width="34" height="34" rx="2"/><rect x="11" y="11" width="13" height="10" fill="#c4d4ec"/><path d="M27 28l8 8M35 28v8h-8" stroke="#1d4ed8"/></svg><h3>Plan selbst bearbeiten</h3><p>Teile verschieben, drehen, entfernen oder wieder einsetzen – die Schnittfolge rechnet sich mit.</p></div>
-  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><path d="M13 32h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z"/></svg><h3>Projekte in der Cloud</h3><p>Angemeldet speicherst du Projekte online und öffnest sie im Büro, zu Hause oder an der Säge.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="4" y="8" width="36" height="28" rx="2"/><path d="M18 8v28M18 22h22M30 22v14"/></svg><h3>Wenig Verschnitt</h3><p>Optimiert für durchgehende Schnitte an der Formatkreissäge.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke-width="4"><rect x="8" y="12" width="28" height="20" rx="1" stroke="#1d4ed8" stroke-width="3"/><path d="M8 12h28" stroke="#1d4ed8" stroke-dasharray="5 3"/><path d="M8 32h28" stroke="#1d4ed8" stroke-dasharray="5 3"/></svg><h3>Kanten & Maserung</h3><p>Kanten werden vom Zuschnitt abgezogen, Maserung pro Teil.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="4" y="9" width="36" height="26" rx="3"/><path d="M9 14h9v9H9zM23 15h12M23 21h9M9 29h26" /></svg><h3>Etiketten mit QR</h3><p>Ein Etikett pro Teil mit Maß, Material und Kanten.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><circle cx="22" cy="22" r="17"/><path d="M18 14l12 8-12 8z" fill="#1d4ed8"/></svg><h3>Geführter Zuschnitt</h3><p>Schnitt für Schnitt am Handy direkt an der Säge.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="5" y="5" width="34" height="34" rx="2"/><rect x="11" y="11" width="13" height="10" fill="#c4d4ec"/><path d="M27 28l8 8M35 28v8h-8" stroke="#1d4ed8"/></svg><h3>Plan selbst bearbeiten</h3><p>Teile verschieben oder drehen – die Schnittfolge passt sich an.</p></div>
+  <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><path d="M13 32h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z"/></svg><h3>Projekte in der Cloud</h3><p>Projekte online speichern, auf Handy und PC öffnen.</p></div>
  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
  <div class="sh"><h2>So geht’s</h2></div>
  <div class="steps">
-  <div class="st"><h3>Teile eintragen</h3><p>Bezeichnung, Länge, Breite, Stück – oder die Liste direkt aus Excel einfügen.</p></div>
-  <div class="st"><h3><span class="play">▶</span> drücken</h3><p>Der Plan wird berechnet. Ändert sich etwas, siehst du „Schnittplan veraltet“.</p></div>
-  <div class="st"><h3>Drucken & sägen</h3><p>Schnittplan, Listen und Etiketten als PDF – oder den geführten Zuschnitt auf dem Handy starten.</p></div>
+  <div class="st"><h3>Teile eintragen</h3><p>Name, Länge, Breite, Stück.</p></div>
+  <div class="st"><h3><span class="play">▶</span> drücken</h3><p>Der Plan wird berechnet.</p></div>
+  <div class="st"><h3>Drucken & sägen</h3><p>Als PDF drucken oder am Handy zuschneiden.</p></div>
  </div>
 </div></section>
 
 <section class="dark"><div class="w">
- <div class="sh"><h2>Was du am Ende in der Hand hast</h2><p>Alles aus einem Klick, auf A4 oder direkt am Handy.</p></div>
+ <div class="sh"><h2>Was du am Ende in der Hand hast</h2><p>Alles mit einem Klick.</p></div>
  <ul class="list">
   <li>Schnittplan pro Platte mit Maßketten rundum</li><li>Schnittfolge mit Schnittmaß und Ergebnis</li>
   <li>Teileliste mit Kanten, Material und Maserung</li><li>Zuschnittliste mit Zuschnitt- und Fertigmaß</li>
   <li>Etiketten mit QR-Code und Kanten-Skizze</li><li>Reststücke, die du fürs nächste Mal ins Lager legst</li>
-  <li>Kosten pro Platte und Laufmeter Kante</li><li>Export als CSV für Excel</li>
+  <li>Kosten pro Platte und Laufmeter Kante</li><li>Export für Excel</li>
  </ul>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w">
+ <div class="sh"><h2>Häufige Fragen</h2></div>
+ <div class="faq">
+  <details><summary>Was kostet SchnittWundeR?</summary><p>Bis 31. Januar 2027 ist alles kostenlos und ohne Limit. Danach wird SchnittWundeR kostenpflichtig (kleines Monatsabo). Du wirst vorher informiert – nichts verlängert sich automatisch.</p></details>
+  <details><summary>Welche Schnitte plant das Programm?</summary><p>Nur durchgehende Schnitte (Guillotine), so wie an der Formatkreissäge. Sägeblattstärke, Randbeschnitt und Mindest-Besäummaß werden berücksichtigt, gleiche Platten werden gestapelt.</p></details>
+  <details><summary>Kann ich meine Teileliste aus Excel übernehmen?</summary><p>Ja, die Liste einfach kopieren und einfügen. Umgekehrt kannst du alle Listen als CSV für Excel exportieren.</p></details>
+  <details><summary>Wie funktionieren Kanten und Etiketten?</summary><p>Du legst mehrere Kantenarten mit Dicke und Farbe an; die Dicke wird vom Zuschnitt abgezogen und die Laufmeter werden berechnet. Etiketten gibt es mit QR-Code und Kanten-Skizze – auf A4-Bögen oder für den Etikettendrucker.</p></details>
+  <details><summary>Wie läuft der geführte Zuschnitt?</summary><p>Am Handy siehst du Schnitt für Schnitt, welches Stück du nimmst, wo geschnitten wird und was rauskommt. Der aktuelle Schnitt ist im Plan rot markiert.</p></details>
+  <details><summary>Was passiert, wenn ich nach dem Berechnen etwas ändere?</summary><p>Dann zeigt SchnittWundeR „Schnittplan veraltet“. Einfach nochmal ▶ drücken.</p></details>
+  <details><summary>Gehen meine Projekte ohne Konto verloren?</summary><p>Nein. Ohne Anmeldung werden sie im Browser gespeichert und beim ersten Anmelden automatisch in die Cloud übernommen.</p></details>
+  <details><summary>In welchen Sprachen gibt es SchnittWundeR?</summary><p>Deutsch, Englisch und Bosnisch.</p></details>
+ </div>
 </div></section>
 
 <section class="end"><div class="w">
  <h2>Probier SchnittWundeR mit deinem nächsten Auftrag.</h2>
- <p>Bis 31. Januar 2027 kostenlos, danach kostenpflichtig. Konto in einer Minute angelegt. Deine lokalen Projekte werden beim ersten Anmelden automatisch übernommen.</p>
+ <p>Bis 31.01.2027 kostenlos. Konto in einer Minute angelegt.</p>
  <div class="cta" style="justify-content:center"><a class="btn pri" href="login.html?neu=1">Kostenlos starten</a><a class="btn dk" href="app.html?demo=1">Erst mal ausprobieren</a></div>
 </div></section>
 </main>
 
-<footer><div class="w"><span>SchnittWundeR · Plattenzuschnitt Optimierer</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span><span>coded by <b>Nedi</b> / <b>Claude</b></span></div></footer>
+<footer><div class="w"><span>SchnittWundeR · Plattenzuschnitt Optimierer</span><span><a href="#faq">FAQ</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span><span>coded by <b>Nedi</b> / <b>Claude</b></span></div></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk"}}</script>
 <script type="module">
 /* SchnittWundeR – 3D-Szene im Kopf: Platte wird zugeschnitten, Teile heben sich ab */

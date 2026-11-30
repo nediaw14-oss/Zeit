@@ -86,6 +86,21 @@ section{padding:88px 0}
 .faq summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1;transition:transform .2s}
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq details p{margin:0 0 18px;color:var(--mut);font-size:15px;max-width:66ch}
+/* VS-Vergleich */
+.vs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.vs>div{padding:16px 22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:15px}
+.vs .hd{border-top:0;padding:22px;font:700 20px/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.vs .k{font-weight:600;color:var(--mut);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.vs .us{background:#eef3fd;color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--acc),inset -2px 0 0 var(--acc)}
+.vs .us.hd{background:var(--acc);color:#fff;box-shadow:none}
+.vs .them{color:var(--mut)}.vs .them.hd{color:var(--ink)}
+.vs .us.end{box-shadow:inset 2px 0 0 var(--acc),inset -2px 0 0 var(--acc),inset 0 -2px 0 var(--acc)}
+.vs i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.vs .us i{background:var(--acc)}.vs .them i{background:#e3e8ef}
+.vs i svg{width:12px;height:12px}
+.vs .hd b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;margin-left:auto}
+.vs-note{font-size:13px;color:var(--mut);margin:14px 0 0}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs .k{grid-column:1/-1;padding:14px 16px 0;border-top:1px solid var(--line)}.vs .k+div,.vs .k+div+div{border-top:0;padding:8px 16px 14px;align-items:flex-start;font-size:14px}.vs .hd.k{display:none}.vs .hd{padding:16px;font-size:17px}}
 footer{background:var(--navy2);color:#8fa0b8;font-size:13px;padding:28px 0 96px}
 footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer b{color:#e8edf5;font-weight:600}
 /* 3D-Bühne */
@@ -184,6 +199,21 @@ footer .w{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-betwee
   <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><rect x="5" y="5" width="34" height="34" rx="2"/><rect x="11" y="11" width="13" height="10" fill="#c4d4ec"/><path d="M27 28l8 8M35 28v8h-8" stroke="#1d4ed8"/></svg><h3>Plan selbst bearbeiten</h3><p>Teile verschieben oder drehen – die Schnittfolge passt sich an.</p></div>
   <div class="f"><svg viewBox="0 0 44 44" fill="none" stroke="#1d4ed8" stroke-width="3"><path d="M13 32h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z"/></svg><h3>Projekte in der Cloud</h3><p>Projekte online speichern, auf Handy und PC öffnen.</p></div>
  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="sh"><h2>SchnittWundeR vs. die Konkurrenz</h2><p>Was andere Zuschnitt-Programme oft extra kosten, ist hier einfach dabei.</p></div>
+ <div class="vs">
+  <div class="hd k" aria-hidden="true"></div><div class="hd us">SchnittWundeR</div><div class="hd them">Andere Programme <b aria-hidden="true">VS</b></div>
+  <div class="k">Preis</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>Bis 31.01.2027 kostenlos, ohne Limit</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Volle Funktionen meist nur im Abo</div>
+  <div class="k">Kanten</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>Inklusive – Dicke wird vom Zuschnitt abgezogen</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Oft nur in der Pro-Version</div>
+  <div class="k">Etiketten</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>QR-Etiketten mit Kanten-Skizze inklusive</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Oft nur gegen Aufpreis</div>
+  <div class="k">An der Säge</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>Geführter Zuschnitt Schnitt für Schnitt am Handy</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Meist nur ein Plan zum Ausdrucken</div>
+  <div class="k">Projekte</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>In der Cloud, auf Handy und PC</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Speichern je nach Tarif</div>
+  <div class="k">Sprache</div><div class="us"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>Deutsch, Englisch und Bosnisch</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Häufig nur Englisch</div>
+  <div class="k">Gemacht von</div><div class="us end"><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg></i>Einem Schreiner aus der Werkstatt</div><div class="them"><i><svg viewBox="0 0 12 12" fill="none" stroke="#7d8ea8" stroke-width="2"><path d="M3 3l6 6M9 3l-6 6"/></svg></i>Software-Firmen</div>
+ </div>
+ <p class="vs-note">Allgemeiner Vergleich mit üblichen Zuschnitt-Programmen; Funktionen und Preise anderer Anbieter können sich unterscheiden.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="w">

@@ -812,7 +812,7 @@ function deepStart(){
   mats:D0.mm.map(m=>({stk:m.stk,its:m.its.map(x=>({ix:x.ix,l:x.l,b:x.b,r:x.r})),start:m.best.ord.map(x=>x.ix),cfg:m.best.cfg}))});
 }
 function deepApply(d){
- if(res.edited||isStale()||!d.mats.some(m=>m.better))return;
+ if(gd||$('gov')||res.edited||isStale()||!d.mats.some(m=>m.better))return;
  const before=res.sheets.length,wb=wastePct(res.sheets),sheets=[],un=[];
  d.mats.forEach((m,i)=>{
   const M=res.deep.mm[i];
@@ -1131,7 +1131,7 @@ function partList(){
 }
 function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kgTxt(x.p.k,x.p.gh,x.p.ga),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
 /* Geführter Zuschnitt */
-function gdOpen(){const steps=[];res.G.forEach(g=>g.sh.seq.forEach((n,k)=>steps.push({g,k,n})));if(!steps.length)return;
+function gdOpen(){deepStop();const steps=[];res.G.forEach(g=>g.sh.seq.forEach((n,k)=>steps.push({g,k,n})));if(!steps.length)return;
  gd={steps,i:gd&&gd.steps.length===steps.length?gd.i:0};gdPrev=null;gdDraw(0)}
 function gdDraw(dir=0){let ov=$('gov');if(!ov){ov=document.createElement('div');ov.id='gov';ov.className='ovl';document.body.appendChild(ov)}
  const s=gd.steps[gd.i],g=s.g,n=s.n,K=g.sh.seq.length,last=gd.i===gd.steps.length-1;
@@ -1524,7 +1524,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.ins!==undefined){insertUn(t.dataset.ins);return}
  if(t.id==='gstart'){gdOpen();return}
  if(t.id==='gx'){gdClose();return}
- if(t.id==='gp'||t.id==='gn'||t.id==='gr'){let dir=1;if(t.id==='gr'){gd.i=0;dir=-1}else if(t.id==='gp'){gd.i=Math.max(0,gd.i-1);dir=-1}else if(gd.i>=gd.steps.length-1){gdClose();gd=null;toast(T('Alle Schnitte erledigt.'));return}else gd.i++;gdDraw(dir);return}
+ if(t.id==='gp'||t.id==='gn'||t.id==='gr'){if(!gd){gdClose();return}let dir=1;if(t.id==='gr'){gd.i=0;dir=-1}else if(t.id==='gp'){gd.i=Math.max(0,gd.i-1);dir=-1}else if(gd.i>=gd.steps.length-1){gdClose();gd=null;toast(T('Alle Schnitte erledigt.'));return}else gd.i++;gdDraw(dir);return}
  if(t.id==='lists'){if(libsOk())makeListPDF();return}
  if(t.dataset.ts!==undefined){const j=+t.dataset.ts;st.ts[j]=st.ts[j]?0:1;t.setAttribute('aria-pressed',st.ts[j]?'true':'false');refresh()}
  else if(t.dataset.gedge!==undefined){const p=st.parts[+t.dataset.gedge],j=+t.dataset.j;if(!Array.isArray(p.ga))p.ga=[0,0,0,0];p.ga[j]=p.ga[j]?0:1;t.setAttribute('aria-pressed',p.ga[j]?'true':'false');refresh()}

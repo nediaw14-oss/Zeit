@@ -33,6 +33,7 @@
     if (!document.getElementById('scnc-css')) {
       const st = document.createElement('style'); st.id = 'scnc-css'; st.textContent = css; document.head.appendChild(st);
     }
+    document.querySelectorAll('.scnc-bg').forEach(n => n.remove());
     const s = Object.assign({ machine: 'mach3', thickness: 19 }, C.DEFAULTS, load());
     const machineOpts = Object.entries(C.MACHINES).map(([k, m]) => `<option value="${k}" ${k === s.machine ? 'selected' : ''}>${m.label}</option>`).join('');
     const bg = document.createElement('div');
@@ -91,7 +92,9 @@
       $('scnc-h').textContent = HINTS[m.format];
     };
     $('scnc-m').addEventListener('change', upd); upd();
-    const close = () => bg.remove();
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const close = () => { bg.remove(); document.removeEventListener('keydown', esc, true); };
+    document.addEventListener('keydown', esc, true);
     $('scnc-c').onclick = close;
     bg.addEventListener('click', e => { if (e.target === bg) close(); });
     $('scnc-go').onclick = () => {

@@ -210,6 +210,9 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 .fab:hover{filter:brightness(1.1)}
 .fab.fdel{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 78px);background:#c62828}.fab.fdel svg{width:24px;height:24px;margin-left:0}.fab svg{width:30px;height:30px;margin-left:4px}
 .fab.ffo{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 142px);background:var(--acc,#1d4ed8);box-shadow:0 6px 18px #0005}.fab.ffo svg{width:26px;height:26px;margin-left:0}
+.fab.fpr{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 206px);background:#f1a73a;color:#1a1a1a;box-shadow:0 6px 18px #0005}.fab.fpr svg{width:26px;height:26px;margin-left:0}.fab.fpr[aria-expanded=true]{filter:brightness(.9)}
+.pmenu{position:fixed;right:max(84px,calc(env(safe-area-inset-right) + 84px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);z-index:26;background:var(--card,#fff);color:var(--ink,#111);border-radius:14px;box-shadow:0 14px 40px #0006;padding:8px;width:min(270px,calc(100vw - 110px));display:flex;flex-direction:column;gap:4px;max-height:calc(100dvh - 190px);overflow:auto}
+.pmenu[hidden]{display:none}.pmenu h3{margin:4px 8px 6px;font-size:15px}.pmenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}.pmenu button:hover,.pmenu button:focus-visible{background:#8882}.pmenu button.pri{font-weight:600;background:transparent;box-shadow:none;color:inherit}.pmenu select{margin:2px 4px 0;padding:8px;border-radius:8px;font:inherit;font-size:14px}.pmenu hr{border:0;border-top:1px solid #8884;margin:4px 6px}
 .fab.st:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #f1a73a;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.fab.st:after{animation:pl 1.5s ease-out infinite}@keyframes pl{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.3)}}}
 .pw svg{width:calc(var(--z,1)*100%)}
@@ -332,7 +335,7 @@ button:active{transform:translateY(1px)}
 @media(max-width:520px){.kpi{gap:6px}.kpi span{font-size:10px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi div{padding:6px 8px}}
 
 @page{size:A4 landscape;margin:10mm}
-@media print{#app{display:block!important;height:auto!important}.outc{overflow:visible!important}body{background:#fff;color:#000}header{padding:8px 0;background:#fff;color:#000;border:0;box-shadow:none}header p,.credit,.nav,.side,.sbt,.sbk,.acts-card,.toast,.tb,.fab,.opts,.edb,.ovl{display:none!important}.kpi .big,.kpi .wa .big{color:#000}.kpi span{color:#444}.wrap{display:block;padding:0}.outc{padding:0}.card{box-shadow:none;border:0;padding:0}.sheet{break-after:page;animation:none}.pw svg{min-width:0}.fold>summary:after{display:none}.fold:not([open])>:not(summary){display:block!important}}
+@media print{#app{display:block!important;height:auto!important}.outc{overflow:visible!important}body{background:#fff;color:#000}header{padding:8px 0;background:#fff;color:#000;border:0;box-shadow:none}header p,.credit,.nav,.side,.sbt,.sbk,.acts-card,.toast,.tb,.fab,.pmenu,.opts,.edb,.ovl{display:none!important}.kpi .big,.kpi .wa .big{color:#000}.kpi span{color:#444}.wrap{display:block;padding:0}.outc{padding:0}.card{box-shadow:none;border:0;padding:0}.sheet{break-after:page;animation:none}.pw svg{min-width:0}.fold>summary:after{display:none}.fold:not([open])>:not(summary){display:block!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -614,6 +617,8 @@ function shell(){
 <button class="sbt" id="sopen" aria-controls="side" aria-expanded="${sideOpen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${esc(T('Optionen'))}</button>
 <button class="fab" id="run" aria-label="${esc(T('Schnittplan berechnen'))}" title="${esc(T('Schnittplan berechnen'))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
 <button class="fab ffo" id="fotob" aria-label="${esc(T('Liste fotografieren'))}" title="${esc(T('Liste fotografieren'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+<button class="fab fpr" id="pfab" aria-haspopup="menu" aria-expanded="false" aria-controls="pmenu" aria-label="${esc(T('Drucken & Etiketten'))}" title="${esc(T('Drucken & Etiketten'))}"${res?'':' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg></button>
+<div class="pmenu" id="pmenu" role="menu" hidden></div>
 <button class="fab fdel" id="nproj" aria-label="${esc(T('Neues Projekt – alle Teile löschen'))}" title="${esc(T('Neues Projekt – alle Teile löschen'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
 }
 function optHTML(){
@@ -1050,6 +1055,7 @@ function tbHTML(){
 }
 const fold={sf:false,tl:false,zl:false};
 function renderOut(){
+ pfabUpd();
  const o=$('out');if(!o)return;
  if(!o.dataset.fold){o.dataset.fold=1;o.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.fold;if(k)fold[k]=ev.target.open},true)}
  if(!res&&!st.parts.length){o.innerHTML=tbHTML()+startHTML();setKPI();updStale();return}
@@ -2054,6 +2060,24 @@ document.addEventListener('click',async e=>{const t=e.target;
   snap();if(a==='rep')st.parts=[];st.parts.push(...ps.map(r=>({n:r.n,l:r.l,b:r.b,q:r.q,r:r0,k:r.k,m:m0})));
   flClose();drawInputs();refresh();compute();toast(T('{n} Teile übernommen',{n:ps.length}),1)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FL)flClose()});
+/* Schwebender Druck-Button: ein Klick öffnet Plan, Etiketten, Listen usw. */
+[['Drucken & Etiketten','Print & labels','Štampa i etikete'],['Schnittplan als PDF','Cutting plan PDF','Plan rezanja PDF'],['Etiketten als PDF','Labels PDF','Etikete PDF'],['Listen als PDF','Lists PDF','Liste PDF'],['Etikettenformat','Label format','Format etiketa']
+].forEach(([de,en,bs])=>{if(!D.en[de])D.en[de]=en;if(!D.bs[de])D.bs[de]=bs});
+function pfabUpd(){const b=$('pfab');if(!b)return;b.hidden=!res;if(!res)pmClose()}
+function pmClose(){const m=$('pmenu'),b=$('pfab');if(m)m.hidden=true;if(b)b.setAttribute('aria-expanded','false')}
+function pmOpen(){const m=$('pmenu'),b=$('pfab');if(!m||!res)return;const F=FMTS();
+ const it=(id,ic,lab,pri)=>$(id)?`<button role="menuitem" data-pm="${id}"${pri?' class="pri"':''}><span aria-hidden="true">${ic}</span>${esc(T(lab))}</button>`:'';
+ m.innerHTML=`<h3>${esc(T('Drucken & Etiketten'))}</h3>
+ ${it('plan','📐','Schnittplan als PDF',1)}${it('pdf','🏷️','Etiketten als PDF',1)}
+ <select id="pmfmt" aria-label="${esc(T('Etikettenformat'))}">${F.map((f,k)=>opt(k,fmtSel,f.t)).join('')}</select><hr>
+ ${it('lists','📋','Listen als PDF')}${it('prt','🖨️','Drucken')}${it('share','📤','Teilen')}${it('copy','📄','Schnittliste kopieren')}${it('csvout','📊','Schnittliste als CSV')}${it('cncout','⚙️','CNC-Export')}`;
+ m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus()}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#pfab')){const m=$('pmenu');if(m&&m.hidden)pmOpen();else pmClose();return}
+ const it=t.closest('[data-pm]');if(it){const id=it.dataset.pm;pmClose();const x=$(id);if(x)x.click();return}
+ const m=$('pmenu');if(m&&!m.hidden&&!t.closest('#pmenu'))pmClose()});
+document.addEventListener('change',e=>{if(e.target.id!=='pmfmt')return;fmtSel=+e.target.value;try{localStorage.setItem(KEY+'f2',fmtSel)}catch(er){}const f=$('fmt');if(f)f.value=fmtSel});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('pmenu');if(m&&!m.hidden){pmClose();$('pfab')?.focus()}}});
 }
 </script>
 </body>

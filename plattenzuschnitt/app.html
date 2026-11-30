@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https://otumisjdoxjzfyyuuklj.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https://otumisjdoxjzfyyuuklj.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>SchnittWundeR</title>
 <link rel="stylesheet" href="fonts.css">
@@ -141,6 +141,10 @@ button:hover{border-color:var(--mut)}
 .fbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-weight:600;font-size:15px;cursor:pointer}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set .w2{grid-column:1/-1}
+.flb{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:17px;cursor:pointer}.flh{margin-top:12px}.flh textarea{width:100%;margin-top:8px;font:14px/1.4 ui-monospace,monospace}
+.flimg{display:block;max-width:100%;max-height:140px;margin:14px auto 0;border-radius:10px;border:1px solid var(--line)}.flpg{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}.flpg>div{height:100%;background:var(--acc);transition:width .2s}
+.flr{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr) 36px;gap:6px;align-items:center;margin-top:6px}.flr input{min-width:0;width:100%;padding:8px 6px}.flr input[type=checkbox]{width:22px;height:22px}.flr.off{opacity:.45}.flr>button{padding:0;min-height:36px}.flhd{font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:480px){.flr{grid-template-columns:24px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.6fr) 30px;gap:4px}.flr input{padding:7px 4px;font-size:15px}}
 .gs h2{margin-bottom:4px}.gsl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}.gsl li{display:flex;gap:12px;align-items:flex-start}.gsl h3{font-size:18px;margin:2px 0 0}.gsl .note{margin-top:4px}.gsl .btns{margin-top:8px}.gsl input{margin-top:8px;width:100%;max-width:420px}
 .gsn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accBg);color:var(--acc);display:grid;place-items:center;font-weight:700}.gsb{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .note{font-size:14px;color:var(--mut);margin:10px 0 0}
@@ -205,6 +209,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:#2e7d32;border:0;color:#fff;box-shadow:0 6px 18px #0005;display:grid;place-items:center;z-index:25;padding:0}
 .fab:hover{filter:brightness(1.1)}
 .fab.fdel{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 78px);background:#c62828}.fab.fdel svg{width:24px;height:24px;margin-left:0}.fab svg{width:30px;height:30px;margin-left:4px}
+.fab.ffo{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 142px);background:var(--acc,#1d4ed8);box-shadow:0 6px 18px #0005}.fab.ffo svg{width:26px;height:26px;margin-left:0}
 .fab.st:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #f1a73a;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.fab.st:after{animation:pl 1.5s ease-out infinite}@keyframes pl{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.3)}}}
 .pw svg{width:calc(var(--z,1)*100%)}
@@ -453,6 +458,15 @@ bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung',
  ['Das war’s! Am schnellsten geht dein erster Auftrag mit dem Assistenten – oder du legst direkt selbst los.','That’s it! The quickest way to your first job is the wizard – or just get started yourself.','To je to! Najbrže do prvog naloga ide s čarobnjakom – ili odmah počni sam.']
 ].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
 [["Teilen", "Share", "Podijeli"],["Schnittplan teilen", "Share cutting plan", "Podijeli plan rezanja"],["Was soll mit?", "What to include?", "Šta poslati?"],["Etiketten mit QR-Code (PDF)", "Labels with QR code (PDF)", "Etikete s QR kodom (PDF)"],["Projektdatei (zum Weiterbearbeiten)", "Project file (for editing)", "Projektna datoteka (za uređivanje)"],["Empfänger (optional)", "Recipient (optional)", "Primalac (opcionalno)"],["Handynummer oder E-Mail", "Mobile number or e-mail", "Broj mobitela ili e-mail"],["Nummer mit Ländervorwahl, z. B. +49 176 …", "Number with country code, e.g. +44 7700 …", "Broj s pozivnim brojem države, npr. +387 61 …"],["Mit Anhängen teilen (WhatsApp, E-Mail …)", "Share with attachments (WhatsApp, e-mail …)", "Podijeli s prilozima (WhatsApp, e-mail …)"],["E-Mail", "E-mail", "E-mail"],["Link kopieren", "Copy link", "Kopiraj link"],["Link kopiert", "Link copied", "Link kopiran"],["Dateien speichern", "Save files", "Spremi datoteke"],["„Mit Anhängen teilen“ hängt die Dateien direkt an. WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten.", "“Share with attachments” attaches the files directly. WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it.", "„Podijeli s prilozima“ direktno prilaže datoteke. WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama."],["WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten. Dateien zum Anhängen bekommst du über „Dateien speichern“.", "WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it. Use “Save files” to get files for attaching.", "WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama. Datoteke za prilaganje dobiješ preko „Spremi datoteke“."],["Kompletter Plan mit Listen und QR-Etiketten", "Complete plan with lists and QR labels", "Kompletan plan s listama i QR etiketama"],["Geteilter Schnittplan geöffnet", "Shared cutting plan opened", "Podijeljeni plan rezanja otvoren"],["Link ist beschädigt oder unvollständig.", "Link is damaged or incomplete.", "Link je oštećen ili nepotpun."]].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+[["Liste fotografieren","Photograph list","Fotografiši listu"],["Foto aufnehmen","Take photo","Uslikaj"],["Bild wählen","Choose image","Izaberi sliku"],["Text einfügen","Paste text","Zalijepi tekst"],
+["Foto von einer Stückliste oder einem Zettel machen – die Teile werden erkannt und du kannst sie vor dem Übernehmen prüfen.","Take a photo of a parts list or a note – the parts are recognised and you can check them before adding.","Uslikaj listu dijelova ili papir – dijelovi se prepoznaju i možeš ih provjeriti prije preuzimanja."],
+["Tipp für Handschrift","Tip for handwriting","Savjet za rukopis"],["Gedruckte Listen erkennt die App selbst. Bei Handschrift ist die Texterkennung vom Handy besser: Foto in Google Lens (Android) oder Fotos-App mit „Live Text“ (iPhone) öffnen, Text markieren, kopieren – dann hier „Text einfügen“.","The app reads printed lists itself. For handwriting the phone’s own text recognition is better: open the photo in Google Lens (Android) or the Photos app with “Live Text” (iPhone), select the text, copy it – then tap “Paste text” here.","Štampane liste aplikacija čita sama. Za rukopis je bolje prepoznavanje teksta na telefonu: otvori sliku u Google Lens (Android) ili u Fotografijama s „Live Text“ (iPhone), označi tekst, kopiraj – pa ovdje „Zalijepi tekst“."],
+["Erkannte Teile","Recognised parts","Prepoznati dijelovi"],["Erkannter Text","Recognised text","Prepoznati tekst"],["Neu auslesen","Read again","Pročitaj ponovo"],["übernehmen","use","preuzmi"],
+["Bitte die Maße kurz prüfen – vor allem bei Handschrift. Länge = Maserungsrichtung.","Please check the dimensions – especially for handwriting. Length = grain direction.","Provjeri mjere – posebno kod rukopisa. Dužina = smjer godova."],
+["{n} Teile übernehmen","Add {n} parts","Preuzmi {n} dijelova"],["Keine Teile erkannt – prüf den erkannten Text oder versuch ein schärferes Foto.","No parts recognised – check the recognised text or try a sharper photo.","Nijedan dio nije prepoznat – provjeri prepoznati tekst ili probaj oštriju sliku."],
+["Text wird gelesen …","Reading text …","Čitam tekst …"],["Texterkennung wird geladen …","Loading text recognition …","Učitavam prepoznavanje teksta …"],
+["Texterkennung konnte nicht geladen werden – bitte Internet prüfen.","Text recognition could not be loaded – please check your internet.","Prepoznavanje teksta nije učitano – provjeri internet."],["Bild konnte nicht gelesen werden.","Image could not be read.","Slika se nije mogla pročitati."]
+].forEach(([de,en,bs])=>{if(!D.en[de])D.en[de]=en;if(!D.bs[de])D.bs[de]=bs});
 [["Willkommen! Dein erstes Projekt","Welcome! Your first project","Dobrodošao! Tvoj prvi projekt"],["Neues Projekt starten","Start a new project","Započni novi projekt"],
 ["Du hast noch keine Projekte und noch keine Listen. So kommst du in wenigen Schritten zum ersten Schnittplan:","You have no projects and no lists yet. Here is how to get your first cutting plan in a few steps:","Još nemaš projekata ni lista. Ovako u nekoliko koraka dolaziš do prvog plana rezanja:"],
 ["Die Teileliste ist leer. So legst du ein neues Projekt an:","The parts list is empty. Here is how to set up a new project:","Lista dijelova je prazna. Ovako praviš novi projekt:"],
@@ -460,7 +474,7 @@ bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung',
 ["Zum Beispiel Kunde und Möbel. Der Name steht auf Plan und Etiketten, und unter diesem Namen wird das Projekt gespeichert.","For example customer and piece of furniture. The name appears on the plan and labels, and the project is saved under it.","Na primjer kupac i komad namještaja. Ime stoji na planu i etiketama, i pod tim imenom se projekt sprema."],
 ["Platten prüfen","Check your sheets","Provjeri ploče"],["Unter „Optionen“ → „Platten auf Lager“ Plattenmaß und Material eintragen. Gleicher Materialname = gleiches Material.","In “Options” → “Sheets in stock” enter sheet size and material. Same material name = same material.","U „Opcije“ → „Ploče na stanju“ unesi mjeru ploče i materijal. Isto ime materijala = isti materijal."],
 ["Platten öffnen","Open sheets","Otvori ploče"],["Erste Teile hinzufügen","Add your first parts","Dodaj prve dijelove"],
-["Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal.","Tap “+ Part” and enter length, width and quantity. Length = grain direction. “+ Carcass” creates a whole cabinet at once.","Dodirni „+ Dio“ i unesi dužinu, širinu i količinu. Dužina = smjer godova. „+ Korpus“ pravi cijeli ormar odjednom."],
+["Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal, mit dem Kamera-Knopf liest die App eine fotografierte Liste ein.","Tap “+ Part” and enter length, width and quantity. Length = grain direction. “+ Carcass” creates a whole cabinet at once, the camera button reads a photographed list.","Dodirni „+ Dio“ i unesi dužinu, širinu i količinu. Dužina = smjer godova. „+ Korpus“ pravi cijeli ormar odjednom, dugme kamere čita fotografisanu listu."],
 ["Beispiel laden","Load example","Učitaj primjer"],["Berechnen","Calculate","Izračunaj"],["Tippe auf ▶ – der Schnittplan erscheint hier.","Tap ▶ – the cutting plan appears here.","Dodirni ▶ – plan rezanja se pojavljuje ovdje."],
 ["In „Optionen“ → „Projekt“ auf „Speichern“ tippen. Mit Konto liegt das Projekt in der Cloud und ist auf jedem Gerät da.","In “Options” → “Project” tap “Save”. With an account the project is stored in the cloud and available on every device.","U „Opcije“ → „Projekt“ dodirni „Spremi“. S računom je projekt u oblaku i dostupan na svakom uređaju."]
 ].forEach(([de,en,bs])=>{if(!D.en[de])D.en[de]=en;if(!D.bs[de])D.bs[de]=bs});
@@ -577,7 +591,7 @@ function shell(){
   <div class="btns"><button id="addS">${esc(T('+ Platte'))}</button></div>
   <p class="note">${esc(T('Stk leer lassen = unbegrenzt. Gleicher Materialname = gleiches Material (z. B. ganze Platte und Reststück). Preis optional für die Kostenrechnung.'))}</p></div>
  <div class="card step"><h2>${esc(T('Teile'))}</h2><div id="parts"></div>
-  <div class="btns"><button class="pri" id="addP">${esc(T('+ Teil'))}</button><button id="kopen">${esc(T('+ Korpus'))}</button><button id="demo">${esc(T('Beispiel'))}</button></div>
+  <div class="btns"><button class="pri" id="addP">${esc(T('+ Teil'))}</button><button id="kopen">${esc(T('+ Korpus'))}</button><button id="demo">${esc(T('Beispiel'))}</button><button id="fotos">📷 ${esc(T('Liste fotografieren'))}</button></div>
   <details><summary>${esc(T('Für alle Teile'))}</summary><div class="bulk">
    <select id="bE" aria-label="${esc(T('Kanten'))}"><option value="">${esc(T('Kanten'))} …</option>${opt('all','',T('Alle Seiten'))}${opt('long','',T('Längsseiten'))}${opt('short','',T('Breitseiten'))}${opt('none','',T('Keine Seiten'))}</select>
    <select id="bN" aria-label="${esc(T('Bezeichnung'))}"><option value="">${esc(T('Bezeichnung'))} …</option>${opt('dim','',T('Maße als Bezeichnung'))}${opt('num','',T('Nummeriert'))}${opt('clr','',T('Leeren'))}</select>
@@ -599,6 +613,7 @@ function shell(){
 </aside><div class="sbk${sideOpen?' open':''}" id="sbk"></div><main class="outc"><div id="out"></div></main></div>
 <button class="sbt" id="sopen" aria-controls="side" aria-expanded="${sideOpen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${esc(T('Optionen'))}</button>
 <button class="fab" id="run" aria-label="${esc(T('Schnittplan berechnen'))}" title="${esc(T('Schnittplan berechnen'))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
+<button class="fab ffo" id="fotob" aria-label="${esc(T('Liste fotografieren'))}" title="${esc(T('Liste fotografieren'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <button class="fab fdel" id="nproj" aria-label="${esc(T('Neues Projekt – alle Teile löschen'))}" title="${esc(T('Neues Projekt – alle Teile löschen'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
 }
 function optHTML(){
@@ -1012,7 +1027,7 @@ function startHTML(){
  <ol class="gsl">
  ${st_(1,'Projektname vergeben','Zum Beispiel Kunde und Möbel. Der Name steht auf Plan und Etiketten, und unter diesem Namen wird das Projekt gespeichert.',`<input type="text" id="gsJob" placeholder="${esc(T('z. B. Küche Huber'))}" value="${esc(st.job||'')}" aria-label="${esc(T('Projektname'))}">`)}
  ${st_(2,'Platten prüfen','Unter „Optionen“ → „Platten auf Lager“ Plattenmaß und Material eintragen. Gleicher Materialname = gleiches Material.',`<div class="btns"><button type="button" data-gs="stock">${esc(T('Platten öffnen'))}</button></div>`)}
- ${st_(3,'Erste Teile hinzufügen','Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal.',`<div class="btns"><button type="button" class="pri" data-gs="addP">${esc(T('+ Teil'))}</button><button type="button" data-gs="kopen">${esc(T('+ Korpus'))}</button><button type="button" data-gs="demo">${esc(T('Beispiel laden'))}</button></div>`)}
+ ${st_(3,'Erste Teile hinzufügen','Tippe auf „+ Teil“ und trag Länge, Breite und Stückzahl ein. Länge = Maserungsrichtung. Mit „+ Korpus“ entsteht ein ganzer Schrank auf einmal, mit dem Kamera-Knopf liest die App eine fotografierte Liste ein.',`<div class="btns"><button type="button" class="pri" data-gs="addP">${esc(T('+ Teil'))}</button><button type="button" data-gs="kopen">${esc(T('+ Korpus'))}</button><button type="button" data-gs="demo">${esc(T('Beispiel laden'))}</button><button type="button" data-gs="foto">📷 ${esc(T('Liste fotografieren'))}</button></div>`)}
  ${st_(4,'Berechnen','Tippe auf ▶ – der Schnittplan erscheint hier.')}
  ${st_(5,'Speichern','In „Optionen“ → „Projekt“ auf „Speichern“ tippen. Mit Konto liegt das Projekt in der Cloud und ist auf jedem Gerät da.')}
  </ol>
@@ -1944,6 +1959,101 @@ compute(true);renderAll();importHash();
  else try{if(wAuto()&&!sessionStorage.getItem('sw-wiz')){sessionStorage.setItem('sw-wiz','1');wizOpen()}}catch(e){}
  sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='SIGNED_OUT')location.replace('login.html')});
 })();
+/* ---------- Liste fotografieren: Texterkennung (Tesseract.js, läuft im Browser) + schlauer Text-Leser ---------- */
+const OCR_JS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+let FL=null,ocrW=null,ocrP=null;
+function ocrLib(){if(window.Tesseract)return Promise.resolve();if(ocrP)return ocrP;
+ ocrP=new Promise((ok,no)=>{const s=document.createElement('script');s.src=OCR_JS;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{ocrP=null;no(new Error('lib'))};document.head.appendChild(s)});return ocrP}
+async function ocrWorker(){if(ocrW)return ocrW;await ocrLib();
+ ocrW=await Tesseract.createWorker(['deu','eng'],1,{logger:m=>{if(FL&&m.status){FL.pr=m.progress||0;FL.ps=m.status;flProg()}}});
+ await ocrW.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});return ocrW}
+/* Bild verkleinern, grau machen, Kontrast strecken – hilft der Erkennung */
+function ocrPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const M=2200,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+  const d=x.getImageData(0,0,w,h),p=d.data,hs=new Uint32Array(256);
+  for(let i=0;i<p.length;i+=4){const g=(p[i]*299+p[i+1]*587+p[i+2]*114)/1000|0;p[i]=g;hs[g]++}
+  let lo=0,hi=255,a=0,n=w*h;for(;lo<255&&(a+=hs[lo])<n*.02;lo++);a=0;for(;hi>0&&(a+=hs[hi])<n*.02;hi--);
+  const r=Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4){const v=Math.max(0,Math.min(255,(p[i]-lo)*255/r));p[i]=p[i+1]=p[i+2]=v}
+  x.putImageData(d,0,0);ok(c)};
+ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
+/* Freie Schreibweisen lesen: „Seite 720 x 560 2 Stk“, „2x Boden 564*540“, „720/560 ×2“, Tabellen mit Spalten */
+function parseLoose(txt){
+ const f=uf(),out=[];
+ const fixNum=s=>s.replace(/\b[\dOoIlS|]{2,}([.,]\d+)?\b/g,t=>/\d/.test(t)&&(t.match(/\d/g)||[]).length>=t.replace(/[.,]\d+$/,'').length-1?t.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1').replace(/S/g,'5'):t);
+ for(let ln of String(txt||'').replace(/^﻿/,'').split(/\r?\n/)){
+  ln=fixNum(ln).replace(/(\d),(\d)/g,'$1.$2').replace(/[;\t|]+/g,' ').replace(/\s+/g,' ').trim();
+  if(!ln)continue;
+  let q=0,k=[0,0,0,0];
+  ln=ln.replace(/\b([LB])\s?([12])\b/gi,(m,a,b)=>{k[(a.toUpperCase()==='L'?0:2)+(+b-1)]=1;return' '});
+  ln=ln.replace(/^\s*(?:pos\.?\s*)?\d{1,3}\s*[.)]\s+/i,'');
+  ln=ln.replace(/^(\d{1,3})\s*[x×*]\s+(?=[^\d\s])/i,(m,a)=>{q=+a;return''});
+  ln=ln.replace(/(\d)\s*(?:x|×|\*|\/)\s*(?=\d)/gi,'$1 ').replace(/\b(mm|cm|m)\b/gi,' ');
+  const QW='(?:stk|stück|stck|st|pcs|pc|kom|komada)\\.?';
+  ln=ln.replace(new RegExp('(?:^|\\s)(\\d{1,3})\\s*'+QW+'(?=\\s|$)','i'),(m,a)=>{if(!q)q=+a;return' '});
+  ln=ln.replace(new RegExp('(?:^|\\s)(?:'+QW+'|anzahl|menge|qty)\\s*[:=]?\\s*(\\d{1,3})(?=\\s|$)','i'),(m,a)=>{if(!q)q=+a;return' '});
+  const nums=[...ln.matchAll(/\d+(?:\.\d+)?/g)].map(m=>+m[0]);
+  if(nums.length<2)continue;
+  let d=nums;
+  if(!q&&d.length>=4&&Number.isInteger(d[0])&&d[0]<=999&&d[1]>d[0]&&Number.isInteger(d[d.length-1])&&d[d.length-1]<=500){q=d[d.length-1];d=d.slice(1)}
+  if(!q&&d.length>=3&&Number.isInteger(d[0])&&d[0]<=50&&d[1]>d[0]*2&&d[2]>d[0]*2){q=d[0];d=d.slice(1)}
+  const a1=d[0]*f,a2=d[1]*f;if(!(a1>0&&a2>0))continue;
+  if(!q&&d.length>=3&&Number.isInteger(d[2])&&d[2]>0&&d[2]<=500)q=d[2];
+  let n=ln.replace(/\d+(?:\.\d+)?/g,' ').replace(/[^A-Za-zÄÖÜäöüßČĆŠŽĐčćšžđ0-9 \-+/]/g,' ').replace(/\s+/g,' ').trim();
+  if(n.length<2||/^(x|stk|mm|cm)$/i.test(n))n='';
+  const l=cfg.ord==='lb'?a1:a2,b=cfg.ord==='lb'?a2:a1;
+  out.push({n:n.slice(0,40),l,b,q:Math.max(1,Math.round(q||1)),k,on:1});
+ }
+ return out}
+function flOpen(){FL={rows:[],txt:'',img:'',busy:0,pr:0,ps:'',err:'',src:''};let ov=$('fov');if(!ov){ov=document.createElement('div');ov.id='fov';ov.className='ovl wz';document.body.appendChild(ov)}flDraw()}
+function flClose(){const ov=$('fov');if(ov)ov.remove();if(FL&&FL.img)URL.revokeObjectURL(FL.img);FL=null}
+function flProg(){const b=$('flbar'),s=$('flst');if(b)b.style.width=Math.round((FL.pr||0)*100)+'%';if(s)s.textContent=T(/recogn/.test(FL.ps)?'Text wird gelesen …':'Texterkennung wird geladen …')+' '+Math.round((FL.pr||0)*100)+' %'}
+function flDraw(){const ov=$('fov');if(!ov||!FL)return;const U=ul(),R=FL.rows,on=R.filter(r=>r.on).length;
+ const row=(r,i)=>`<div class="flr${r.on?'':' off'}"><input type="checkbox" data-fc="${i}"${r.on?' checked':''} aria-label="${esc(T('übernehmen'))}">
+  <input type="text" data-ff="n" data-fi="${i}" value="${esc(r.n)}" placeholder="${esc(T('Bezeichnung'))}">
+  <input type="number" inputmode="decimal" step="any" min="0" data-ff="l" data-fi="${i}" value="${esc(inU(r.l))}" aria-label="${esc(T('Länge'))}">
+  <input type="number" inputmode="decimal" step="any" min="0" data-ff="b" data-fi="${i}" value="${esc(inU(r.b))}" aria-label="${esc(T('Breite'))}">
+  <input type="number" inputmode="numeric" step="1" min="1" data-ff="q" data-fi="${i}" value="${esc(r.q)}" aria-label="${esc(T('Stk'))}">
+  <button type="button" data-fd="${i}" aria-label="${esc(T('Löschen'))}">×</button></div>`;
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="flt"><div class="dh"><h2 id="flt">${esc(T('Liste fotografieren'))}</h2><button type="button" data-fl="x" aria-label="${esc(T('Schließen'))}">×</button></div>
+ <div class="wzb">
+ <p class="lead">${esc(T('Foto von einer Stückliste oder einem Zettel machen – die Teile werden erkannt und du kannst sie vor dem Übernehmen prüfen.'))}</p>
+ <div class="wzc c3"><label class="fbtn flb">📷 ${esc(T('Foto aufnehmen'))}<input type="file" accept="image/*" capture="environment" data-fl="img" hidden></label>
+ <label class="fbtn flb">🖼️ ${esc(T('Bild wählen'))}<input type="file" accept="image/*" data-fl="img" hidden></label>
+ <button type="button" data-fl="paste">📋 ${esc(T('Text einfügen'))}</button></div>
+ <details class="flh"><summary>${esc(T('Tipp für Handschrift'))}</summary><p class="note">${esc(T('Gedruckte Listen erkennt die App selbst. Bei Handschrift ist die Texterkennung vom Handy besser: Foto in Google Lens (Android) oder Fotos-App mit „Live Text“ (iPhone) öffnen, Text markieren, kopieren – dann hier „Text einfügen“.'))}</p></details>
+ ${FL.img?`<img class="flimg" src="${esc(FL.img)}" alt="">`:''}
+ ${FL.busy?`<div class="flpg"><div id="flbar" style="width:${Math.round(FL.pr*100)}%"></div></div><p class="note" id="flst" aria-live="polite"></p>`:''}
+ ${FL.err?`<p class="wze" role="alert">${esc(FL.err)}</p>`:''}
+ ${R.length?`<h3>${esc(T('Erkannte Teile'))} (${on}/${R.length})</h3><div class="flr flhd"><span></span><span>${esc(T('Bezeichnung'))}</span><span>${esc(T('Länge'))} ${U}</span><span>${esc(T('Breite'))} ${U}</span><span>${esc(T('Stk'))}</span><span></span></div>${R.map(row).join('')}
+ <p class="note">${esc(T('Bitte die Maße kurz prüfen – vor allem bei Handschrift. Länge = Maserungsrichtung.'))}</p>`:''}
+ ${FL.txt||FL.src==='paste'?`<details class="flh"${FL.src==='paste'&&!R.length?' open':''}><summary>${esc(T('Erkannter Text'))}</summary><textarea id="fltxt" rows="6" placeholder="Seite 720 x 560 2 Stk">${esc(FL.txt)}</textarea><div class="btns"><button type="button" data-fl="reparse">${esc(T('Neu auslesen'))}</button></div></details>`:''}
+ </div>
+ <div class="wzf"><button type="button" data-fl="x">${esc(T('Abbrechen'))}</button><div class="btns"><button type="button" data-fl="rep"${on?'':' disabled'}>${esc(T('Liste ersetzen'))}</button><button type="button" class="pri" data-fl="add"${on?'':' disabled'}>${esc(T('{n} Teile übernehmen',{n:on}))}</button></div></div></div>`;
+ if(FL.busy)flProg()}
+function flSet(txt,src){FL.txt=txt;FL.src=src;FL.rows=parseLoose(txt);FL.err=FL.rows.length?'':T('Keine Teile erkannt – prüf den erkannten Text oder versuch ein schärferes Foto.');flDraw()}
+async function flImg(file){if(!file)return;if(FL.img)URL.revokeObjectURL(FL.img);FL.img=URL.createObjectURL(file);FL.busy=1;FL.pr=0;FL.ps='';FL.err='';FL.rows=[];flDraw();
+ try{const c=await ocrPrep(file),w=await ocrWorker();FL&&(FL.ps='recognizing text');const{data}=await w.recognize(c);if(!FL)return;FL.busy=0;flSet(data.text||'','img')}
+ catch(e){if(!FL)return;FL.busy=0;FL.err=T(e&&e.message==='lib'?'Texterkennung konnte nicht geladen werden – bitte Internet prüfen.':'Bild konnte nicht gelesen werden.');flDraw()}}
+document.addEventListener('change',e=>{const t=e.target;if(!FL||!t.closest('#fov'))return;
+ if(t.dataset.fl==='img'){flImg(t.files&&t.files[0]);t.value=''}
+ else if(t.dataset.fc!=null){FL.rows[+t.dataset.fc].on=t.checked?1:0;flDraw()}});
+document.addEventListener('input',e=>{const t=e.target;if(!FL||!t.closest('#fov'))return;
+ if(t.id==='fltxt'){FL.txt=t.value;return}
+ if(t.dataset.ff){const r=FL.rows[+t.dataset.fi],k=t.dataset.ff;if(!r)return;if(k==='n')r.n=t.value;else if(k==='q')r.q=Math.max(1,Math.round(num(t.value))||1);else r[k]=num(t.value)*uf()}});
+document.addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('#fotob')||t.closest('[data-gs=foto]')||t.closest('#fotos')){if(mob()&&sideOpen)sideSet(false);flOpen();return}
+ if(!FL)return;if(t.id==='fov'){flClose();return}
+ const b=t.closest('button');if(!b||!b.closest('#fov'))return;const a=b.dataset.fl;
+ if(b.dataset.fd!=null){FL.rows.splice(+b.dataset.fd,1);flDraw();return}
+ if(a==='x'){flClose();return}
+ if(a==='reparse'){flSet(($('fltxt')||{}).value||'',FL.src||'paste');return}
+ if(a==='paste'){let s='';try{s=await navigator.clipboard.readText()}catch(er){}if(s)flSet(s,'paste');else{FL.src='paste';FL.err='';flDraw();$('fltxt')?.focus()}return}
+ if(a==='add'||a==='rep'){const ps=FL.rows.filter(r=>r.on&&r.l>0&&r.b>0);if(!ps.length){toast(T('Keine Teile erkannt'));return}
+  const last=st.parts[st.parts.length-1],r0=last?last.r:1,m0=last?last.m:undefined;
+  snap();if(a==='rep')st.parts=[];st.parts.push(...ps.map(r=>({n:r.n,l:r.l,b:r.b,q:r.q,r:r0,k:r.k,m:m0})));
+  flClose();drawInputs();refresh();compute();toast(T('{n} Teile übernommen',{n:ps.length}),1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FL)flClose()});
 }
 </script>
 </body>

@@ -2,7 +2,7 @@
    Seiten: erst Netz, sonst Cache (immer aktuell, offline trotzdem da).
    Bibliotheken, Schriften, Bilder: erst Cache, im Hintergrund auffrischen.
    Supabase (Login, Cloud) läuft nie über den Cache. */
-const VER = 'sw-v5';
+const VER = 'sw-v6';
 const CORE = [
   './', 'index.html', 'app.html', 'login.html', 'konto.html', 'impressum.html', 'datenschutz.html',
   'fonts.css', 'favicon.svg', 'supa.js', 'cnc-export.js', 'cnc-export-ui.js',
@@ -40,6 +40,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (/supabase\.co$/.test(u.hostname)) return; // Login & Cloud nie cachen
   const same = u.origin === self.location.origin;
+  if (same && u.pathname.startsWith('/zeiterfassung/')) return; // eigene App, nicht cachen
   if (!same && u.hostname !== 'cdn.jsdelivr.net') return;
 
   if (r.mode === 'navigate' || (same && /\.html?$|\/$/.test(u.pathname))) {

@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SchnittWundeR</title>
+<link rel="stylesheet" href="fonts.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="apple-touch-icon" href="assets/favicon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b1f3a">
 <style>
 /* VOICE: ruhig, präzise, werkstatttauglich – wie ein guter Ausdruck aus dem Büro
    IDEA: der Schnittplan auf Papier, der an der Formatkreissäge hängt, mit Maßketten
    PICTURE: weiße Planblätter mit Birkenteilen, schraffiertem Rest und Magenta-Kanten
    COLOUR and TYPE: Navy-Kopf, Birke, Akzent-Blau (Rot nur für Warnungen), Kanten-Magenta; Barlow Condensed + Barlow
-   LAYOUT: Eingabe links, Pläne rechts, Kennzahlen im Kopf; auf dem Handy untereinander */
+   LAYOUT: Seiten-Panel links mit allen Eingaben und Optionen, Schnittplan groß rechts; auf dem Handy schwebendes Panel */
 :root{color-scheme:light dark;
 --bg:light-dark(#eef0ef,#101416);--card:light-dark(#ffffff,#1a2023);--ink:light-dark(#1b2125,#ecebe6);--mut:light-dark(#5f686e,#9aa4aa);
 --line:light-dark(#e1e5e6,#2b3438);--field:light-dark(#f4f6f6,#232b2f);--sh:light-dark(0 1px 2px #0000000d,0 1px 3px #0006);
@@ -32,7 +31,9 @@ header p{margin:6px 0 0;color:#b9c2c6;max-width:56ch}
 .gear:hover{background:#ffffff24;border-color:#ffffff60}
 .gear svg{width:20px;height:20px}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:#c9d1d5}.who button{min-height:34px;padding:0 12px;font-size:14px;background:#ffffff14;border-color:#ffffff30;color:#fff}.who a{color:var(--accL)}
+.who .acc{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:34px;padding:2px 12px 2px 2px;border-radius:17px;background:#ffffff14;border:1px solid #ffffff30;max-width:100%}.who .acc:hover{background:#ffffff24}.who .acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who .acc img,.who .acc b{width:28px;height:28px;border-radius:50%;flex:none;object-fit:cover}.who .acc b{display:grid;place-items:center;background:var(--accL);color:#0b1f3a;font-size:14px}
 .credit{display:inline-block;margin-top:8px;font-size:13px;color:#9fabb1;letter-spacing:.01em}.credit b{color:var(--accL);font-weight:600}
+.nav .legal{align-self:center;font-size:12px;color:#8d989d}.nav .legal a{color:#b9c2c6}
 .nav{position:sticky;top:0;z-index:15;background:#151c20;border-bottom:1px solid #ffffff1f;box-shadow:0 2px 10px #0003}
 .nin{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;overflow-x:auto;padding:8px max(4vw,16px) 10px;max-width:1500px;margin:auto;scrollbar-width:thin}
 .ni{flex:none;display:flex;flex-direction:column;gap:2px}
@@ -51,8 +52,49 @@ header p{margin:6px 0 0;color:#b9c2c6;max-width:56ch}
 .kpi .big{font-size:clamp(28px,3.6vw,40px);font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
 .kpi span{font-size:13px;color:#9fabb1}
 .kpi .wa .big{color:var(--accL)}
-.wrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:22px;padding:22px max(4vw,16px) 56px;max-width:1500px;margin:auto}
-@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.wrap{display:grid;grid-template-columns:clamp(380px,30vw,470px) minmax(0,1fr);align-items:start}
+/* Seiten-Panel: Desktop feste Sidebar links, Handy schwebendes Panel */
+.side{position:sticky;top:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:light-dark(#e4e8e7,#0c1113);border-right:1px solid var(--line);padding:16px 14px 40px}
+.side .card{padding:14px;margin-bottom:12px}.side h2{font-size:20px;margin-bottom:10px}
+.side .opts>summary h2,.side .sset>summary h2{margin:0}
+.sset>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;margin:0}.sset>summary::-webkit-details-marker{display:none}
+.sset>summary:after{content:"";width:10px;height:10px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 4px}
+.sset[open]>summary:after{transform:rotate(-135deg);margin-bottom:-4px}.sset[open]>summary{margin-bottom:12px}
+.side .nav{position:static;background:none;border:0;box-shadow:none}
+.side .nin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:0;overflow:visible;max-width:none;align-items:end}
+.side .ni>span{color:var(--mut);font-size:12px;white-space:normal}
+.side .nav select,.side .nav input[type=number]{width:100%;min-height:42px;background:var(--field);color:var(--ink);border-color:var(--line);font-size:15px}
+.side .nav .row{color:var(--mut)}.side .nav .row input[type=number]{flex:1}
+.side .ni:has(.kw),.side .ni.legal{grid-column:1/-1}
+.side .nav .kw.tr:before{background:light-dark(#d5dbde,#3a454b)}.side .nav .kw button:after{background:light-dark(#c8ced1,#56636a)}
+.side .nav .legal{justify-self:start;color:var(--mut);flex-direction:row;gap:6px}.side .nav .legal a{color:var(--mut)}
+.sdh{display:none}
+.outc{padding:20px max(2.5vw,16px) 100px;min-height:100dvh}
+.sbt,.sbk{display:none}
+/* Desktop: App-Rahmen – Kopf oben, Panel und Plan scrollen getrennt */
+@media(min-width:961px) and (min-height:520px){
+ #app{display:flex;flex-direction:column;height:100dvh}
+ header{flex:none;padding-block:14px}header p{display:none}.credit{margin-top:4px}.who{margin-top:4px}
+ .wrap{flex:1;min-height:0;align-items:stretch}
+ .side{position:static;height:auto;min-height:0}
+ .outc{min-height:0;overflow-y:auto;scrollbar-width:thin}
+}
+@media(max-width:960px){
+ .wrap{display:block}
+ .side{position:fixed;z-index:27;left:0;top:0;bottom:0;height:auto;width:min(460px,94vw);padding:0 14px 40px;transform:translateX(-104%);transition:transform .25s ease;box-shadow:10px 0 34px #0006;visibility:hidden}
+ .side.open{transform:none;visibility:visible}
+ .sdh{display:flex;position:sticky;top:0;z-index:3;justify-content:space-between;align-items:center;gap:8px;background:inherit;padding:12px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+ .sdh h2{margin:0;font-size:24px}.sdh .btns{margin:0;flex-wrap:nowrap}
+ .sdh .go{background:#2e7d32;border-color:#2e7d32;color:#fff}.sdh .sx{font-size:24px;padding:0 12px}
+ .sbk{display:block;position:fixed;inset:0;background:#0008;z-index:26;opacity:0;pointer-events:none;transition:opacity .25s}
+ .sbk.open{opacity:1;pointer-events:auto}
+ .sbt{display:inline-flex;align-items:center;gap:8px;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));z-index:25;min-height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--slate);border:1px solid #ffffff30;color:#fff;font-size:16px;box-shadow:0 6px 18px #0005}
+ .sbt svg{width:22px;height:22px}
+ .outc{padding:16px 12px 110px;min-height:0}
+ body.sopen{overflow:hidden}
+ header{padding-block:14px}header p{display:none}.hin{gap:12px 24px}.credit{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.side,.sbk{transition:none}}
 .card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:var(--sh);border:1px solid light-dark(transparent,var(--line))}
 .prt{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:light-dark(#fcfcfb,#1e2528)}
 .r1{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
@@ -132,6 +174,11 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 .opts>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;margin:0}.opts>summary::-webkit-details-marker{display:none}
 .opts>summary h2{margin:0}.opts>summary:after{content:"";width:10px;height:10px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 4px}
 .opts[open]>summary:after{transform:rotate(-135deg);margin-bottom:-4px}
+/* Ausklappbare Karten (Schnittfolge, Teileliste, Zuschnittliste) – beim ersten Blick zu */
+.fold>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0;min-height:40px}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0}.fold>summary .fsub{margin-inline-start:auto;color:var(--mut);font-size:14px;font-weight:500}
+.fold>summary:after{content:"";flex:none;width:10px;height:10px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 4px}
+.fold[open]>summary:after{transform:rotate(-135deg);margin-bottom:-4px}.fold[open]>summary{margin-bottom:12px}
 .orow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.orow:last-child{border-bottom:0}
 .ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:17px}.ol small{flex-basis:100%;color:var(--mut);font-size:13px;line-height:1.35}
 .inf{min-height:0;width:22px;height:22px;padding:0;border-radius:50%;font:700 13px Barlow,sans-serif;color:var(--mut);background:var(--field)}
@@ -151,7 +198,8 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 .tb .sep{flex:none;width:1px;height:28px;background:var(--line);margin:0 3px}
 .tb>button.stale{margin-left:auto;display:inline-flex;gap:6px;padding:0 12px;min-height:36px;border-radius:999px;background:#fff4dc;color:#8a5a00;border:1px solid #f1c46b;white-space:nowrap}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:#2e7d32;border:0;color:#fff;box-shadow:0 6px 18px #0005;display:grid;place-items:center;z-index:25;padding:0}
-.fab:hover{filter:brightness(1.1)}.fab svg{width:30px;height:30px;margin-left:4px}
+.fab:hover{filter:brightness(1.1)}
+.fab.fdel{width:52px;height:52px;right:max(22px,calc(env(safe-area-inset-right) + 6px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 78px);background:#c62828}.fab.fdel svg{width:24px;height:24px;margin-left:0}.fab svg{width:30px;height:30px;margin-left:4px}
 .fab.st:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #f1a73a;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.fab.st:after{animation:pl 1.5s ease-out infinite}@keyframes pl{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.3)}}}
 .pw svg{width:calc(var(--z,1)*100%)}
@@ -167,8 +215,9 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 button.wide{width:100%;font-size:18px}
 h3.sq{font-size:17px;margin:18px 0 0}
 .dlg.wide{width:min(920px,100%)}.gb{padding:14px 20px}.dlg .pw svg{min-width:0}
-.gst{font-weight:600;color:var(--mut)}.gcut{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:6px 0 12px;font-size:18px}.gcut b{font:700 30px "Barlow Condensed",Barlow,sans-serif;color:var(--acc)}
-.gprog{height:6px;border-radius:3px;background:var(--field);margin-top:12px;overflow:hidden}.gprog i{display:block;height:100%;background:#2e7d32}
+.gst{font-weight:600;color:var(--mut)}.shr h3{margin:14px 0 6px;font-size:15px}.shr h3:first-child{margin-top:0}.shr .wide{margin-top:12px}.shb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.shb button{min-height:48px}.shb .wa{background:#25d366;color:#08311a;border-color:#25d366;font-weight:700}
+.gcut{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:6px 0 12px;font-size:18px}.gcut b{font:700 30px "Barlow Condensed",Barlow,sans-serif;color:#dc2626}
+.gprog{height:6px;border-radius:3px;background:var(--field);margin-top:12px;overflow:hidden}.gprog i{display:block;height:100%;background:#2e7d32;transition:width .45s cubic-bezier(.4,0,.2,1)}
 .df{gap:8px}
 /* Assistent (Wizard) */
 .ovl.wz{z-index:28}
@@ -191,10 +240,28 @@ h3.sq{font-size:17px;margin:18px 0 0}
 .trf{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}.trf .btns{margin:0}
 .trf .skip{background:transparent;border-color:transparent;color:var(--mut);padding:0 6px;text-decoration:underline;text-underline-offset:3px}
 
+.offb{align-self:center;font-size:13px;font-weight:600;color:#fff4dc;background:#8a5a00;border-radius:999px;padding:4px 10px}
+.dnl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 14px}
+.dnr{min-height:40px;gap:8px;font-size:15px}.dnr b{font-variant-numeric:tabular-nums;min-width:3.2em}.dnr span{color:var(--mut)}.dnr.ok span{text-decoration:line-through}
+.dnc{color:var(--mut);font-weight:400;font-size:14px}
+.scv{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.scv video{width:100%;height:100%;object-fit:cover;display:block}
+.scfr{position:absolute;inset:18% 22%;border:3px solid #ffffffd0;border-radius:12px;box-shadow:0 0 0 9999px #0006;pointer-events:none}
+.scfb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--field);font-size:17px;min-height:52px}
+.scfb.ok{background:light-dark(#e3f4e4,#18301b);border:1px solid #2e7d32}.scfb.ok b{color:#2e7d32}
+.scfb.bad{background:light-dark(#fde8e4,#3a1d18);border:1px solid var(--red)}
+.scfb.was{background:light-dark(#fff4dc,#3a2c10);border:1px solid #f1c46b}.scfb button{min-height:36px;margin-left:8px}
+.scfb small{color:var(--mut);font-size:14px}
+#scman input{flex:1 1 180px}
 @page{size:A4 landscape;margin:10mm}
-@media print{body{background:#fff;color:#000}header{padding:8px 0;background:#fff;color:#000;border:0;box-shadow:none}header p,.credit,.nav,.inp,.acts-card,.toast,.tb,.fab,.opts,.edb,.ovl{display:none!important}.kpi .big,.kpi .wa .big{color:#000}.kpi span{color:#444}.wrap{display:block;padding:0}.card{box-shadow:none;border:0;padding:0}.sheet{break-after:page;animation:none}.pw svg{min-width:0}}
+@media print{#app{display:block!important;height:auto!important}.outc{overflow:visible!important}body{background:#fff;color:#000}header{padding:8px 0;background:#fff;color:#000;border:0;box-shadow:none}header p,.credit,.nav,.side,.sbt,.sbk,.acts-card,.toast,.tb,.fab,.opts,.edb,.ovl{display:none!important}.kpi .big,.kpi .wa .big{color:#000}.kpi span{color:#444}.wrap{display:block;padding:0}.outc{padding:0}.card{box-shadow:none;border:0;padding:0}.sheet{break-after:page;animation:none}.pw svg{min-width:0}.fold>summary:after{display:none}.fold:not([open])>:not(summary){display:block!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
 <body>
 <style id="authhide">#app,.fab{visibility:hidden}</style>
@@ -204,6 +271,8 @@ h3.sq{font-size:17px;margin:18px 0 0}
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="supa.js"></script>
+<script src="cnc-export.js"></script>
+<script src="cnc-export-ui.js"></script>
 <script>
 {
 const KEY='zuschnitt-v1';
@@ -217,7 +286,7 @@ en:{'Gleiche Platten stapeln':'Stack identical sheets','Kantenarten':'Edge types
 'Länge = Maserungsrichtung. „drehen“ aus = Maserung muss stimmen. Kante: auf die Seiten des kleinen Teils tippen – oben/unten = Längskanten L1/L2, links/rechts = Breitenkanten B1/B2.':'Length = grain direction. “rotate” off = grain must match. Edge: tap the sides of the small part – top/bottom = length edges L1/L2, left/right = width edges B1/B2.',
 'Platten auf Lager':'Stock sheets','+ Platte':'+ Sheet','Stk leer lassen = unbegrenzt. Gleicher Materialname = gleiches Material (z. B. ganze Platte und Reststück). Preis optional für die Kostenrechnung.':'Leave qty empty = unlimited. Same material name = same material (e.g. full sheet and offcut). Price optional for costing.',
 'Auftrag & Optionen':'Job & options','Auftrag / Kunde (steht auf Plan und Etiketten)':'Job / customer (shown on plan and labels)','z. B. Küche Huber':'e.g. Kitchen Smith','Sägeblatt':'Saw kerf','Kantendicke abziehen':'Subtract edge thickness','Kante Preis (€/lfm)':'Edge price (€/m)','Reststücke merken ab (kürzere Seite, 0 = aus)':'Keep offcuts from (shorter side, 0 = off)',
-'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen oben in der Leiste.':'Saw kerf, cut direction, trimming and more are in the bar at the top.',
+'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen unter „Säge & Einstellungen“.':'Saw kerf, cut direction, trimming and more are under “Saw & settings”.','Säge & Einstellungen':'Saw & settings','Berechnen':'Calculate',
 'Bezeichnung':'Name','Länge':'Length','Breite':'Width','Stk':'Qty','drehen':'rotate','Kante':'Edge','Kopie':'Copy','€/Platte':'€/sheet','Noch keine Teile. Tippe auf „+ Teil“.':'No parts yet. Tap “+ Part”.',
 'Noch nichts zu schneiden':'Nothing to cut yet','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Enter your parts with length, width and quantity.','Drucken & Etiketten':'Print & labels','Schnittplan als PDF':'Cutting plan PDF','Drucken':'Print','Schnittliste kopieren':'Copy cut list','Schnittliste als CSV':'Cut list CSV','Etiketten als PDF':'Labels PDF',
 'Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.':'Plan: one A4 landscape page per sheet with dimension chains and part list. Labels: one per part ({n}) with QR code.',
@@ -225,7 +294,7 @@ en:{'Gleiche Platten stapeln':'Stack identical sheets','Kantenarten':'Edge types
 'Teil':'Part','Nr.':'No.','gedreht':'rotated','fertig':'finished','Reststück':'Offcut','Reststücke':'Offcuts','Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.':'Dashed in the plan. Move them to stock for the next job – they are checked first.','Reste ins Lager übernehmen':'Move offcuts to stock','Rest':'Offcut',
 '{n} Teil(e) passen nicht – zu groß oder zu wenig Platten auf Lager:':'{n} part(s) do not fit – too large or not enough stock:','Schnittplan':'Cutting plan','Besäumen':'Trim','Kante {x} abgezogen':'edge {x} subtracted','Gesamt':'Total','Seite {n}':'Page {n}','Verschnitt gesamt':'Total waste','Kante gesamt':'Total edge',
 'Zuschnitt':'Cut','Maserung längs':'Grain lengthwise','keine':'none','Datum':'Date','Maß':'Size','Auftrag':'Job','Material':'Material','Nr':'No',
-'Zeile gelöscht':'Row deleted','Liste geleert':'List cleared','Beispiel geladen':'Example loaded','Rückgängig':'Undo','Teil kopiert':'Part copied','Alle Teile dürfen gedreht werden':'All parts may be rotated','Kein Teil wird gedreht':'No part will be rotated','Schnittliste kopiert':'Cut list copied','Text markiert – jetzt kopieren':'Text selected – copy now',
+'Zeile gelöscht':'Row deleted','Liste geleert':'List cleared','Neues Projekt – alle Teile löschen':'New project – delete all parts','Neues Projekt – alle Teile gelöscht':'New project – all parts deleted','Beispiel geladen':'Example loaded','Rückgängig':'Undo','Teil kopiert':'Part copied','Alle Teile dürfen gedreht werden':'All parts may be rotated','Kein Teil wird gedreht':'No part will be rotated','Schnittliste kopiert':'Cut list copied','Text markiert – jetzt kopieren':'Text selected – copy now',
 'Keine Teile erkannt':'No parts recognised','{n} Teile übernommen':'{n} parts added','Gespeichert':'Saved','Geladen':'Loaded','Gelöscht':'Deleted','Erst ein Projekt auswählen':'Select a project first','Speichern im Browser nicht möglich':'Saving in the browser is not possible','Projekt geöffnet':'Project opened','Datei ist kein Projekt':'File is not a project',
 '{n} Reste im Lager – für den neuen Auftrag „Liste leeren“':'{n} offcuts in stock – for the new job tap “Clear list”','– gespeicherte Projekte ({n}) –':'– saved projects ({n}) –','– noch keine Projekte gespeichert –':'– no saved projects yet –','Heruntergeladen':'Downloaded','Download hat nicht geklappt.':'Download failed.','Speichern abgebrochen.':'Saving cancelled.',
 'Diese App kann keine Dateien speichern – öffne die Seite im Browser.':'This app cannot save files – open the page in a browser.','Speichern hat nicht geklappt, bitte nochmal versuchen.':'Saving failed, please try again.','PDF-Bausteine laden noch – kurz warten und nochmal tippen.':'PDF tools are still loading – wait a moment and tap again.',
@@ -233,7 +302,7 @@ en:{'Gleiche Platten stapeln':'Stack identical sheets','Kantenarten':'Edge types
 'Schnittrichtung':'Cut direction','Optimal':'Optimal','Längs':'Lengthwise','Quer':'Crosswise','Minimales Besäummaß':'Minimum trim strip','Randbeschnitt':'Edge trim','Gleiche Platten werden einmal gezeigt, mit „n× schneiden“.':'Identical sheets are shown once, with “cut n×”.',
 'Wenigste Schnitte spart Zeit an der Säge, kann aber etwas mehr Verschnitt geben.':'Fewest cuts saves time at the saw but may give slightly more waste.','Längs = zuerst durchgehende Streifen über die Plattenlänge, quer = über die Breite.':'Lengthwise = first rip strips along the sheet length, crosswise = across the width.',
 'Kleinster Streifen, den die Säge noch sauber abschneidet. Schmalere Reste werden vermieden (0 = aus).':'Smallest strip the saw can still cut cleanly. Narrower offcuts are avoided (0 = off).','Wie viel an jeder Plattenkante abgeschnitten wird. Tippe auf die Seiten, die besäumt werden.':'How much is cut off each sheet edge. Tap the sides to be trimmed.',
-'Millimeter (mm)':'Millimetres (mm)','Zentimeter (cm)':'Centimetres (cm)','Zoll (in)':'Inches (in)','pro Blatt':'per sheet','Spalten':'columns','Etikettendrucker':'Label printer','1 pro Seite':'1 per page','z. B.':'e.g.','Etikettenformat':'Label format','Kanten':'Edges','Teil löschen':'Delete part','Platte löschen':'Delete sheet','Teil kopieren':'Copy part',
+'Millimeter (mm)':'Millimetres (mm)','Zentimeter (cm)':'Centimetres (cm)','Zoll (in)':'Inches (in)','pro Blatt':'per sheet','Spalten':'columns','Reihen':'rows','Etikettendrucker':'Label printer','1 pro Seite':'1 per page','z. B.':'e.g.','Etikettenformat':'Label format','Kanten':'Edges','Teil löschen':'Delete part','Platte löschen':'Delete sheet','Teil kopieren':'Copy part',
 'Länge oben':'length top','Länge unten':'length bottom','Breite links':'width left','Breite rechts':'width right','oben':'top','unten':'bottom','links':'left','rechts':'right','Schließen':'Close','SCHNITTLISTE':'CUT LIST','PASST NICHT':'DOES NOT FIT','Zuschnitt Länge':'Cut length','Zuschnitt Breite':'Cut width','Fertig Länge':'Finished length','Fertig Breite':'Finished width','ja':'yes','nein':'no','gedr.':'rot.'},
 bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta','+ Kantenart':'+ Vrsta kanta','Kantendicke vom Zuschnitt abziehen':'Oduzmi debljinu kanta od rezne mjere','Tippe bei einem Teil mehrmals auf eine Seite: keine Kante → 1. Kantenart → 2. Kantenart → …':'Dodiruj stranu dijela više puta: bez kanta → 1. vrsta → 2. vrsta → …','Kantenart löschen':'Obriši vrstu kanta','Dicke':'Debljina','Farbe':'Boja','Kantendicke abgezogen':'debljina kanta oduzeta','Plattenzuschnitt Optimierer':'Optimizator rezanja ploča','Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.':'Unesi dijelove, plan se odmah računa. Samo prolazni rezovi kao na formatnoj pili, s listom pile, obrezivanjem i kantovanjem.',
 'Platten':'Ploče','Verschnitt':'Otpad','Teile':'Dijelovi','Kante lfm':'Kant m','Kosten':'Trošak','Einstellungen':'Postavke','Projekt':'Projekt','Laden':'Učitaj','Löschen':'Obriši','Speichern':'Spremi','Als Datei sichern':'Spremi kao datoteku','Datei öffnen':'Otvori datoteku',
@@ -243,7 +312,7 @@ bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta'
 'Länge = Maserungsrichtung. „drehen“ aus = Maserung muss stimmen. Kante: auf die Seiten des kleinen Teils tippen – oben/unten = Längskanten L1/L2, links/rechts = Breitenkanten B1/B2.':'Dužina = smjer godova. „okreni“ isključeno = godovi moraju odgovarati. Kant: dodirni strane malog dijela – gore/dolje = dužni kantovi L1/L2, lijevo/desno = širinski kantovi B1/B2.',
 'Platten auf Lager':'Ploče na stanju','+ Platte':'+ Ploča','Stk leer lassen = unbegrenzt. Gleicher Materialname = gleiches Material (z. B. ganze Platte und Reststück). Preis optional für die Kostenrechnung.':'Prazna količina = neograničeno. Isti naziv = isti materijal (npr. cijela ploča i ostatak). Cijena je opcionalna za obračun.',
 'Auftrag & Optionen':'Nalog i opcije','Auftrag / Kunde (steht auf Plan und Etiketten)':'Nalog / kupac (piše na planu i etiketama)','z. B. Küche Huber':'npr. Kuhinja Hodžić','Sägeblatt':'List pile','Kantendicke abziehen':'Oduzmi debljinu kanta','Kante Preis (€/lfm)':'Cijena kanta (€/m)','Reststücke merken ab (kürzere Seite, 0 = aus)':'Pamti ostatke od (kraća strana, 0 = isključeno)',
-'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen oben in der Leiste.':'List pile, smjer reza, obrezivanje i više su u traci na vrhu.',
+'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen unter „Säge & Einstellungen“.':'List pile, smjer reza, obrezivanje i više su pod „Pila i postavke“.','Säge & Einstellungen':'Pila i postavke','Berechnen':'Izračunaj',
 'Bezeichnung':'Naziv','Länge':'Dužina','Breite':'Širina','Stk':'Kom','drehen':'okreni','Kante':'Kant','Kopie':'Kopija','€/Platte':'€/ploča','Noch keine Teile. Tippe auf „+ Teil“.':'Još nema dijelova. Dodirni „+ Dio“.',
 'Noch nichts zu schneiden':'Još nema ništa za rezati','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Unesi dijelove s dužinom, širinom i količinom.','Drucken & Etiketten':'Štampa i etikete','Schnittplan als PDF':'Plan rezanja PDF','Drucken':'Štampaj','Schnittliste kopieren':'Kopiraj listu rezova','Schnittliste als CSV':'Lista rezova CSV','Etiketten als PDF':'Etikete PDF',
 'Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.':'Plan: jedna A4 stranica po ploči, s kotama i listom dijelova. Etikete: jedna po dijelu ({n} kom) s QR kodom.',
@@ -251,7 +320,7 @@ bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta'
 'Teil':'Dio','Nr.':'Br.','gedreht':'okrenut','fertig':'gotovo','Reststück':'Ostatak','Reststücke':'Ostaci','Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.':'Isprekidano u planu. Prebaci ih na stanje za sljedeći nalog – tada se prvo provjeravaju.','Reste ins Lager übernehmen':'Prebaci ostatke na stanje','Rest':'Ostatak',
 '{n} Teil(e) passen nicht – zu groß oder zu wenig Platten auf Lager:':'{n} dio(va) ne stane – prevelik ili premalo ploča na stanju:','Schnittplan':'Plan rezanja','Besäumen':'Obrezivanje','Kante {x} abgezogen':'kant {x} oduzet','Gesamt':'Ukupno','Seite {n}':'Stranica {n}','Verschnitt gesamt':'Ukupni otpad','Kante gesamt':'Ukupno kant',
 'Zuschnitt':'Rez','Maserung längs':'Godovi uzdužno','keine':'nema','Datum':'Datum','Maß':'Mjera','Auftrag':'Nalog','Material':'Materijal','Nr':'Br',
-'Zeile gelöscht':'Red obrisan','Liste geleert':'Lista ispražnjena','Beispiel geladen':'Primjer učitan','Rückgängig':'Poništi','Teil kopiert':'Dio kopiran','Alle Teile dürfen gedreht werden':'Svi dijelovi se smiju okretati','Kein Teil wird gedreht':'Nijedan dio se ne okreće','Schnittliste kopiert':'Lista rezova kopirana','Text markiert – jetzt kopieren':'Tekst označen – sad kopiraj',
+'Zeile gelöscht':'Red obrisan','Liste geleert':'Lista ispražnjena','Neues Projekt – alle Teile löschen':'Novi projekt – obriši sve dijelove','Neues Projekt – alle Teile gelöscht':'Novi projekt – svi dijelovi obrisani','Beispiel geladen':'Primjer učitan','Rückgängig':'Poništi','Teil kopiert':'Dio kopiran','Alle Teile dürfen gedreht werden':'Svi dijelovi se smiju okretati','Kein Teil wird gedreht':'Nijedan dio se ne okreće','Schnittliste kopiert':'Lista rezova kopirana','Text markiert – jetzt kopieren':'Tekst označen – sad kopiraj',
 'Keine Teile erkannt':'Nisu prepoznati dijelovi','{n} Teile übernommen':'{n} dijelova dodano','Gespeichert':'Spremljeno','Geladen':'Učitano','Gelöscht':'Obrisano','Erst ein Projekt auswählen':'Prvo odaberi projekt','Speichern im Browser nicht möglich':'Spremanje u pregledniku nije moguće','Projekt geöffnet':'Projekt otvoren','Datei ist kein Projekt':'Datoteka nije projekt',
 '{n} Reste im Lager – für den neuen Auftrag „Liste leeren“':'{n} ostataka na stanju – za novi nalog „Isprazni listu“','– gespeicherte Projekte ({n}) –':'– spremljeni projekti ({n}) –','– noch keine Projekte gespeichert –':'– još nema spremljenih projekata –','Heruntergeladen':'Preuzeto','Download hat nicht geklappt.':'Preuzimanje nije uspjelo.','Speichern abgebrochen.':'Spremanje otkazano.',
 'Diese App kann keine Dateien speichern – öffne die Seite im Browser.':'Ova aplikacija ne može spremati datoteke – otvori stranicu u pregledniku.','Speichern hat nicht geklappt, bitte nochmal versuchen.':'Spremanje nije uspjelo, pokušaj ponovo.','PDF-Bausteine laden noch – kurz warten und nochmal tippen.':'PDF alati se još učitavaju – sačekaj i dodirni ponovo.',
@@ -259,7 +328,7 @@ bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta'
 'Schnittrichtung':'Smjer reza','Optimal':'Optimalno','Längs':'Uzdužno','Quer':'Poprečno','Minimales Besäummaß':'Minimalna traka','Randbeschnitt':'Obrezivanje rubova','Gleiche Platten werden einmal gezeigt, mit „n× schneiden“.':'Iste ploče se prikazuju jednom, s „reži n×“.',
 'Wenigste Schnitte spart Zeit an der Säge, kann aber etwas mehr Verschnitt geben.':'Najmanje rezova štedi vrijeme na pili, ali može dati malo više otpada.','Längs = zuerst durchgehende Streifen über die Plattenlänge, quer = über die Breite.':'Uzdužno = prvo prolazne trake po dužini ploče, poprečno = po širini.',
 'Kleinster Streifen, den die Säge noch sauber abschneidet. Schmalere Reste werden vermieden (0 = aus).':'Najuža traka koju pila još čisto reže. Uži ostaci se izbjegavaju (0 = isključeno).','Wie viel an jeder Plattenkante abgeschnitten wird. Tippe auf die Seiten, die besäumt werden.':'Koliko se reže sa svakog ruba ploče. Dodirni strane koje se obrezuju.',
-'Millimeter (mm)':'Milimetri (mm)','Zentimeter (cm)':'Centimetri (cm)','Zoll (in)':'Inči (in)','pro Blatt':'po listu','Spalten':'kolone','Etikettendrucker':'Štampač etiketa','1 pro Seite':'1 po stranici','z. B.':'npr.','Etikettenformat':'Format etiketa','Kanten':'Kantovi','Teil löschen':'Obriši dio','Platte löschen':'Obriši ploču','Teil kopieren':'Kopiraj dio',
+'Millimeter (mm)':'Milimetri (mm)','Zentimeter (cm)':'Centimetri (cm)','Zoll (in)':'Inči (in)','pro Blatt':'po listu','Spalten':'kolone','Reihen':'redova','Etikettendrucker':'Štampač etiketa','1 pro Seite':'1 po stranici','z. B.':'npr.','Etikettenformat':'Format etiketa','Kanten':'Kantovi','Teil löschen':'Obriši dio','Platte löschen':'Obriši ploču','Teil kopieren':'Kopiraj dio',
 'Länge oben':'dužina gore','Länge unten':'dužina dolje','Breite links':'širina lijevo','Breite rechts':'širina desno','oben':'gore','unten':'dolje','links':'lijevo','rechts':'desno','Schließen':'Zatvori','SCHNITTLISTE':'LISTA REZOVA','PASST NICHT':'NE STANE','Zuschnitt Länge':'Rezna dužina','Zuschnitt Breite':'Rezna širina','Fertig Länge':'Gotova dužina','Fertig Breite':'Gotova širina','ja':'da','nein':'ne','gedr.':'okr.'}};
 [['Optionen','Options','Opcije'],['Schnittfuge (Schnittbreite)','Kerf (cut width)','Širina reza'],['Alles auf eine Platte','Everything on one sheet','Sve na jednu ploču'],['Etiketten','Labels','Etikete'],['Materialien','Materials','Materijali'],['Kantenanleimung','Edge banding','Kantovanje'],['Maserungsrichtung','Grain direction','Smjer godova'],
  ['Breite des Sägeschnitts (= Sägeblatt).','Width of the saw cut (= blade).','Širina reza pile (= list pile).'],['Nur eine Platte verwenden – was nicht passt, wird als „passt nicht“ angezeigt.','Use only one sheet – what does not fit is listed as “does not fit”.','Koristi samo jednu ploču – što ne stane, prikazuje se kao „ne stane“.'],
@@ -273,11 +342,14 @@ bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta'
  ['Teil verschoben','Part moved','Dio pomjeren'],['Teil gedreht','Part rotated','Dio okrenut'],['Teil entfernt','Part removed','Dio uklonjen'],['Teil eingesetzt','Part placed','Dio postavljen'],['Kein freier Platz','No free space','Nema slobodnog mjesta'],['Maserung – Drehen nicht erlaubt','Grain – rotating not allowed','Godovi – okretanje nije dozvoljeno'],
  ['Bearbeiten: Teil ziehen zum Verschieben, antippen zum Auswählen. ▶ rechnet neu und verwirft Änderungen.','Edit: drag a part to move it, tap to select. ▶ recalculates and discards changes.','Uređivanje: povuci dio za pomjeranje, dodirni za odabir. ▶ ponovo računa i briše izmjene.'],
  ['Nicht mit durchgehenden Schnitten machbar – Teile anders anordnen.','Not possible with through cuts – rearrange parts.','Nije izvodivo prolaznim rezovima – rasporedi drugačije.'],['Erst auf ▶ tippen, dann wird der Schnittplan berechnet.','Tap ▶ to calculate the cutting plan.','Dodirni ▶ da se izračuna plan rezanja.'],
+ ['Rechentiefe','Search depth','Dubina pretrage'],['Schnell','Quick','Brzo'],['Normal (2–3 s)','Normal (2–3 s)','Normalno (2–3 s)'],['Gründlich (10 s)','Thorough (10 s)','Temeljito (10 s)'],
+ ['Nach dem Berechnen sucht SchnittWundeR im Hintergrund weiter nach einem besseren Plan. Gründlich = länger suchen, oft weniger Verschnitt.','After calculating, SchnittWundeR keeps searching for a better plan in the background. Thorough = longer search, often less waste.','Nakon izračuna SchnittWundeR u pozadini traži bolji plan. Temeljito = duža pretraga, često manje otpada.'],
+ ['Suche besseren Plan …','Searching for a better plan …','Tražim bolji plan …'],['Besserer Plan gefunden: {n} Platte(n) weniger','Better plan found: {n} sheet(s) fewer','Pronađen bolji plan: {n} ploča manje'],['Besserer Plan gefunden: Verschnitt {a} % → {b} %','Better plan found: waste {a} % → {b} %','Pronađen bolji plan: otpad {a} % → {b} %'],
  ['Geändert seit der Berechnung – ▶ tippen.','Changed since calculation – tap ▶.','Promijenjeno od izračuna – dodirni ▶.'],['Fertig!','Done!','Gotovo!'],['Alle Schnitte erledigt.','All cuts done.','Svi rezovi gotovi.'],['an','on','uklj.'],['aus','off','isklj.'],['Plan bearbeitet','Plan edited','Plan uređen'],
  ['Tipp: Randbeschnitt und Sägeblatt verkleinern die nutzbare Platte. Mehr Platten ins Lager oder „Alles auf eine Platte“ ausschalten.','Tip: edge trim and kerf reduce the usable sheet. Add stock or turn off “Everything on one sheet”.','Savjet: obrezivanje i list pile smanjuju korisnu ploču. Dodaj ploče ili isključi „Sve na jednu ploču“.'],
  ['Listen als PDF','Lists PDF','Liste PDF'],['Teileliste','Parts list','Lista dijelova'],['Zuschnittliste','Cutting list','Lista rezanja'],['Maserung','Grain','Godovi'],['platziert','placed','postavljeno'],['Teil aktiv','Part active','Dio aktivan'],
  ['Länge und Breite tauschen','Swap length and width','Zamijeni dužinu i širinu'],['Für alle Teile','For all parts','Za sve dijelove'],['Alle Seiten','All sides','Sve strane'],['Längsseiten','Long sides','Duže strane'],['Breitseiten','Short sides','Kraće strane'],['Keine Seiten','No sides','Bez strana'],
- ['Maße als Bezeichnung','Dimensions as name','Mjere kao naziv'],['Nummeriert','Numbered','Numerisano'],['Leeren','Clear','Obriši'],['Abfall','Waste','Otpad'],['Abmelden','Sign out','Odjava'],['Anmelden','Sign in','Prijava'],['Cloud nicht erreichbar','Cloud not reachable','Oblak nije dostupan'],['{n} lokale Projekte in die Cloud übernommen','{n} local projects moved to the cloud','{n} lokalnih projekata prebačeno u oblak'],['Alle an','All on','Sve uklj.'],['Alle aus','All off','Sve isklj.']
+ ['Maße als Bezeichnung','Dimensions as name','Mjere kao naziv'],['Nummeriert','Numbered','Numerisano'],['Leeren','Clear','Obriši'],['Abfall','Waste','Otpad'],['Abmelden','Sign out','Odjava'],['Konto','Account','Račun'],['Konto anlegen','Create account','Napravi račun'],['Demo: Projekte bleiben nur in diesem Browser. Mit Konto speicherst du in der Cloud.','Demo: projects stay in this browser only. Create an account to save them in the cloud.','Demo: projekti ostaju samo u ovom pregledniku. Sa računom ih spremaš u cloud.'],['Anmelden','Sign in','Prijava'],['Cloud nicht erreichbar','Cloud not reachable','Oblak nije dostupan'],['{n} lokale Projekte in die Cloud übernommen','{n} local projects moved to the cloud','{n} lokalnih projekata prebačeno u oblak'],['Alle an','All on','Sve uklj.'],['Alle aus','All off','Sve isklj.']
 ].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
 [['Assistent','Wizard','Čarobnjak'],['Schritt {n} von {m}','Step {n} of {m}','Korak {n} od {m}'],['Abbrechen','Cancel','Odustani'],['Schnittliste erzeugen','Create cut list','Napravi listu rezanja'],
  ['Bekantung','Edge banding','Kantovanje'],['Optimierung','Optimization','Optimizacija'],['Zusammenfassung','Summary','Sažetak'],
@@ -302,11 +374,13 @@ bs:{'Gleiche Platten stapeln':'Grupiši iste ploče','Kantenarten':'Vrste kanta'
  ['Säge & Einstellungen','Saw & settings','Pila i postavke'],['Speichern & Drucken','Save & print','Spremi i štampaj'],
  ['Hier trägst du ein, welche Platten du hast: Material, Länge × Breite und Stückzahl. Stk leer = unbegrenzt. Mit Preis rechnet das Tool auch die Kosten aus.','Enter the sheets you have here: material, length × width and quantity. Empty qty = unlimited. Add a price and the tool also calculates the cost.','Ovdje upiši koje ploče imaš: materijal, dužina × širina i količina. Prazna količina = neograničeno. S cijenom alat računa i trošak.'],
  ['Jede Zeile ist ein Teil: Bezeichnung, Länge, Breite und Stückzahl. „drehen“ aus = die Maserung muss stimmen. Auf die Seiten des kleinen Rechtecks tippen = Kante dran. Listen aus Excel kannst du einfach einfügen.','Each row is one part: name, length, width and quantity. “rotate” off = grain must match. Tap the sides of the small rectangle = add edge banding. You can paste lists straight from Excel.','Svaki red je jedan dio: naziv, dužina, širina i količina. „okreni“ isključeno = godovi moraju odgovarati. Dodirni strane malog pravougaonika = dodaj kant. Liste iz Excela samo zalijepi.'],
- ['In dieser Leiste stellst du Sägeblatt, Randbeschnitt und Schnittrichtung ein – und ob möglichst wenig Verschnitt oder wenige Schnitte zählen. Auch Sprache und Einheiten (mm, cm, Zoll) findest du hier.','In this bar you set saw kerf, edge trim and cut direction – and whether least waste or fewest cuts matters. Language and units (mm, cm, inch) are here too.','U ovoj traci podešavaš list pile, obrezivanje i smjer reza – i da li je važnije najmanje otpada ili najmanje rezova. Ovdje su i jezik i jedinice (mm, cm, inči).'],
+ ['Hier stellst du Sägeblatt, Randbeschnitt und Schnittrichtung ein – und ob möglichst wenig Verschnitt oder wenige Schnitte zählen. Auch Sprache und Einheiten (mm, cm, Zoll) findest du hier.','In this bar you set saw kerf, edge trim and cut direction – and whether least waste or fewest cuts matters. Language and units (mm, cm, inch) are here too.','U ovoj traci podešavaš list pile, obrezivanje i smjer reza – i da li je važnije najmanje otpada ili najmanje rezova. Ovdje su i jezik i jedinice (mm, cm, inči).'],
  ['Tippe auf den grünen ▶-Knopf. Oben siehst du dann Platten, Verschnitt und Kante, darunter den Plan pro Platte. „Geführter Zuschnitt“ zeigt dir an der Säge Schnitt für Schnitt, was dran ist.','Tap the green ▶ button. At the top you then see sheets, waste and edge banding, below that the plan for each sheet. “Guided cutting” walks you through it cut by cut at the saw.','Dodirni zeleno ▶ dugme. Gore tada vidiš ploče, otpad i kant, ispod plan za svaku ploču. „Vođeno rezanje“ te na pili vodi rez po rez.'],
  ['Trag unter „Auftrag / Kunde“ einen Namen ein und tippe auf „Speichern“ – dann liegt das Projekt in deiner Cloud. Schnittplan, Listen und Etiketten mit QR-Code bekommst du nach dem Berechnen als PDF.','Enter a name under “Job / customer” and tap “Save” – the project is then stored in your cloud. After calculating you get the cutting plan, lists and labels with QR code as PDF.','Upiši naziv pod „Nalog / kupac“ i dodirni „Spremi“ – projekt je tada u tvom oblaku. Nakon izračuna dobiješ plan rezanja, liste i etikete s QR kodom kao PDF.'],
  ['Das war’s! Am schnellsten geht dein erster Auftrag mit dem Assistenten – oder du legst direkt selbst los.','That’s it! The quickest way to your first job is the wizard – or just get started yourself.','To je to! Najbrže do prvog naloga ide s čarobnjakom – ili odmah počni sam.']
 ].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+[["Teilen", "Share", "Podijeli"],["Schnittplan teilen", "Share cutting plan", "Podijeli plan rezanja"],["Was soll mit?", "What to include?", "Šta poslati?"],["Etiketten mit QR-Code (PDF)", "Labels with QR code (PDF)", "Etikete s QR kodom (PDF)"],["Projektdatei (zum Weiterbearbeiten)", "Project file (for editing)", "Projektna datoteka (za uređivanje)"],["Empfänger (optional)", "Recipient (optional)", "Primalac (opcionalno)"],["Handynummer oder E-Mail", "Mobile number or e-mail", "Broj mobitela ili e-mail"],["Nummer mit Ländervorwahl, z. B. +49 176 …", "Number with country code, e.g. +44 7700 …", "Broj s pozivnim brojem države, npr. +387 61 …"],["Mit Anhängen teilen (WhatsApp, E-Mail …)", "Share with attachments (WhatsApp, e-mail …)", "Podijeli s prilozima (WhatsApp, e-mail …)"],["E-Mail", "E-mail", "E-mail"],["Link kopieren", "Copy link", "Kopiraj link"],["Link kopiert", "Link copied", "Link kopiran"],["Dateien speichern", "Save files", "Spremi datoteke"],["„Mit Anhängen teilen“ hängt die Dateien direkt an. WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten.", "“Share with attachments” attaches the files directly. WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it.", "„Podijeli s prilozima“ direktno prilaže datoteke. WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama."],["WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten. Dateien zum Anhängen bekommst du über „Dateien speichern“.", "WhatsApp, e-mail and SMS send a message with a link – the recipient opens the complete plan with lists and QR labels from it. Use “Save files” to get files for attaching.", "WhatsApp, e-mail i SMS šalju poruku s linkom – preko njega primalac otvara cijeli plan s listama i QR etiketama. Datoteke za prilaganje dobiješ preko „Spremi datoteke“."],["Kompletter Plan mit Listen und QR-Etiketten", "Complete plan with lists and QR labels", "Kompletan plan s listama i QR etiketama"],["Geteilter Schnittplan geöffnet", "Shared cutting plan opened", "Podijeljeni plan rezanja otvoren"],["Link ist beschädigt oder unvollständig.", "Link is damaged or incomplete.", "Link je oštećen ili nepotpun."]].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+
 let cfg={lang:'de',unit:'mm',ord:'lb',dec:1,stack:'yes'};
 let view={z:1,f:1,col:1,dim:1,num:1,tr:0};
 try{Object.assign(view,JSON.parse(localStorage.getItem('zuschnitt-v1-view'))||{})}catch(e){}
@@ -334,13 +408,13 @@ const kShort=k=>kUsed(k).map(([t,a])=>(ET().length>1?t+':':'')+a.join(' ')).join
 const standalone=(()=>{try{return window.top===window.self}catch(e){return false}})();
 
 /* ---------- Zustand ---------- */
-const DEF={first:'auto',goal:'waste',rest:150,minT:0,ts:[1,1,1,1],sub:1,oOne:0,oLab:1,oMat:1,oEdge:1,oGrain:1,etypes:[{n:'ABS 0,8 mm',d:0.8,c:'#1f6feb'},{n:'ABS 2 mm',d:2,c:'#e11d48'}]};
+const DEF={first:'auto',goal:'waste',depth:'normal',rest:150,minT:0,ts:[1,1,1,1],sub:1,oOne:0,oLab:1,oMat:1,oEdge:1,oGrain:1,etypes:[{n:'ABS 0,8 mm',d:0.8,c:'#1f6feb'},{n:'ABS 2 mm',d:2,c:'#e11d48'}]};
 const demo=()=>({kerf:4,trim:10,job:'Korpus Beispiel',...JSON.parse(JSON.stringify(DEF)),
  stock:[{n:'Spanplatte 19 weiß',l:2800,b:2070,q:10,p:''}],
  parts:[{n:'Seite',l:720,b:560,q:4,r:0,k:[1,0,0,0]},{n:'Boden/Deckel',l:762,b:560,q:4,r:0,k:[1,0,0,0]},{n:'Fachboden',l:760,b:540,q:6,r:1,k:[1,0,0,0]},
  {n:'Front',l:716,b:396,q:4,r:0,k:[2,2,2,2]},{n:'Sockel',l:800,b:100,q:4,r:1,k:[1,0,0,0]},{n:'Traverse',l:762,b:100,q:4,r:1,k:[0,0,0,0]}]});
 let user=null,cloud=null;
-let st=demo(),last=null,tm,res=null,setOpen=false;
+let st=demo(),last=null,tm,res=null,setOpen=false,sideOpen=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.parts)&&Array.isArray(s.stock))st=s}catch(e){}
 const fix=()=>{if(!Array.isArray(st.etypes)){st.sub=num(st.et)>0?1:0;st.etypes=[{n:'ABS 0,8 mm',d:num(st.et)>0?num(st.et):0.8,c:'#1f6feb'},{n:'ABS 2 mm',d:2,c:'#e11d48'}]}
  for(const k in DEF)if(st[k]===undefined)st[k]=JSON.parse(JSON.stringify(DEF[k]));st.parts.forEach(p=>{if(!Array.isArray(p.k))p.k=[0,0,0,0]})};fix();
@@ -359,17 +433,19 @@ function navHTML(){
  ${it('Nachkommastellen','',`<select data-c="dec">${[0,1,2,3].map(n=>opt(n,cfg.dec,n)).join('')}</select>`)}
  ${it('Gleiche Platten stapeln','Gleiche Platten werden einmal gezeigt, mit „n× schneiden“.',`<select data-c="stack">${opt('yes',cfg.stack,T('Ja'))}${opt('no',cfg.stack,T('Nein'))}</select>`)}
  ${it('Optimierungspriorität','Wenigste Schnitte spart Zeit an der Säge, kann aber etwas mehr Verschnitt geben.',`<select data-o="goal">${opt('waste',st.goal,T('Geringster Verschnitt'))}${opt('cuts',st.goal,T('Wenigste Schnitte'))}</select>`)}
+ ${it('Rechentiefe','Nach dem Berechnen sucht SchnittWundeR im Hintergrund weiter nach einem besseren Plan. Gründlich = länger suchen, oft weniger Verschnitt.',`<select data-o="depth">${opt('quick',st.depth,T('Schnell'))}${opt('normal',st.depth,T('Normal (2–3 s)'))}${opt('deep',st.depth,T('Gründlich (10 s)'))}</select>`)}
  ${it('Schnittrichtung','Längs = zuerst durchgehende Streifen über die Plattenlänge, quer = über die Breite.',`<select data-o="first">${opt('auto',st.first,T('Optimal'))}${opt('laengs',st.first,T('Längs'))}${opt('quer',st.first,T('Quer'))}</select>`)}
  ${it('Sägeblatt','',`<span class="row"><input type="number" id="kerf" data-u="1" inputmode="decimal" min="0" step="any" value="${esc(inU(st.kerf))}">${ul()}</span>`)}
  ${it('Minimales Besäummaß','Kleinster Streifen, den die Säge noch sauber abschneidet. Schmalere Reste werden vermieden (0 = aus).',`<span class="row"><input type="number" step="any" min="0" inputmode="decimal" data-o="minT" data-u="1" value="${esc(inU(st.minT))}">${ul()}</span>`)}
  <div class="ni" title="${esc(T('Wie viel an jeder Plattenkante abgeschnitten wird. Tippe auf die Seiten, die besäumt werden.'))}"><span>${esc(T('Randbeschnitt'))}</span><span class="row"><input type="number" step="any" min="0" inputmode="decimal" id="trim" data-u="1" value="${esc(inU(st.trim))}" aria-label="${esc(T('Randbeschnitt'))}">${ul()}<span class="kw tr" role="group" aria-label="${esc(T('Randbeschnitt'))}">${tsb}</span></span></div>
+ <div class="ni legal"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
  </div></nav>`;
 }
 function shell(){
  document.documentElement.lang=cfg.lang;document.title='SchnittWundeR';
  $('undo').textContent=T('Rückgängig');
- $('app').innerHTML=navHTML()+`<header><div class="hin">
- <div><div class="ht"><h1>SchnittWundeR</h1><button class="gear" id="wiz" title="${esc(T('Assistent'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5M3 21l9-9"/></svg>${esc(T('Assistent'))}</button><button class="gear" id="tourb" title="${esc(T('Kurze Tour'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>${esc(T('Tour'))}</button></div>
+ $('app').innerHTML=`<header><div class="hin">
+ <div><div class="ht"><h1>SchnittWundeR</h1><button class="gear" id="wiz" title="${esc(T('Assistent'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5M3 21l9-9"/></svg>${esc(T('Assistent'))}</button><button class="gear" id="tourb" title="${esc(T('Kurze Tour'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>${esc(T('Tour'))}</button><button class="gear" id="kopen2" title="${esc(T('Korpus-Generator'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 12h16M12 12v9"/></svg>${esc(T('Korpus'))}</button><button class="gear" id="scan2" title="${esc(T('Etikett scannen'))}"${res&&res.items.length?'':' hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>${esc(T('Scannen'))}</button><button class="gear" id="inst" title="${esc(T('App installieren'))}"${instEv?'':' hidden'}>⤓ ${esc(T('Installieren'))}</button><span class="offb" id="offb"${navigator.onLine?' hidden':''}>${esc(T('Offline'))}</span></div>
  <p>${esc(T('Teile eintragen, der Plan rechnet sofort. Nur durchgehende Schnitte wie an der Formatkreissäge, mit Sägeblatt, Besäumen und Kanten.'))}</p>
  <span class="credit">coded by <b>Nedi</b> / <b>Claude</b></span><div class="who" id="who"></div></div>
  <div class="kpi" aria-live="polite">
@@ -379,7 +455,8 @@ function shell(){
   <div><b class="big" id="kKa">–</b><span>${esc(T('Kante lfm'))}</span></div>
   <div id="kCoW" hidden><b class="big" id="kCo">–</b><span>${esc(T('Kosten'))}</span></div>
  </div></div></header>
-<div class="wrap"><div class="inp">
+<div class="wrap"><aside class="side${sideOpen?' open':''}" id="side" aria-label="${esc(T('Optionen'))}">
+ <div class="sdh"><h2>${esc(T('Optionen'))}</h2><div class="btns"><button class="go" data-run>▶ ${esc(T('Berechnen'))}</button><button class="sx" id="sclose" aria-label="${esc(T('Schließen'))}">×</button></div></div>
  <div class="card"><h2>${esc(T('Projekt'))}</h2>
   <div class="acts"><select id="proj" aria-label="${esc(T('Projekt'))}"></select><button id="pload">${esc(T('Laden'))}</button><button id="pdel">${esc(T('Löschen'))}</button></div>
   <div class="btns"><button class="pri" id="psave">${esc(T('Speichern'))}</button><button id="pjson">${esc(T('Als Datei sichern'))}</button><label class="fbtn">${esc(T('Datei öffnen'))}<input type="file" id="pfile" accept=".json,.csv,.txt" hidden></label></div>
@@ -390,7 +467,7 @@ function shell(){
    <div class="btns"><button class="pri" id="csvadd">${esc(T('Teile hinzufügen'))}</button><button id="csvrep">${esc(T('Liste ersetzen'))}</button></div>
   </details></div>
  <div class="card"><h2>${esc(T('Teile'))}</h2><div id="parts"></div>
-  <div class="btns"><button class="pri" id="addP">${esc(T('+ Teil'))}</button><button id="clr">${esc(T('Liste leeren'))}</button><button id="demo">${esc(T('Beispiel'))}</button><button id="rAll">${esc(T('Alle drehen'))}</button><button id="rNone">${esc(T('Keine drehen'))}</button></div>
+  <div class="btns"><button class="pri" id="addP">${esc(T('+ Teil'))}</button><button id="kopen">${esc(T('+ Korpus'))}</button><button id="clr">${esc(T('Liste leeren'))}</button><button id="demo">${esc(T('Beispiel'))}</button><button id="rAll">${esc(T('Alle drehen'))}</button><button id="rNone">${esc(T('Keine drehen'))}</button></div>
   <details><summary>${esc(T('Für alle Teile'))}</summary><div class="bulk">
    <select id="bE" aria-label="${esc(T('Kanten'))}"><option value="">${esc(T('Kanten'))} …</option>${opt('all','',T('Alle Seiten'))}${opt('long','',T('Längsseiten'))}${opt('short','',T('Breitseiten'))}${opt('none','',T('Keine Seiten'))}</select>
    <select id="bN" aria-label="${esc(T('Bezeichnung'))}"><option value="">${esc(T('Bezeichnung'))} …</option>${opt('dim','',T('Maße als Bezeichnung'))}${opt('num','',T('Nummeriert'))}${opt('clr','',T('Leeren'))}</select>
@@ -409,9 +486,13 @@ function shell(){
   <div class="set">
    <label class="f"><span>${esc(T('Reststücke merken ab (kürzere Seite, 0 = aus)'))} (${ul()})</span><input type="number" data-o="rest" data-u="1" inputmode="decimal" min="0" step="any" value="${esc(inU(st.rest))}"></label>
   </div>
-  <p class="note">${esc(T('Sägeblatt, Schnittrichtung, Besäumen und mehr stehen oben in der Leiste.'))}</p></div>
-</div><div class="outc"><div id="optc">${optHTML()}</div><div id="out"></div></div></div>
-<button class="fab" id="run" aria-label="${esc(T('Schnittplan berechnen'))}" title="${esc(T('Schnittplan berechnen'))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>`;
+  <p class="note">${esc(T('Sägeblatt, Schnittrichtung, Besäumen und mehr stehen unter „Säge & Einstellungen“.'))}</p></div>
+ <details class="card sset" open><summary><h2>${esc(T('Säge & Einstellungen'))}</h2></summary>${navHTML()}</details>
+ <div id="optc">${optHTML()}</div>
+</aside><div class="sbk${sideOpen?' open':''}" id="sbk"></div><main class="outc"><div id="out"></div></main></div>
+<button class="sbt" id="sopen" aria-controls="side" aria-expanded="${sideOpen}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>${esc(T('Optionen'))}</button>
+<button class="fab" id="run" aria-label="${esc(T('Schnittplan berechnen'))}" title="${esc(T('Schnittplan berechnen'))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
+<button class="fab fdel" id="nproj" aria-label="${esc(T('Neues Projekt – alle Teile löschen'))}" title="${esc(T('Neues Projekt – alle Teile löschen'))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`;
 }
 function optHTML(){
  const lab=(l,h)=>`<span class="ol">${esc(T(l))}<button class="inf" data-inf aria-label="Info">i</button><small hidden>${esc(T(h))}</small></span>`;
@@ -460,7 +541,18 @@ function etypesHTML(){
  </div></div>`).join('');
 }
 function drawInputs(){$('parts').innerHTML=partsHTML();$('etypes').innerHTML=etypesHTML();$('stock').innerHTML=stockHTML();drawProj()}
-function renderAll(){shell();drawInputs();renderOut();setNavH();drawUser()}
+function renderAll(){const sc=$('side')?.scrollTop||0;shell();drawInputs();renderOut();setNavH();drawUser();const sd=$('side');if(sd)sd.scrollTop=sc}
+/* Seiten-Panel (Handy: schwebend) */
+const mob=()=>matchMedia('(max-width:960px)').matches;
+function sideSet(o){sideOpen=!!o;$('side')?.classList.toggle('open',sideOpen);$('sbk')?.classList.toggle('open',sideOpen);
+ const b=$('sopen');if(b)b.setAttribute('aria-expanded',sideOpen);document.body.classList.toggle('sopen',sideOpen&&mob())}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#sopen')){sideSet(true);return}
+ if(t.closest('#sclose')||t.closest('#sbk')){sideSet(false);return}
+ if(t.closest('[data-run]')){sideSet(false);compute();return}
+ if(t.closest('#run')&&sideOpen)sideSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sideOpen&&!TR&&!$('wov')&&!$('gov'))sideSet(false)});
+addEventListener('resize',()=>{if(!mob()&&sideOpen)sideSet(false)});
 const setNavH=()=>{const n=document.querySelector('.nav');document.documentElement.style.setProperty('--navh',(n&&getComputedStyle(n).position==='sticky'?n.offsetHeight:0)+'px')};
 addEventListener('resize',setNavH);
 
@@ -499,6 +591,39 @@ function pack(items,stock,kerf,tr,minT,split,fit,small,one){
  }
  return{sheets,un};
 }
+/* Bewertung eines Ergebnisses (auch im Hintergrund-Worker benutzt) */
+function evalR(r){
+ r.q=r.sheets.reduce((s,sh)=>{const u=sh.pl.reduce((a,x)=>a+x.w*x.h,0)/(sh.S.l*sh.S.b);return s+u*u},0);
+ r.area=r.sheets.reduce((s,sh)=>s+sh.S.l*sh.S.b,0);r.cuts=r.sheets.reduce((s,sh)=>s+sh.cuts,0);return r;
+}
+function betterR(a,b,cutsGoal){if(a.un.length!==b.un.length)return a.un.length<b.un.length;if(Math.abs(a.area-b.area)>1)return a.area<b.area;
+ if(cutsGoal)return a.cuts!==b.cuts?a.cuts<b.cuts:a.q>b.q;return Math.abs(a.q-b.q)>1e-9?a.q>b.q:a.cuts<b.cuts}
+/* Tiefen-Optimierung: verändert die Reihenfolge der Teile zufällig (Tauschen, Verschieben, Umdrehen)
+   und behält jede Variante, die nicht schlechter ist. Läuft im Web Worker, die Seite bleibt bedienbar. */
+function deepSearch(d){
+ let seed=d.seed>>>0||1;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,ri=n=>Math.floor(rnd()*n);
+ const out=[],t0=Date.now(),per=d.ms/Math.max(1,d.mats.length);let tries=0;
+ d.mats.forEach((m,mi)=>{
+  const byIx=new Map(m.its.map(x=>[x.ix,x])),stk=m.stk,end=Math.min(t0+d.ms,Date.now()+per);
+  const run=(ord,sp,f,sm)=>{tries++;const r=evalR(pack(ord,stk,d.kerf,d.tr,d.minT,sp,f,sm,d.one));r.cfg=[sp,f,sm];return r};
+  let curO=m.start.map(i=>byIx.get(i)),[sp0,f0,sm0]=m.cfg,cur=run(curO,sp0,f0,sm0),best=cur,bestO=curO,base=cur,stall=0;
+  const n=curO.length;
+  while(Date.now()<end&&n>1){
+   const o=curO.slice(),k=ri(4);
+   if(k===0){const a=ri(n),b=ri(n);[o[a],o[b]]=[o[b],o[a]]}
+   else if(k===1){const a=ri(n),b=ri(n);o.splice(b,0,o.splice(a,1)[0])}
+   else if(k===2){let a=ri(n),b=ri(n);if(a>b)[a,b]=[b,a];const seg=o.slice(a,b+1).reverse();o.splice(a,seg.length,...seg)}
+   else{const a=ri(n),b=Math.min(n,a+1+ri(4));const seg=o.splice(a,b-a);o.splice(ri(o.length+1),0,...seg)}
+   const sp=d.splits[ri(d.splits.length)],f=ri(2),sm=stk.length>1?ri(2):0,r=run(o,sp,f,sm);
+   if(!betterR(cur,r,d.cutsGoal)){cur=r;curO=o;stall=betterR(r,best,d.cutsGoal)?0:stall+1}else stall++;
+   if(betterR(r,best,d.cutsGoal)){best=r;bestO=o}
+   if(stall>400){curO=bestO.slice();cur=best;for(let j=0;j<Math.max(2,n>>3);j++){const a=ri(n),b=ri(n);[curO[a],curO[b]]=[curO[b],curO[a]]}stall=0}
+  }
+  out.push({better:best!==base&&betterR(best,base,d.cutsGoal),un:best.un.map(x=>x.ix),
+   sheets:best.sheets.map(sh=>({si:sh.si,cuts:sh.cuts,cl:sh.cl,pl:sh.pl.map(x=>({x:x.x,y:x.y,w:x.w,h:x.h,rot:x.rot,ix:x.p.ix}))}))});
+ });
+ return{tok:d.tok,mats:out,tries};
+}
 function optimize(){
  const kerf=Math.max(0,num(st.kerf)),trim=Math.max(0,num(st.trim)),sub=!!st.sub&&!!st.oEdge,minT=Math.max(0,num(st.minT)),M=st.oMat?mats():['*'];
  const tr=[0,1,2,3].map(j=>st.ts[j]?trim:0);
@@ -510,8 +635,8 @@ function optimize(){
   for(let j=0;j<q&&j<2000;j++)if(l>0&&b>0)items.push({n:p.n||(T('Teil')+' '+(i+1)),l,b,fl,fb,r:st.oGrain?!!p.r:true,c:i,k,m,mn})});
  const orders=[(a,b)=>b.l*b.b-a.l*a.b,(a,b)=>Math.max(b.l,b.b)-Math.max(a.l,a.b),(a,b)=>b.l-a.l||b.b-a.b,(a,b)=>b.b-a.b||b.l-a.l,(a,b)=>(b.l+b.b)-(a.l+a.b)];
  const splits=st.first==='laengs'?[0]:st.first==='quer'?[1]:[0,1,2],cutsGoal=st.goal==='cuts';
- const better=(a,b)=>{if(a.un.length!==b.un.length)return a.un.length<b.un.length;if(Math.abs(a.area-b.area)>1)return a.area<b.area;
-  if(cutsGoal)return a.cuts!==b.cuts?a.cuts<b.cuts:a.q>b.q;return Math.abs(a.q-b.q)>1e-9?a.q>b.q:a.cuts<b.cuts};
+ items.forEach((x,i)=>x.ix=i);
+ const better=(a,b)=>betterR(a,b,cutsGoal),mm=[];
  const all={sheets:[],un:[]};
  for(const mat of M){
   const its=items.filter(x=>x.m===mat),stk=st.oMat?stock.filter(s=>s.n===mat):stock;if(!its.length)continue;
@@ -519,19 +644,60 @@ function optimize(){
   let best=null;
   for(const o of orders){const it=its.slice().sort(o);
    for(const sp of splits)for(let f=0;f<2;f++)for(let sm=0;sm<(stk.length>1?2:1);sm++){
-    const r=pack(it,stk,kerf,tr,minT,sp,f,sm,!!st.oOne);
-    r.q=r.sheets.reduce((s,sh)=>{const u=sh.pl.reduce((a,x)=>a+x.w*x.h,0)/(sh.S.l*sh.S.b);return s+u*u},0);
-    r.area=r.sheets.reduce((s,sh)=>s+sh.S.l*sh.S.b,0);r.cuts=r.sheets.reduce((s,sh)=>s+sh.cuts,0);
+    const r=evalR(pack(it,stk,kerf,tr,minT,sp,f,sm,!!st.oOne));r.ord=it;r.cfg=[sp,f,sm];
     if(!best||better(r,best))best=r;
    }}
-  const sig=sh=>[sh.S.n,sh.S.l,sh.S.b,...sh.pl.slice().sort((a,b)=>a.y-b.y||a.x-b.x).map(x=>[x.x,x.y,x.w,x.h,x.p.c,x.p.l,x.p.b].join(','))].join('|');
-  const g=new Map();for(const sh of best.sheets){const s=sig(sh);if(!g.has(s))g.set(s,[]);g.get(s).push(sh)}
-  for(const a of g.values())all.sheets.push(...a);
+  mm.push({stk,its,best});
+  all.sheets.push(...groupSheets(best.sheets));
   all.un.push(...best.un);
  }
  Object.assign(all,{items,kerf,trim,et:sub&&items.some(x=>x.fl!==x.l||x.fb!==x.b),tr,first:st.first,restMin:Math.max(0,num(st.rest))});
+ all.deep={mm,kerf,tr,minT,one:!!st.oOne,cutsGoal,splits};
  return all;
 }
+/* gleiche Platten (gleicher Plan) hintereinander legen, damit sie gestapelt werden */
+function groupSheets(list){
+  const out=[];
+  const sig=sh=>[sh.S.n,sh.S.l,sh.S.b,...sh.pl.slice().sort((a,b)=>a.y-b.y||a.x-b.x).map(x=>[x.x,x.y,x.w,x.h,x.p.c,x.p.l,x.p.b].join(','))].join('|');
+  const g=new Map();for(const sh of list){const s=sig(sh);if(!g.has(s))g.set(s,[]);g.get(s).push(sh)}
+  for(const a of g.values())out.push(...a);
+  return out;
+}
+/* ---------- Tiefen-Optimierung im Hintergrund ---------- */
+const DEEP_MS={quick:0,normal:2500,deep:10000};
+let deepW=null,deepTok=0,deepURL=null;
+function deepStop(){if(deepW){deepW.terminate();deepW=null}const n=$('deepn');if(n)n.hidden=true}
+function deepStart(){
+ deepStop();
+ const ms=DEEP_MS[st.depth]??DEEP_MS.normal,D0=res&&res.deep;
+ if(!ms||!D0||!D0.mm.length||typeof Worker==='undefined')return;
+ if(D0.mm.every(m=>m.its.length<3))return;
+ try{
+  if(!deepURL)deepURL=URL.createObjectURL(new Blob([[pack,evalR,betterR,deepSearch].map(f=>f.toString()).join('\n')+'\nonmessage=e=>postMessage(deepSearch(e.data))'],{type:'text/javascript'}));
+  deepW=new Worker(deepURL);
+ }catch(e){deepW=null;return}
+ const tok=++deepTok,R=res;
+ deepW.onmessage=e=>{deepStop();if(e.data.tok===tok&&res===R)deepApply(e.data)};
+ deepW.onerror=()=>deepStop();
+ const n=$('deepn');if(n)n.hidden=false;
+ deepW.postMessage({tok,ms,seed:Date.now(),kerf:D0.kerf,tr:D0.tr,minT:D0.minT,one:D0.one,cutsGoal:D0.cutsGoal,splits:D0.splits,
+  mats:D0.mm.map(m=>({stk:m.stk,its:m.its.map(x=>({ix:x.ix,l:x.l,b:x.b,r:x.r})),start:m.best.ord.map(x=>x.ix),cfg:m.best.cfg}))});
+}
+function deepApply(d){
+ if(res.edited||isStale()||!d.mats.some(m=>m.better))return;
+ const before=res.sheets.length,wb=wastePct(res.sheets),sheets=[],un=[];
+ d.mats.forEach((m,i)=>{
+  const M=res.deep.mm[i];
+  if(!m.better){sheets.push(...groupSheets(M.best.sheets));un.push(...M.best.un);return}
+  const list=m.sheets.map(sh=>({si:sh.si,S:M.stk[sh.si],free:[],cuts:sh.cuts,cl:sh.cl,pl:sh.pl.map(x=>({x:x.x,y:x.y,w:x.w,h:x.h,rot:x.rot,p:res.items[x.ix]}))}));
+  const u=m.un.map(ix=>res.items[ix]);sheets.push(...groupSheets(list));un.push(...u);
+  M.best={...M.best,sheets:list,un:u};
+ });
+ res.sheets=sheets;res.un=un;res.sel=null;derive();gd=null;renderOut();
+ const k=before-sheets.length,wa=wastePct(sheets);
+ toast(k>0?T('Besserer Plan gefunden: {n} Platte(n) weniger',{n:k}):T('Besserer Plan gefunden: Verschnitt {a} % → {b} %',{a:wb.toFixed(1),b:wa.toFixed(1)}));
+}
+const wastePct=sh=>{const A=sh.reduce((s,x)=>s+x.S.l*x.S.b,0),P=sh.reduce((s,x)=>s+x.pl.reduce((a,p)=>a+p.w*p.h,0),0);return A?100*(1-P/A):0};
 /* ---------- Schnittfolge aus dem Plan ableiten (auch nach Bearbeiten) ---------- */
 const EPS=0.5;
 const usable=sh=>{const t=res.tr,S=sh.S;return{x:t[2],y:t[0],w:S.l-t[2]-t[3],h:S.b-t[0]-t[1]}};
@@ -603,7 +769,7 @@ const gName=g=>g.cnt>1?`${g.a}–${g.b}`:`${g.a}`;
 const gId=(g,x)=>g.cnt>1?`${g.a}–${g.b}-${x.pos}`:x.id;
 
 /* ---------- Plan-Geometrie (gemeinsam für Bildschirm und PDF) ---------- */
-const C={paper:'#ffffff',waste:'#e9ecee',hatch:'#d2d8db',sheet:'#6f7c83',wood:['#c8ecc9','#c6dcf7','#f9cccc','#fbefb3','#e0d2f5','#fdd9b8','#bfeee6','#f7cfe6'],woodL:'#7d878d',woodT:'#22292d',idT:'#4f5a60',dim:'#1d2226',main:'#1d4ed8',edge:'#e6007e'};
+const C={paper:'#ffffff',waste:'#e9ecee',hatch:'#d2d8db',sheet:'#6f7c83',wood:['#c8ecc9','#c6dcf7','#f9cccc','#fbefb3','#e0d2f5','#fdd9b8','#bfeee6','#f7cfe6'],woodL:'#7d878d',woodT:'#22292d',idT:'#4f5a60',dim:'#1d2226',main:'#1d4ed8',cut:'#dc2626',edge:'#e6007e'};
 const PV=()=>({f:1,col:1,dim:1,num:1,lab:st.oLab,tr:0});
 const tp=r=>({x:r.y,y:r.x,w:r.h,h:r.w});
 const tview=g=>({...g,sh:{...g.sh,S:{...g.sh.S,l:g.sh.S.b,b:g.sh.S.l},pl:g.sh.pl.map((x,i)=>({...x,...tp(x),rot:!x.rot,_i:i})),rests:(g.sh.rests||[]).map(r=>({...tp(r),ow:r.w,oh:r.h}))}});
@@ -630,6 +796,7 @@ function plan(g,V=PV()){
   const idS=gId(g,x),is=Math.min(ts*0.72*vf,x.h*0.2,x.w*0.9/(idS.length*0.56));
   if(V.num&&is>=M*0.0055)P.push({t:'t',x:x.x+e+M*0.006,y:x.y+e+M*0.004+is,s:is,str:idS,a:'s',rot:0,c:C.idT});
   if(V.sel===pi)P.push({t:'r',x:x.x,y:x.y,w:x.w,h:x.h,f:'rgba(46,125,50,.18)',s:'#2e7d32',sw:M*0.006});
+  if(V.dn&&V.dn.has(x.pos)){const cc=Math.min(x.w*0.3,x.h*0.3,ts*1.5*vf);P.push({t:'r',x:x.x,y:x.y,w:x.w,h:x.h,f:'rgba(46,125,50,.30)',s:'#2e7d32',sw:M*0.0035});P.push({t:'t',x:x.x+x.w-e-cc*0.55,y:x.y+e+cc*0.95,s:cc,str:'✓',a:'m',rot:0,b:1,c:'#1b5e20'})}
   P.push({t:'/g'});
  }
  for(const r of sh.rests||[]){
@@ -655,10 +822,11 @@ function plan(g,V=PV()){
  if(V.dim){chain(xs,'top');chain(ys,'left');chain([0,S.l],'bottom',1);chain([0,S.b],'right',1)}
  if(V.hl){
   const ln=n=>{let R=n.R,d=n.d;if(V.tr){R=tp(R);d=d==='x'?'y':'x'}const m=n.c+kerf0/2;return d==='x'?{x1:R.x+m,y1:R.y,x2:R.x+m,y2:R.y+R.h}:{x1:R.x,y1:R.y+m,x2:R.x+R.w,y2:R.y+m}};
-  for(const n of V.hl.done)P.push({t:'l',...ln(n),c:'#56636a',sw:M*0.003});
+  V.hl.done.forEach((n,i,a)=>P.push({t:'l',...ln(n),c:'#56636a',sw:M*0.003,k:i===a.length-1?'gprev':''}));
   const c=V.hl.cur,R=V.tr?tp(c.R):c.R;
-  P.push({t:'r',...R,f:'rgba(214,64,43,.10)',s:C.main,sw:M*0.003,dash:[M*0.01,M*0.006]});
-  P.push({t:'l',...ln(c),c:C.main,sw:M*0.009});
+  /* Geführter Zuschnitt: aktueller Schnitt in Rot */
+  P.push({t:'r',...R,f:'rgba(220,38,38,.10)',s:C.cut,sw:M*0.003,dash:[M*0.01,M*0.006],k:'gcr'});
+  P.push({t:'l',...ln(c),c:C.cut,sw:M*0.009,k:'gcl'});
  }
  return{P,bx:-out,by:-out,bw:S.l+2*out,bh:S.b+2*out,M};
 }
@@ -669,8 +837,8 @@ function toSVG(pl,idx,attr=''){
  <rect x="${pl.bx}" y="${pl.by}" width="${pl.bw}" height="${pl.bh}" fill="${C.paper}"/>`;
  for(const p of pl.P){
   if(p.t==='g'){g+=`<g data-pi="${p.pi}">`;continue}if(p.t==='/g'){g+='</g>';continue}
-  if(p.t==='r')g+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${p.f==='hatch'?`url(#${id})`:p.f||'none'}" stroke="${p.s}" stroke-width="${p.sw}"${p.dash?` stroke-dasharray="${p.dash.join(' ')}"`:''}/>`;
-  else if(p.t==='l')g+=`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" stroke="${p.c}" stroke-width="${p.sw}"${p.dash?` stroke-dasharray="${p.dash.join(' ')}"`:''}/>`;
+  if(p.t==='r')g+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${p.f==='hatch'?`url(#${id})`:p.f||'none'}" stroke="${p.s}" stroke-width="${p.sw}"${p.dash?` stroke-dasharray="${p.dash.join(' ')}"`:''}${p.k?` class="${p.k}"`:''}/>`;
+  else if(p.t==='l')g+=`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" stroke="${p.c}" stroke-width="${p.sw}"${p.dash?` stroke-dasharray="${p.dash.join(' ')}"`:''}${p.k?` class="${p.k}"`:''}/>`;
   else g+=`<text x="${p.x}" y="${p.y}" font-size="${p.s}" fill="${p.c}"${p.b?' font-weight="700"':''} text-anchor="${p.a==='m'?'middle':'start'}"${p.rot?` transform="rotate(-90 ${p.x} ${p.y})"`:''}>${esc(p.str)}</text>`;
  }
  return g+'</svg>';
@@ -700,8 +868,9 @@ const FMTS=()=>[
  {t:`A4 · 2 ${T('Spalten')} · 105 × 48 mm · 12 ${T('pro Blatt')} (${T('z. B.')} Zweckform 3424)`,w:105,h:48,c:2,r:6,mx:0,my:4.5},
  {t:`A4 · 2 ${T('Spalten')} · 105 × 57 mm · 10 ${T('pro Blatt')} (${T('z. B.')} Zweckform 3425)`,w:105,h:57,c:2,r:5,mx:0,my:6},
  {t:`${T('Etikettendrucker')} · 100 × 50 mm · ${T('1 pro Seite')}`,w:100,h:50,c:1,r:1,mx:0,my:0,page:[100,50]},
- {t:`${T('Etikettendrucker')} · 62 × 29 mm · ${T('1 pro Seite')}`,w:62,h:29,c:1,r:1,mx:0,my:0,page:[62,29]}];
-let fmtSel=0;try{fmtSel=Math.min(+localStorage.getItem(KEY+'f')||0,4)}catch(e){}
+ {t:`${T('Etikettendrucker')} · 62 × 29 mm · ${T('1 pro Seite')}`,w:62,h:29,c:1,r:1,mx:0,my:0,page:[62,29]},
+ {t:`A4 · 2 ${T('Spalten')} · 4 ${T('Reihen')} · 105 × 74 mm · 8 ${T('pro Blatt')} (${T('z. B.')} Zweckform 3427)`,w:105,h:74.25,c:2,r:4,mx:0,my:0}];
+let fmtSel=5;try{const v=localStorage.getItem(KEY+'f2');if(v!==null)fmtSel=Math.min(+v||0,FMTS().length-1)}catch(e){}
 const colsLB=()=>cfg.ord==='lb'?['l','b']:['b','l'];
 const pct=v=>v.toLocaleString(loc(),{maximumFractionDigits:1});
 const ICO={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.7-1.5"/>',
@@ -710,11 +879,11 @@ const ICO={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 1
  rul:'<rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',num:'<path d="M10 6h11M10 12h11M10 18h11M4 4.5l1.5-1V9M3.5 15h3l-3 4h3"/>',
  rot:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
-const srcSig=()=>{const{job,oLab,...r}=st;return JSON.stringify(r)};
-const setSnap=()=>({kerf:num(st.kerf),trim:num(st.trim),ts:st.ts.join(''),minT:num(st.minT),first:st.first,goal:st.goal,oOne:+!!st.oOne,oMat:+!!st.oMat,oEdge:+!!st.oEdge,oGrain:+!!st.oGrain});
+const srcSig=()=>{const{job,oLab,done,...r}=st;return JSON.stringify(r)};
+const setSnap=()=>({kerf:num(st.kerf),trim:num(st.trim),ts:st.ts.join(''),minT:num(st.minT),first:st.first,goal:st.goal,depth:st.depth,oOne:+!!st.oOne,oMat:+!!st.oMat,oEdge:+!!st.oEdge,oGrain:+!!st.oGrain});
 const isStale=()=>res?srcSig()!==res.src:true;
 function updStale(){const s=isStale(),b=$('stl');if(b)b.hidden=!s;$('run')?.classList.toggle('st',s);const d=$('sdot');if(d)d.hidden=!s}
-function compute(quiet){res=optimize();res.src=srcSig();res.set=setSnap();res.sel=null;derive();gd=null;renderOut();if(!quiet)toast(T('Schnittplan berechnet'))}
+function compute(quiet){deepStop();res=optimize();res.src=srcSig();res.set=setSnap();res.sel=null;derive();gd=null;renderOut();if(!quiet)toast(T('Schnittplan berechnet'));deepStart()}
 let ovTab=0,gd=null,gdLast=0;
 const m2=a=>(a/1e6).toLocaleString(loc(),{minimumFractionDigits:2,maximumFractionDigits:2})+' m²';
 function setKPI(){
@@ -729,10 +898,12 @@ function tbHTML(){
  ${b('zr','<b>1:1</b>','Zoom zurücksetzen',undefined,view.z===1)}${b('zi',ico('zi'),'Vergrößern')}${b('zo',ico('zo'),'Verkleinern')}<i class="sep"></i>
  ${b('fi','<b>A+</b>','Schrift größer')}${b('fo','<b>A−</b>','Schrift kleiner')}<i class="sep"></i>
  ${b('col',ico('pal'),'Farben',!!view.col)}${b('dim',ico('rul'),'Maße',!!view.dim)}${b('num',ico('num'),'Nummern',!!view.num)}${b('tr',ico('rot'),'Ansicht drehen',!!view.tr)}
- <button class="stale" id="stl"${isStale()?'':' hidden'}>⟳ ${esc(T('Schnittplan veraltet'))}</button></div>`;
+ <button class="stale" id="stl"${isStale()?'':' hidden'}>⟳ ${esc(T('Schnittplan veraltet'))}</button><span class="note" id="deepn"${deepW?'':' hidden'}>⏳ ${esc(T('Suche besseren Plan …'))}</span></div>`;
 }
+const fold={sf:false,tl:false,zl:false};
 function renderOut(){
  const o=$('out');if(!o)return;
+ if(!o.dataset.fold){o.dataset.fold=1;o.addEventListener('toggle',ev=>{const k=ev.target.dataset&&ev.target.dataset.fold;if(k)fold[k]=ev.target.open},true)}
  if(!res){o.innerHTML=tbHTML()+`<div class="card"><h2>${esc(T('Schnittplan'))}</h2><p class="note">${esc(T('Erst auf ▶ tippen, dann wird der Schnittplan berechnet.'))}</p></div>`;setKPI();updStale();return}
  const{sheets,un,items}=res;
  const klT=new Map();for(const p of items)p.k.forEach((v,j)=>{if(v)klT.set(v,(klT.get(v)||0)+(j<2?p.fl:p.fb)/1000)});
@@ -751,7 +922,7 @@ function renderOut(){
  G.forEach((g,i)=>{const sh=g.sh;
   const u=sh.pl.reduce((a,y)=>a+y.w*y.h,0)/(sh.S.l*sh.S.b)*100,sel=res.sel&&res.sel.g===i?res.sel.i:undefined;
   h+=`<div class="card sheet"><div class="sh"><div class="big">${esc(T('Platte'))} ${gName(g)} ${esc(T('von'))} ${sheets.length} · ${esc(sh.S.n)}${g.cnt>1?`<span class="stk">${esc(T('{n}× schneiden',{n:g.cnt}))}</span>`:''}</div><span>${dimStr(sh.S.l,sh.S.b)} ${ul()} · ${pct(u)} % ${esc(T('genutzt'))} · ${sh.cuts} ${esc(T('Schnitte'))} · ${pct(sh.cl/1000)} ${esc(T('m Schnittlänge'))}</span></div>
-  <div class="pw${view.edit?' ed':''}" style="--z:${view.z}">${toSVG(plan(g,{...view,lab:st.oLab,sel}),i,`data-g="${i}"`)}</div>
+  <div class="pw${view.edit?' ed':''}" style="--z:${view.z}">${toSVG(plan(g,{...view,lab:st.oLab,sel,dn:doneOf(g)}),i,`data-g="${i}"`)}</div>
   ${sh.bad?`<div class="warn" style="margin:10px 0 0">${esc(T('Nicht mit durchgehenden Schnitten machbar – Teile anders anordnen.'))}</div>`:''}
   ${view.edit?`<div class="edb"><p class="note">${esc(T('Bearbeiten: Teil ziehen zum Verschieben, antippen zum Auswählen. ▶ rechnet neu und verwirft Änderungen.'))}</p>${sel!==undefined?`<div class="btns"><button data-ea="rot" data-g="${i}">${esc(T('Drehen'))}</button><button data-ea="del" data-g="${i}">${esc(T('Entfernen'))}</button><button data-ea="none">${esc(T('Abwählen'))}</button></div>`:''}</div>`:''}
   <table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th>${esc(T('Kante'))}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Nr.'))}</th></tr></thead><tbody>
@@ -774,14 +945,15 @@ function renderOut(){
  <table class="kv">${ovTab===0?gesamt.map(([k,v])=>`<tr><td>${esc(T(k))}</td><td>${v}</td></tr>`).join(''):einst.map(([k,v,c])=>`<tr><td>${esc(T(k))}${c}</td><td>${esc(v)}</td></tr>`).join('')}</table>
  ${ovTab===1&&isStale()?`<p class="note">${esc(T('Geändert seit der Berechnung – ▶ tippen.'))}</p>`:''}${res.edited?`<p class="note">${esc(T('Plan bearbeitet'))}</p>`:''}</div>`;
  /* Schnittfolge */
- h+=`<div class="card"><h2>${esc(T('Schnittfolge'))}</h2><div class="gz"><span>${esc(T('Geführter Zuschnitt'))}</span><b>${cuts} ${esc(T('Schnitte'))}</b> · ${sheets.length} ${esc(T('Platten'))}</div>
+ h+=`<details class="card fold" data-fold="sf"${fold.sf?' open':''}><summary><h2>${esc(T('Schnittfolge'))}</h2><span class="fsub">${cuts} ${esc(T('Schnitte'))}</span></summary><div class="gz"><span>${esc(T('Geführter Zuschnitt'))}</span><b>${cuts} ${esc(T('Schnitte'))}</b> · ${sheets.length} ${esc(T('Platten'))}</div>
  <button class="pri wide" id="gstart">▶ ${esc(T('Starten'))}</button>
  ${G.map(g=>`<h3 class="sq">${esc(T('Platte'))} ${gName(g)}${g.cnt>1?` <span class="stk">${esc(T('{n}× schneiden',{n:g.cnt}))}</span>`:''}</h3><table class="cl"><thead><tr><th>#</th><th>${esc(T('Teil'))}</th><th>${esc(T('Schnitt'))}</th><th>${esc(T('Ergebnis'))}</th></tr></thead><tbody>
- ${g.sh.seq.map((n,k)=>`<tr><td>${k+1}</td><td>${dimStr(n.R.w,n.R.h)}</td><td>${n.d}=${fmt(n.c)}</td><td>${esc(resTxt(n))}</td></tr>`).join('')}</tbody></table>`).join('')}</div>`;
+ ${g.sh.seq.map((n,k)=>`<tr><td>${k+1}</td><td>${dimStr(n.R.w,n.R.h)}</td><td>${n.d}=${fmt(n.c)}</td><td>${esc(resTxt(n))}</td></tr>`).join('')}</tbody></table>`).join('')}</details>`;
+ h+=progHTML();
  /* Drucken */
  const F=FMTS();
  h+=`<div class="card acts-card"><h2>${esc(T('Drucken & Etiketten'))}</h2>
- <div class="acts"><button class="pri" id="plan">${esc(T('Schnittplan als PDF'))}</button><button id="lists">${esc(T('Listen als PDF'))}</button>${standalone?`<button id="prt">${esc(T('Drucken'))}</button>`:''}<button id="copy">${esc(T('Schnittliste kopieren'))}</button><button id="csvout">${esc(T('Schnittliste als CSV'))}</button></div>
+ <div class="acts"><button class="pri" id="share">${esc(T('Teilen'))}</button><button class="pri" id="plan">${esc(T('Schnittplan als PDF'))}</button><button id="lists">${esc(T('Listen als PDF'))}</button>${standalone?`<button id="prt">${esc(T('Drucken'))}</button>`:''}<button id="copy">${esc(T('Schnittliste kopieren'))}</button><button id="csvout">${esc(T('Schnittliste als CSV'))}</button><button id="cncout">${esc(T('CNC-Export'))}</button></div>
  <div class="acts" style="margin-top:10px"><select id="fmt" aria-label="${esc(T('Etikettenformat'))}">${F.map((f,k)=>opt(k,fmtSel,f.t)).join('')}</select>
  <button class="pri" id="pdf">${esc(T('Etiketten als PDF'))}</button></div>
  <p class="note" id="pnote">${esc(T('Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.',{n:npl}))}</p>
@@ -791,10 +963,10 @@ function renderOut(){
  if(nr)h+=`<div class="card"><h2>${nr} ${esc(T(nr>1?'Reststücke':'Reststück'))}</h2><p class="note" style="margin-top:0">${esc(T('Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.'))}</p><div class="btns"><button id="r2s">${esc(T('Reste ins Lager übernehmen'))}</button></div></div>`;
  /* Teileliste + Zuschnittliste */
  const PL=partList(),CL=cutList();
- h+=`<div class="card"><h2>${esc(T('Teileliste'))}</h2><table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Material'))}</th><th>${esc(T('Maserung'))}</th><th class="n">${esc(T('platziert'))}</th></tr></thead><tbody>
- ${PL.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r[c1])}</td><td class="n">${fmt(r[c2])}</td><td class="n">${r.q}</td><td>${esc(r.k)||'–'}</td><td>${esc(r.m)}</td><td>${r.g?'↔':'–'}</td><td class="n">${r.ok<r.q?`<b style="color:var(--red)">${r.ok}</b>`:r.ok}</td></tr>`).join('')}</tbody></table></div>
- <div class="card"><h2>${esc(T('Zuschnittliste'))}</h2><table class="cl stack"><thead><tr><th>${esc(T('Nr.'))}</th><th>${esc(T('Teil'))}</th><th class="n">${esc(T('Zuschnitt'))}</th><th class="n">${esc(T('fertig'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Platte'))}</th></tr></thead><tbody>
- ${CL.map(r=>`<tr><td><small>${esc(r.id)}</small></td><td>${esc(r.n)}${r.rot?` <small>(${esc(T('gedreht'))})</small>`:''}</td><td class="n">${dimStr(r.l,r.b)}</td><td class="n">${dimStr(r.fl,r.fb)}</td><td>${esc(r.k)||'–'}</td><td>${r.sheet} · ${esc(r.mat)}</td></tr>`).join('')}</tbody></table></div>`;
+ h+=`<details class="card fold" data-fold="tl"${fold.tl?' open':''}><summary><h2>${esc(T('Teileliste'))}</h2><span class="fsub">${PL.reduce((n,r)=>n+r.q,0)} ${esc(T('Teile'))}</span></summary><table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Material'))}</th><th>${esc(T('Maserung'))}</th><th class="n">${esc(T('platziert'))}</th></tr></thead><tbody>
+ ${PL.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${fmt(r[c1])}</td><td class="n">${fmt(r[c2])}</td><td class="n">${r.q}</td><td>${esc(r.k)||'–'}</td><td>${esc(r.m)}</td><td>${r.g?'↔':'–'}</td><td class="n">${r.ok<r.q?`<b style="color:var(--red)">${r.ok}</b>`:r.ok}</td></tr>`).join('')}</tbody></table></details>
+ <details class="card fold" data-fold="zl"${fold.zl?' open':''}><summary><h2>${esc(T('Zuschnittliste'))}</h2><span class="fsub">${CL.length} ${esc(T('Teile'))}</span></summary><table class="cl stack"><thead><tr><th>${esc(T('Nr.'))}</th><th>${esc(T('Teil'))}</th><th class="n">${esc(T('Zuschnitt'))}</th><th class="n">${esc(T('fertig'))}</th><th>${esc(T('Kante'))}</th><th>${esc(T('Platte'))}</th></tr></thead><tbody>
+ ${CL.map(r=>`<tr><td><small>${esc(r.id)}</small></td><td>${esc(r.n)}${r.rot?` <small>(${esc(T('gedreht'))})</small>`:''}</td><td class="n">${dimStr(r.l,r.b)}</td><td class="n">${dimStr(r.fl,r.fb)}</td><td>${esc(r.k)||'–'}</td><td>${r.sheet} · ${esc(r.mat)}</td></tr>`).join('')}</tbody></table></details>`;
  o.innerHTML=h;updStale();
 }
 function partList(){
@@ -805,8 +977,8 @@ function partList(){
 function cutList(){const out=[];res.sheets.forEach(sh=>sh.pl.forEach(x=>out.push({id:x.id,n:x.p.n,l:x.p.l,b:x.p.b,fl:x.p.fl,fb:x.p.fb,k:kTxt(x.p.k),sheet:sh.n,mat:sh.S.n,rot:x.rot})));return out}
 /* Geführter Zuschnitt */
 function gdOpen(){const steps=[];res.G.forEach(g=>g.sh.seq.forEach((n,k)=>steps.push({g,k,n})));if(!steps.length)return;
- gd={steps,i:gd&&gd.steps.length===steps.length?gd.i:0};gdDraw()}
-function gdDraw(){let ov=$('gov');if(!ov){ov=document.createElement('div');ov.id='gov';ov.className='ovl';document.body.appendChild(ov)}
+ gd={steps,i:gd&&gd.steps.length===steps.length?gd.i:0};gdPrev=null;gdDraw(0)}
+function gdDraw(dir=0){let ov=$('gov');if(!ov){ov=document.createElement('div');ov.id='gov';ov.className='ovl';document.body.appendChild(ov)}
  const s=gd.steps[gd.i],g=s.g,n=s.n,K=g.sh.seq.length,last=gd.i===gd.steps.length-1;
  ov.innerHTML=`<div class="dlg wide" role="dialog" aria-modal="true" aria-label="${esc(T('Geführter Zuschnitt'))}"><div class="dh"><h2>${esc(T('Geführter Zuschnitt'))}</h2><button id="gx" aria-label="${esc(T('Schließen'))}">×</button></div>
  <div class="gb"><div class="gst">${esc(T('Platte'))} ${gName(g)} ${esc(T('von'))} ${res.sheets.length}${g.cnt>1?` <span class="stk">${esc(T('{n}× schneiden',{n:g.cnt}))}</span>`:''} · ${esc(T('Schnitt {k} von {n}',{k:s.k+1,n:K}))}</div>
@@ -814,7 +986,42 @@ function gdDraw(){let ov=$('gov');if(!ov){ov=document.createElement('div');ov.id
  <div class="pw">${toSVG(plan(g,{...view,lab:st.oLab,hl:{done:g.sh.seq.slice(0,s.k),cur:n}}),'gd')}</div>
  <div class="gprog"><i style="width:${(gd.i+1)/gd.steps.length*100}%"></i></div><p class="note">${gd.i+1} / ${gd.steps.length}</p></div>
  <div class="df"><button id="gp"${gd.i?'':' disabled'}>◀ ${esc(T('Zurück'))}</button><button id="gr"${gd.i?'':' disabled'}>⟲</button><button class="pri" id="gn">${last?esc(T('Fertig!')):esc(T('Weiter'))+' ▶'}</button></div></div>`;
- $('gn').focus();
+ $('gn').focus();gdAnim(dir);
+}
+/* Animationen: Schnitt läuft von Kante zu Kante, Teile blenden ein, Text gleitet, Maß zählt */
+let gdRun=0,gdPrev=null;
+const gEase=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function gdAnim(dir){
+ const id=++gdRun,ov=$('gov');if(!ov)return;
+ const s=gd.steps[gd.i],pv=gdPrev;gdPrev={f:(gd.i+1)/gd.steps.length,c:s.n.c};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const bar=ov.querySelector('.gprog i');
+ if(bar&&pv){bar.style.transition='none';bar.style.width=pv.f*100+'%';bar.getBoundingClientRect();bar.style.transition='';bar.style.width=gdPrev.f*100+'%'}
+ if(dir)ov.querySelectorAll('.gst,.gcut').forEach((e,k)=>e.animate([{opacity:0,transform:`translateX(${dir*24}px)`},{opacity:1,transform:'none'}],{duration:280,delay:k*40,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+ const b=ov.querySelector('.gcut b');
+ if(b&&pv&&dir&&pv.c!==s.n.c){const pre=s.n.d+'=',a=pv.c,z=s.n.c,t0=performance.now();
+  const f=now=>{if(id!==gdRun||!b.isConnected)return;const t=Math.min(1,(now-t0)/450);b.textContent=pre+fmt(t<1?Math.round(a+(z-a)*gEase(t)):z);if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ const svg=ov.querySelector('.pw svg'),ln=svg&&svg.querySelector('line.gcl');if(!ln)return;
+ const x1=+ln.getAttribute('x1'),y1=+ln.getAttribute('y1'),x2=+ln.getAttribute('x2'),y2=+ln.getAttribute('y2'),len=Math.hypot(x2-x1,y2-y1),sw=+ln.getAttribute('stroke-width');
+ ln.setAttribute('stroke-linecap','round');ln.setAttribute('stroke-dasharray',len);ln.setAttribute('stroke-dashoffset',len);
+ const NS='http://www.w3.org/2000/svg',mk=a=>{const c=document.createElementNS(NS,'circle');for(const k in a)c.setAttribute(k,a[k]);svg.appendChild(c);return c};
+ const halo=mk({r:sw*3.2,fill:C.cut,opacity:.3}),dot=mk({r:sw*1.3,fill:'#fff',stroke:C.cut,'stroke-width':sw*.55});
+ const rc=svg.querySelector('rect.gcr');if(rc)rc.style.opacity=0;
+ const prv=svg.querySelector('line.gprev');if(prv&&dir>0)prv.animate([{stroke:C.cut,strokeWidth:sw},{stroke:'#56636a'}],{duration:550,easing:'ease-out'});
+ const T=dir<0?350:750,t0=performance.now()+(dir<0?0:160);
+ const tick=now=>{
+  if(id!==gdRun||!ln.isConnected)return;
+  const t=Math.min(1,Math.max(0,(now-t0)/T)),e=gEase(t),cx=x1+(x2-x1)*e,cy=y1+(y2-y1)*e;
+  ln.setAttribute('stroke-dashoffset',len*(1-e));
+  for(const c of[dot,halo]){c.setAttribute('cx',cx);c.setAttribute('cy',cy)}
+  halo.setAttribute('opacity',.22+.12*Math.sin(now/60));
+  if(t<1)return requestAnimationFrame(tick);
+  ln.removeAttribute('stroke-dasharray');ln.removeAttribute('stroke-dashoffset');
+  ln.animate([{strokeWidth:sw},{strokeWidth:sw*1.6},{strokeWidth:sw}],{duration:380});
+  for(const c of[dot,halo])c.animate([{opacity:c===dot?1:.3},{opacity:0}],{duration:320,fill:'forwards'}).onfinish=()=>c.remove();
+  if(rc){rc.style.opacity='';rc.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out'})}
+ };
+ requestAnimationFrame(tick);
 }
 const gdClose=()=>{$('gov')?.remove()};
 /* Ziehen im Bearbeiten-Modus */
@@ -866,9 +1073,26 @@ async function saveData(name,data){
 }
 const saveDoc=(doc,name)=>saveData(name,doc.output('blob'));
 const libsOk=()=>{if(window.jspdf&&window.qrcode)return true;toast(T('PDF-Bausteine laden noch – kurz warten und nochmal tippen.'));return false};
+/* ---------- CNC-Export (cnc-export.js / cnc-export-ui.js) ---------- */
+// Plattenstärke aus dem Materialnamen lesen ("Spanplatte 19 weiß" → 19), sonst Wert aus dem Dialog
+const matThick=(n,def)=>{const m=String(n||'').match(/(?:^|[^\d,.])(\d{1,2}(?:[.,]\d)?)\s*(?:mm)?(?=$|[^\d])/);const v=m?num(m[1]):0;return v>=2&&v<=80?v:def};
+function cncPlan(o){
+ if(!res||!res.sheets.length)throw new Error(T('Erst den Schnittplan berechnen (▶).'));
+ const G=res.G||groups(),def=num(o&&o.thickness)||19;
+ return{unit:'mm',kerf:res.kerf,sheets:G.map(g=>{const sh=g.sh,S=sh.S,H=S.b;
+  return{name:T('Platte')+' '+gName(g)+(g.cnt>1?' '+g.cnt+'x':''),material:S.n,width:S.l,height:H,thickness:matThick(S.n,def),
+   parts:sh.pl.map(x=>{const k=x.p.k||[0,0,0,0],L=x.rot?{left:k[0],right:k[1],top:k[2],bottom:k[3]}:{top:k[0],bottom:k[1],left:k[2],right:k[3]};
+    // App: Nullpunkt links oben, y nach unten → CNC: links unten, y nach oben
+    return{id:x.id,name:x.p.n,x:x.x,y:H-x.y-x.h,w:x.w,h:x.h,rotated:!!x.rot,edges:{top:!!L.top,bottom:!!L.bottom,left:!!L.left,right:!!L.right}}})}})};
+}
+function openCNC(){
+ if(!window.SchnittCNCUI){toast(T('CNC-Export lädt noch – kurz warten und nochmal tippen.'));return}
+ if(!res||!res.sheets.length){toast(T('Erst den Schnittplan berechnen (▶).'));return}
+ SchnittCNCUI.open(o=>cncPlan(o),{save:(f)=>saveData(f.filename,new Blob([f.content],{type:f.mime}))});
+}
 const fname=(p,ext='pdf')=>p+'_'+(((st.job||'').trim().replace(/[^\wäöüÄÖÜß-]+/g,'_'))||'Zuschnitt')+'.'+ext;
 const pdfSafe=s=>String(s).replace(/[čć]/g,'c').replace(/[ČĆ]/g,'C').replace(/š/g,'s').replace(/Š/g,'S').replace(/ž/g,'z').replace(/Ž/g,'Z').replace(/đ/g,'dj').replace(/Đ/g,'Dj').replace(/[“”„]/g,'"').replace(/–/g,'-');
-function makePlanPDF(){
+function makePlanPDF(out){
  /* Layout: schmale Info-Spalte links (klein, tabellarisch), Plan rechts so groß wie möglich */
  const doc=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'l'}),W=297,H=210,m=7,SW=62,n=res.sheets.length,d=new Date().toLocaleDateString(loc()),job=pdfSafe((st.job||'').trim());
  const Tp=(s,v)=>pdfSafe(T(s,v)),[c1,c2]=colsLB(),hd={l:Tp('Länge'),b:Tp('Breite')},yMax=H-m-5,rh=3.3,cols=[0,9,38,47,49];
@@ -912,9 +1136,9 @@ function makePlanPDF(){
    while(c<nc&&idx<rows.length){const bx=m+c*(SW+5);let yy=m+10;head(bx,yy);yy+=rh+0.4;let j=0;while(idx<rows.length&&yy<=yMax){row(g,rows[idx],bx,yy,j++);yy+=rh;idx++}c++}
    foot()}
  });
- saveDoc(doc,fname('Schnittplan'));
+ if(out)return doc;saveDoc(doc,fname('Schnittplan'));
 }
-function makeListPDF(){
+function makeListPDF(out){
  const doc=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'p'}),W=210,H=297,m=12,[c1,c2]=colsLB(),hd={l:T('Länge'),b:T('Breite')};
  const job=pdfSafe((st.job||'').trim()),d=new Date().toLocaleDateString(loc());let y=m;
  const title=t=>{doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor('#1b2125');doc.text(pdfSafe(t),m,y+5);doc.setFontSize(10);doc.text(job,W-m,y+5,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor('#4a5459');doc.text(d,W-m,y+10,{align:'right'});y+=15};
@@ -932,7 +1156,7 @@ function makeListPDF(){
  doc.addPage();y=m;title(T('Schnittfolge'));
  res.G.forEach(g=>{if(y>H-30){doc.addPage();y=m}doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor('#1b2125');doc.text(pdfSafe(`${T('Platte')} ${gName(g)} · ${g.sh.S.n}${g.cnt>1?' · '+T('{n}× schneiden',{n:g.cnt}):''}`),m,y);y+=6;
   table([{h:'#',x:m,w:8,r:1},{h:T('Teil'),x:24,w:40},{h:T('Schnitt'),x:68,w:28},{h:T('Ergebnis'),x:100,w:98}],g.sh.seq.map((n,k)=>[k+1,dimStr(n.R.w,n.R.h),n.d+'='+fmt(n.c),resTxt(n)]));y+=4});
- saveDoc(doc,fname('Listen'));
+ if(out)return doc;saveDoc(doc,fname('Listen'));
 }
 function labelList(){
  const out=[],job=(st.job||'').trim(),d=new Date().toLocaleDateString(loc());
@@ -943,8 +1167,9 @@ const qrText=L=>[`${T('Teil')}: ${L.n}`,`${T('Nr')}: ${L.id}`,`${T('Maß')}: ${d
  L.grain?T('Maserung längs'):'',`${T('Kante')}: ${L.k||T('keine')}`,L.job?`${T('Auftrag')}: ${L.job}`:'',`${T('Datum')}: ${L.d}`].filter(Boolean).join('\n');
 function drawLabel(doc,x,y,F,L){
  const p=Math.min(3,F.h*0.08),k=Math.min(F.h/37,F.w/70);
- const q=qrcode(0,'L');q.addData(qrText(L),'Byte');q.make();
- const hasK=L.kk&&L.kk.some(v=>v),sk=hasK||L.grain;
+ /* Kleine Etiketten (48 pro Blatt): kurzer QR (Nr. + Auftrag) für große, gut scanbare Module, keine Skizze */
+ const q=qrcode(0,'L');q.addData(F.mini?[`${T('Nr')}: ${L.id}`,L.job?`${T('Auftrag')}: ${L.job}`:''].filter(Boolean).join('\n'):qrText(L),'Byte');q.make();
+ const hasK=L.kk&&L.kk.some(v=>v),sk=!F.mini&&(hasK||L.grain);
  const n=q.getModuleCount(),qs=sk?Math.min((F.h-2*p)*0.64,F.w*0.3):Math.min(F.h-2*p,F.w*0.42),m=qs/n,qy=sk?y+p:y+p+(F.h-2*p-qs)/2;
  doc.setFillColor(0,0,0);
  for(let r=0;r<n;r++){let c=0;while(c<n){if(q.isDark(r,c)){let e=c;while(e<n&&q.isDark(r,e))e++;doc.rect(x+p+c*m,qy+r*m,(e-c)*m+0.01,m+0.01,'F');c=e}else c++}}
@@ -974,13 +1199,87 @@ function drawLabel(doc,x,y,F,L){
  if(L.job)line(L.job,7*k,true);
  line(L.d,6*k);
 }
-function makeLabelPDF(){
+function makeLabelPDF(out){
  qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
- const F=FMTS()[fmtSel],labs=labelList();if(!labs.length)return;
+ const F=FMTS()[fmtSel],labs=labelList();if(!labs.length)return null;
  const doc=new jspdf.jsPDF({unit:'mm',format:F.page||'a4',orientation:F.page&&F.page[0]>F.page[1]?'l':'p'}),per=F.c*F.r;
  labs.forEach((L,i)=>{const pos=i%per;if(i&&!pos)doc.addPage();drawLabel(doc,F.mx+(pos%F.c)*F.w,F.my+Math.floor(pos/F.c)*F.h,F,L)});
- saveDoc(doc,fname('Etiketten'));
+ if(out)return doc;saveDoc(doc,fname('Etiketten'));
 }
+/* ---------- Teilen (E-Mail, WhatsApp, SMS, Teilen-Menü) ---------- */
+// Projekt-Link: Projekt steckt komprimiert im #p=…-Teil der Adresse – kein Server nötig, Empfänger braucht kein Konto
+const b64u=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function packState(o){const raw=new TextEncoder().encode(JSON.stringify(o));
+ if(window.CompressionStream){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'z'+b64u(z)}catch(e){}}
+ return'j'+b64u(raw)}
+async function unpackState(t){const k=t[0],u=ub64(t.slice(1));
+ const raw=k==='z'?new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):u;
+ return JSON.parse(new TextDecoder().decode(raw))}
+async function shareLink(){const{...o}=st;return location.origin+location.pathname+'?demo=1#p='+await packState(o)}
+async function importHash(){const m=location.hash.match(/^#p=([\w-]+)/);if(!m)return;
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ let o=null;try{o=await unpackState(m[1])}catch(e){}
+ if(o&&loadState(o)){compute(true);toast(T('Geteilter Schnittplan geöffnet'),1)}else toast(T('Link ist beschädigt oder unvollständig.'))}
+const SHF=[['plan','Schnittplan als PDF',1],['lists','Listen als PDF',1],['labels','Etiketten mit QR-Code (PDF)',1],['csv','Schnittliste als CSV',0],['json','Projektdatei (zum Weiterbearbeiten)',0]];
+let shSel=null,shTo='';
+try{shSel=JSON.parse(localStorage.getItem(KEY+'-share'))}catch(e){}
+if(!shSel||typeof shSel!=='object')shSel=Object.fromEntries(SHF.map(([k,,d])=>[k,d]));
+const canFiles=()=>{try{return!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.txt',{type:'text/plain'})]}))}catch(e){return false}};
+function shareFiles(){
+ const f=[],add=(blob,name)=>f.push(new File([blob],name,{type:blob.type||'application/octet-stream'}));
+ if(shSel.plan){const d=makePlanPDF(1);if(d)add(d.output('blob'),fname('Schnittplan'))}
+ if(shSel.lists){const d=makeListPDF(1);if(d)add(d.output('blob'),fname('Listen'))}
+ if(shSel.labels){const d=makeLabelPDF(1);if(d)add(d.output('blob'),fname('Etiketten'))}
+ if(shSel.csv)add(new Blob(['﻿'+cutCSV()],{type:'text/csv'}),fname('Schnittliste','csv'));
+ if(shSel.json)add(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),fname('Projekt','json'));
+ return f}
+function shareSummary(){const job=(st.job||'').trim(),cuts=res.sheets.reduce((s,x)=>s+x.cuts,0);
+ return`SchnittWundeR – ${T('Schnittplan')}${job?': '+job:''}\n${res.sheets.length} ${T('Platten')} · ${T('Verschnitt gesamt')} ${pct(res.waste)} % · ${cuts} ${T('Schnitte')}${res.kl?` · ${T('Kante gesamt')} ${pct(res.kl)} m`:''}`}
+let shLink='';
+function shareText(full){const link=shLink||(location.origin+location.pathname);
+ return`${shareSummary()}\n\n${T('Kompletter Plan mit Listen und QR-Etiketten')}:\n${link}${full?'\n\n'+cutText():''}`}
+function shOpen(){if(!res||!res.sheets.length){toast(T('Erst den Schnittplan berechnen (▶).'));return}
+ let ov=$('shov');if(!ov){ov=document.createElement('div');ov.id='shov';ov.className='ovl';document.body.appendChild(ov)}
+ const nf=canFiles();shLink='';shareLink().then(l=>shLink=l).catch(()=>{});
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="dh"><h2 id="sht">${esc(T('Schnittplan teilen'))}</h2><button id="shx" aria-label="${esc(T('Schließen'))}">×</button></div>
+ <div class="gb shr"><h3>${esc(T('Was soll mit?'))}</h3>
+ ${SHF.map(([k,l])=>`<label class="chk"><input type="checkbox" data-shf="${k}"${shSel[k]?' checked':''}>${esc(T(l))}</label>`).join('')}
+ <h3>${esc(T('Empfänger (optional)'))}</h3>
+ <input type="text" id="shto" inputmode="email" autocomplete="off" value="${esc(shTo)}" placeholder="${esc(T('Handynummer oder E-Mail'))}" aria-label="${esc(T('Handynummer oder E-Mail'))}">
+ <p class="note">${esc(T('Nummer mit Ländervorwahl, z. B. +49 176 …'))}</p>
+ ${nf?`<button class="pri wide" id="shnat">⇪ ${esc(T('Mit Anhängen teilen (WhatsApp, E-Mail …)'))}</button>`:''}
+ <div class="shb"><button id="shwa" class="wa">WhatsApp</button><button id="shml">${esc(T('E-Mail'))}</button><button id="shsms">SMS</button><button id="shln">${esc(T('Link kopieren'))}</button></div>
+ <p class="note">${esc(nf?T('„Mit Anhängen teilen“ hängt die Dateien direkt an. WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten.'):T('WhatsApp, E-Mail und SMS schicken eine Nachricht mit Link – darüber öffnet der Empfänger den kompletten Plan mit Listen und QR-Etiketten. Dateien zum Anhängen bekommst du über „Dateien speichern“.'))}</p>
+ ${nf?'':`<button class="wide" id="shdl">${esc(T('Dateien speichern'))}</button>`}</div></div>`;
+ ov.querySelector('#shnat,#shwa')?.focus()}
+const shClose=()=>$('shov')?.remove();
+const shPhone=()=>{let d=shTo.replace(/[^\d+]/g,'');if(!/\d{6}/.test(d))return'';if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='49'+d.slice(1);return d.replace(/\D/g,'')};
+const shMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(shTo.trim())?shTo.trim():'';
+const go=u=>{const a=document.createElement('a');a.href=u;a.target=/^https?:/.test(u)?'_blank':'_self';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+async function shAct(id){
+ if(id==='shnat'){if(!libsOk())return;const files=shareFiles();
+  const data={title:'SchnittWundeR – '+((st.job||'').trim()||T('Schnittplan')),text:shareText(0)};
+  if(files.length)data.files=files;
+  try{await navigator.share(data);shClose()}catch(e){if(e&&e.name!=='AbortError'){try{delete data.files;await navigator.share(data)}catch(e2){}}}
+  return}
+ if(id==='shdl'){if(!libsOk())return;const files=shareFiles();for(const f of files)await saveData(f.name,f);return}
+ if(id==='shwa'){const t=shareText(1),n=shPhone();go(`https://wa.me/${n}?text=${encodeURIComponent(t)}`);return}
+ if(id==='shml'){let t=shareText(1);if(t.length>1800)t=shareText(0);
+  go(`mailto:${encodeURIComponent(shMail())}?subject=${encodeURIComponent('SchnittWundeR – '+((st.job||'').trim()||T('Schnittplan')))}&body=${encodeURIComponent(t)}`);return}
+ if(id==='shsms'){const t=shareText(0),n=shPhone();go(`sms:${n?'+'+n:''}${/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent(t)}`);return}
+ if(id==='shln'){const l=shLink||await shareLink();try{await navigator.clipboard.writeText(l);toast(T('Link kopiert'))}catch(e){prompt(T('Link kopieren'),l)}}
+}
+document.addEventListener('click',e=>{
+ if(e.target.id==='shov'){shClose();return}
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='share'){shOpen();return}
+ if(t.id==='shx'){shClose();return}
+ if(/^sh(nat|wa|ml|sms|ln|dl)$/.test(t.id))shAct(t.id);
+});
+document.addEventListener('input',e=>{if(e.target.id==='shto')shTo=e.target.value});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.shf;if(!k)return;shSel[k]=e.target.checked?1:0;try{localStorage.setItem(KEY+'-share',JSON.stringify(shSel))}catch(er){}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('shov'))shClose()});
 function cutText(){
  const{un,kerf,trim}=res;let t=`${T('SCHNITTLISTE')}${st.job?' – '+st.job:''}  (${T('Sägeblatt')} ${fmt(kerf)} ${ul()}, ${T('Besäumen')} ${fmt(trim)} ${ul()})\n`;
  groups().forEach(g=>{const sh=g.sh;t+=`\n${T('Platte')} ${gName(g)}: ${sh.S.n} ${dimStr(sh.S.l,sh.S.b)}${g.cnt>1?'  ('+T('{n}× schneiden',{n:g.cnt})+')':''}\n`;
@@ -1013,8 +1312,11 @@ function parseCSV(txt){
 const PK=KEY+'-projekte';
 const localP=()=>{try{return JSON.parse(localStorage.getItem(PK))||{}}catch(e){return{}}};
 const projs=()=>cloud||localP();
+let prof=null;
 function drawUser(){const w=$('who');if(!w)return;
- w.innerHTML=user?`<span>☁ ${esc(user.email)}</span><button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html">${esc(T('Anmelden'))}</a>`:''}
+ const nm=(prof&&prof.display_name)||(user&&user.email)||'',av=prof&&prof.avatar_url;
+ w.innerHTML=user?`<a class="acc" href="konto.html" title="${esc(T('Konto'))}">${av?`<img src="${esc(av)}" alt="">`:`<b>${esc((nm[0]||'?').toUpperCase())}</b>`}<span>${esc(nm)}</span></a><button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html?neu=1">${esc(T('Konto anlegen'))}</a>`:''}
+async function loadProf(){if(!user||!window.sb)return;try{const{data}=await sb.from('profiles').select('display_name,avatar_url').eq('id',user.id).maybeSingle();if(data){prof=data;drawUser()}}catch(e){}}
 async function loadCloud(){
  const{data,error}=await sb.from('projects').select('name,data').order('name');
  if(error){toast(T('Cloud nicht erreichbar'));return}
@@ -1046,7 +1348,7 @@ document.addEventListener('input',e=>{
  else if(t.dataset.c){const c=t.dataset.c;cfg[c]=t.value;saveCfg();if(c==='lang'||c==='unit'||c==='ord'){const x=document.querySelector('.nin')?.scrollLeft||0;renderAll();const n=document.querySelector('.nin');if(n)n.scrollLeft=x;document.querySelector(`[data-c="${c}"]`)?.focus()}else renderOut()}
  else if(t.dataset.on!==undefined){const p=st.parts[+t.dataset.on];p.off=t.checked?0:1;t.closest('.prt').classList.toggle('off',!!p.off);refresh()}
  else if(t.id==='bE'||t.id==='bN'||t.id==='bM'){const v=t.value;if(!v)return;snap();st.parts.forEach((p,i)=>{if(t.id==='bE')p.k=v==='all'?[1,1,1,1]:v==='long'?[1,1,0,0]:v==='short'?[0,0,1,1]:[0,0,0,0];else if(t.id==='bM')p.m=v;else p.n=v==='dim'?`${fmt(num(p.l))}×${fmt(num(p.b))}`:v==='num'?String(i+1):''});t.value='';drawInputs();refresh();toast(T('Für alle Teile')+' ✓',1)}
- else if(t.id==='fmt'){fmtSel=+t.value;try{localStorage.setItem(KEY+'f',fmtSel)}catch(er){}}
+ else if(t.id==='fmt'){fmtSel=+t.value;try{localStorage.setItem(KEY+'f2',fmtSel)}catch(er){}}
 });
 document.addEventListener('change',e=>{
  if(e.target.id!=='pfile')return;const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -1067,7 +1369,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.ins!==undefined){insertUn(t.dataset.ins);return}
  if(t.id==='gstart'){gdOpen();return}
  if(t.id==='gx'){gdClose();return}
- if(t.id==='gp'||t.id==='gn'||t.id==='gr'){if(t.id==='gr')gd.i=0;else if(t.id==='gp')gd.i=Math.max(0,gd.i-1);else if(gd.i>=gd.steps.length-1){gdClose();gd=null;toast(T('Alle Schnitte erledigt.'));return}else gd.i++;gdDraw();return}
+ if(t.id==='gp'||t.id==='gn'||t.id==='gr'){let dir=1;if(t.id==='gr'){gd.i=0;dir=-1}else if(t.id==='gp'){gd.i=Math.max(0,gd.i-1);dir=-1}else if(gd.i>=gd.steps.length-1){gdClose();gd=null;toast(T('Alle Schnitte erledigt.'));return}else gd.i++;gdDraw(dir);return}
  if(t.id==='lists'){if(libsOk())makeListPDF();return}
  if(t.dataset.ts!==undefined){const j=+t.dataset.ts;st.ts[j]=st.ts[j]?0:1;t.setAttribute('aria-pressed',st.ts[j]?'true':'false');refresh()}
  else if(t.dataset.edge!==undefined){const p=st.parts[+t.dataset.edge],j=+t.dataset.j,n=ET().length||1;p.k[j]=(p.k[j]+1)%(n+1);t.setAttribute('aria-pressed',p.k[j]?'true':'false');
@@ -1079,6 +1381,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='addP'){const p=st.parts[st.parts.length-1];st.parts.push({n:'',l:'',b:'',q:1,r:p?p.r:1,k:[0,0,0,0],m:p?p.m:undefined});drawInputs();refresh();
   const ins=$('parts').querySelectorAll('.nm');ins[ins.length-1]?.focus()}
  else if(t.id==='addS'){st.stock.push({n:'',l:2800,b:2070,q:10,p:''});drawInputs();refresh()}
+ else if(t.id==='nproj'){snap();st.parts=[];st.job='';st.done=null;res=null;const pj=$('proj');if(pj)pj.value='';renderAll();save();toast(T('Neues Projekt – alle Teile gelöscht'),1)}
  else if(t.id==='clr'){snap();st.parts=[];drawInputs();refresh();toast(T('Liste geleert'),1)}
  else if(t.id==='demo'){snap();st=demo();renderAll();save();toast(T('Beispiel geladen'),1)}
  else if(t.id==='undo'&&last){st=JSON.parse(last);last=null;fix();renderAll();save();$('toast').style.display='none'}
@@ -1087,6 +1390,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='pdf'){if(libsOk())makeLabelPDF()}
  else if(t.id==='prt'){try{window.print()}catch(er){}}
  else if(t.id==='csvout'){saveData(fname('Schnittliste','csv'),cutCSV())}
+ else if(t.id==='cncout'){openCNC()}
  else if(t.id==='copy'){const txt=cutText();
   const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.cssText='width:100%;height:220px;margin-top:10px';t.closest('.card').appendChild(a);a.select();toast(T('Text markiert – jetzt kopieren'))};
   try{navigator.clipboard.writeText(txt).then(()=>toast(T('Schnittliste kopiert')),fb)}catch(er){fb()}}
@@ -1180,7 +1484,7 @@ function wizBody(){
   ${un?`<div class="warn"><b>${esc(T('{n} Teil(e) passen nicht – zu groß oder zu wenig Platten auf Lager:',{n:un}))}</b> ${esc([...new Set(res.un.map(p=>p.n||T('Teil')))].join(', '))}</div>`:''}
   ${W.saved?`<p class="note" style="margin-top:0">${cloud?"☁ ":""}${esc(T("Gespeichert als"))}: <b>${esc(W.saved)}</b></p>`:''}
   <p class="lead">${esc(T('Auf der Seite stehen der Plan pro Platte, die Schnittfolge und alle Listen.'))}</p>
-  <div class="acts"><button type="button" class="pri" data-wz="lists">${esc(T('Listen als PDF'))}</button><button type="button" data-wz="plan">${esc(T('Schnittplan als PDF'))}</button><button type="button" data-wz="labels">${esc(T('Etiketten als PDF'))}</button><button type="button" data-wz="csvout">${esc(T('Schnittliste als CSV'))}</button></div>`;
+  <div class="acts"><button type="button" class="pri" id="share">${esc(T('Teilen'))}</button><button type="button" class="pri" data-wz="lists">${esc(T('Listen als PDF'))}</button><button type="button" data-wz="plan">${esc(T('Schnittplan als PDF'))}</button><button type="button" data-wz="labels">${esc(T('Etiketten als PDF'))}</button><button type="button" data-wz="csvout">${esc(T('Schnittliste als CSV'))}</button><button type="button" data-wz="cnc">${esc(T('CNC-Export'))}</button></div>`;
 }
 function wizDraw(top){
  let ov=$('wov');const first=!ov;
@@ -1248,6 +1552,7 @@ document.addEventListener('click',e=>{
  else if(a==='plan'){if(libsOk())makePlanPDF();return}
  else if(a==='labels'){if(libsOk())makeLabelPDF();return}
  else if(a==='csvout'){saveData(fname('Schnittliste','csv'),cutCSV());return}
+ else if(a==='cnc'){openCNC();return}
  wizDraw();
 });
 /* ---------- Kurze Tour: 5 Schritte durch die Oberfläche ---------- */
@@ -1255,7 +1560,7 @@ const TRDONE=KEY+'-tour-done';
 const TRS=[
  ['Platten auf Lager',()=>$('stock')?.closest('.card'),'Hier trägst du ein, welche Platten du hast: Material, Länge × Breite und Stückzahl. Stk leer = unbegrenzt. Mit Preis rechnet das Tool auch die Kosten aus.'],
  ['Teile',()=>$('parts')?.closest('.card'),'Jede Zeile ist ein Teil: Bezeichnung, Länge, Breite und Stückzahl. „drehen“ aus = die Maserung muss stimmen. Auf die Seiten des kleinen Rechtecks tippen = Kante dran. Listen aus Excel kannst du einfach einfügen.'],
- ['Säge & Einstellungen',()=>document.querySelector('.nav'),'In dieser Leiste stellst du Sägeblatt, Randbeschnitt und Schnittrichtung ein – und ob möglichst wenig Verschnitt oder wenige Schnitte zählen. Auch Sprache und Einheiten (mm, cm, Zoll) findest du hier.'],
+ ['Säge & Einstellungen',()=>document.querySelector('.sset'),'Hier stellst du Sägeblatt, Randbeschnitt und Schnittrichtung ein – und ob möglichst wenig Verschnitt oder wenige Schnitte zählen. Auch Sprache und Einheiten (mm, cm, Zoll) findest du hier.'],
  ['Schnittplan berechnen',()=>$('run'),'Tippe auf den grünen ▶-Knopf. Oben siehst du dann Platten, Verschnitt und Kante, darunter den Plan pro Platte. „Geführter Zuschnitt“ zeigt dir an der Säge Schnitt für Schnitt, was dran ist.'],
  ['Speichern & Drucken',()=>$('psave')?.closest('.card'),'Trag unter „Auftrag / Kunde“ einen Namen ein und tippe auf „Speichern“ – dann liegt das Projekt in deiner Cloud. Schnittplan, Listen und Etiketten mit QR-Code bekommst du nach dem Berechnen als PDF.']];
 let TR=null;
@@ -1284,7 +1589,10 @@ function tourDraw(){const[ttl,get,txt]=TRS[TR.i],n=TRS.length,lastS=TR.i===n-1;
  ${lastS?`<p>${esc(T('Das war’s! Am schnellsten geht dein erster Auftrag mit dem Assistenten – oder du legst direkt selbst los.'))}</p>`:''}
  <div class="trf">${lastS?`<button type="button" data-tr="back">${esc(T('Zurück'))}</button><div class="btns"><button type="button" data-tr="x">${esc(T('Selbst loslegen'))}</button><button type="button" class="pri" data-tr="wiz">${esc(T('Mit dem Assistenten starten'))}</button></div>`
   :`<button type="button" class="skip" data-tr="x">${esc(T('Tour überspringen'))}</button><div class="btns">${TR.i?`<button type="button" data-tr="back">${esc(T('Zurück'))}</button>`:''}<button type="button" class="pri" data-tr="next">${esc(T('Weiter'))} ▶</button></div>`}</div>`;
- const el=get();if(el&&getComputedStyle(el).position!=='fixed'&&getComputedStyle(el).position!=='sticky'){
+ const el=get(),inS=el&&el.closest('#side');
+ if(inS){if(mob())sideSet(true);else if(sideOpen)sideSet(false);el.scrollIntoView({block:'center',behavior:'auto'})}
+ else if(mob()&&sideOpen)sideSet(false);
+ if(inS){}else if(el&&getComputedStyle(el).position!=='fixed'&&getComputedStyle(el).position!=='sticky'){
   const nv=document.querySelector('.nav'),nh=nv&&getComputedStyle(nv).position==='sticky'?nv.offsetHeight:0,r=el.getBoundingClientRect();
   const y=scrollY+r.top-(r.height+nh+24<innerHeight?(innerHeight-nh-r.height)/2+nh:nh+16);
   scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -1303,13 +1611,200 @@ document.addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tourCl
 /* Nach Registrierung: wer „Schritt für Schritt“ gewählt hat, bekommt einmal die Tour */
 const tourWanted=()=>{const m=(user&&user.user_metadata)||{};let done=false,ask=null;try{done=!!localStorage.getItem(TRDONE);ask=localStorage.getItem('sw-erfahrung')}catch(e){}
  return!done&&!m.tour_done&&(m.erfahrung||ask)==='neu'};
-compute(true);renderAll();
+/* ================= Offline / App installieren ================= */
+let instEv=null,offMode=0;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('inst');if(b)b.hidden=false});
+addEventListener('appinstalled',()=>{instEv=null;const b=$('inst');if(b)b.hidden=true;toast(T('App installiert – sie läuft jetzt auch offline.'))});
+const netUI=()=>{const b=$('offb');if(b)b.hidden=navigator.onLine};
+addEventListener('offline',()=>{netUI();toast(T('Offline – du kannst weiterarbeiten. Speichern geht vorerst nur auf diesem Gerät.'))});
+addEventListener('online',()=>{netUI();if(user&&window.sb){if(offMode){offMode=0;sb.auth.getSession().then(r=>{if(r.data.session)user=r.data.session.user;drawUser();loadCloud()}).catch(()=>{})}else if(!cloud)loadCloud()}toast(T('Wieder online'))});
+function offUser(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)){const o=JSON.parse(localStorage.getItem(k));const u=o&&(o.user||(o.currentSession&&o.currentSession.user));if(u&&u.email)return u}}}catch(e){}return null}
+function urlActs(){const q=new URLSearchParams(location.search);let did=0;
+ if(q.has('korpus')){kOpen();did=1}else if(q.has('scan')&&res&&res.items.length){scOpen();did=1}
+ if(did)try{history.replaceState(null,'',location.pathname+(q.has('demo')?'?demo=1':''))}catch(e){}
+ return did}
+
+/* ================= Abhaken: welche Teile sind gesägt ================= */
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const planSig=()=>res&&res.sheets.length?hsh(res.sheets.map(s=>s.sig).join('#')):'';
+const doneSet=()=>{const d=st.done,s=planSig();return new Set(d&&s&&d.sig===s&&Array.isArray(d.ids)?d.ids:[])};
+function doneOf(g){const D=doneSet();if(!D.size)return null;const o=new Set();
+ for(const x of g.sh.pl)if(g.list.every(s=>D.has(`${s.n}-${x.pos}`)))o.add(x.pos);return o}
+let tmC;
+function autoCloud(){const n=(st.job||'').trim();if(!n||!cloud||!(n in cloud)||!window.sb||!navigator.onLine)return;
+ clearTimeout(tmC);tmC=setTimeout(()=>{const data=JSON.parse(JSON.stringify(st));sb.from('projects').upsert({name:n,data,updated_at:new Date().toISOString()},{onConflict:'user_id,name'}).then(({error})=>{if(!error)cloud[n]=data}).catch(()=>{})},1500)}
+function setDone(id,on){const sig=planSig();if(!sig)return;if(!st.done||st.done.sig!==sig)st.done={sig,ids:[]};
+ const i=st.done.ids.indexOf(id);if(on&&i<0)st.done.ids.push(id);if(!on&&i>=0)st.done.ids.splice(i,1);save();autoCloud()}
+function progHTML(){const CL=cutList(),D=doneSet(),nd=CL.filter(r=>D.has(r.id)).length,N=CL.length;if(!N)return'';
+ const by=new Map();CL.forEach(r=>{if(!by.has(r.sheet))by.set(r.sheet,[]);by.get(r.sheet).push(r)});
+ return`<div class="card" id="prog"><h2>${esc(T('Fortschritt'))}</h2>
+ <div class="gz"><span>${esc(T('Gesägte Teile abhaken'))}</span><b>${nd} / ${N}</b> ${esc(T('Teile gesägt'))}${nd===N?' ✓':''}</div>
+ <div class="gprog" style="margin:0 0 12px"><i style="width:${N?nd/N*100:0}%"></i></div>
+ <div class="btns" style="margin-top:0"><button class="pri" id="scan">📷 ${esc(T('Etikett scannen'))}</button>${nd?`<button id="dnclr">${esc(T('Zurücksetzen'))}</button>`:''}</div>
+ <p class="note">${esc(T('QR-Code auf dem Etikett mit der Handykamera scannen – das Teil wird abgehakt und im Plan grün markiert. Ohne Kamera: unten von Hand abhaken.'))}</p>
+ <details${nd&&nd<N?' open':''}><summary>${esc(T('Teile abhaken'))}</summary>
+ ${[...by.entries()].map(([sn,rs])=>`<h3 class="sq">${esc(T('Platte'))} ${sn} <small class="dnc">${rs.filter(r=>D.has(r.id)).length}/${rs.length}</small></h3><div class="dnl">${rs.map(r=>`<label class="chk dnr${D.has(r.id)?' ok':''}"><input type="checkbox" data-dn="${esc(r.id)}"${D.has(r.id)?' checked':''}><b>${esc(r.id)}</b><span>${esc(r.n)} · ${dimStr(r.l,r.b)}</span></label>`).join('')}</div>`).join('')}
+ </details></div>`}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.dn!==undefined){setDone(t.dataset.dn,t.checked);renderOut()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='scan'||t.id==='scan2'){if(!res||!res.items.length){toast(T('Erst auf ▶ tippen, dann wird der Schnittplan berechnet.'));return}scOpen()}
+ else if(t.id==='dnclr'){snap();st.done=null;save();autoCloud();renderOut();toast(T('Abhaken zurückgesetzt'),1)}
+ else if(t.id==='inst'&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;t.hidden=true})}
+ else if(t.id==='kopen'||t.id==='kopen2')kOpen()});
+
+/* ================= Etikett scannen (QR) ================= */
+let SC=null;
+const loadJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function parseLabel(txt){txt=String(txt||'');const m=txt.match(/(?:^|\n)\s*(?:Nr|No|Br)\.?:\s*(\d+-\d+)/i)||txt.match(/^\s*(\d+-\d{2,})\s*$/);
+ const j=txt.match(/(?:^|\n)\s*(?:Auftrag|Job|Nalog):\s*(.+)/i);return m?{id:m[1],job:j?j[1].trim():null}:null}
+function scMark(raw){const L=parseLabel(raw),fb=$('scfb');if(!fb)return;
+ const say=(cls,h)=>{fb.className='scfb '+cls;fb.innerHTML=h};
+ if(!L){say('bad',esc(T('Kein SchnittWundeR-Etikett erkannt.')));return}
+ const job=(st.job||'').trim();
+ if(L.job&&job&&L.job!==job){say('bad',`${esc(T('Etikett gehört zu einem anderen Auftrag'))}: <b>${esc(L.job)}</b>`);return}
+ const r=cutList().find(x=>x.id===L.id);
+ if(!r){say('bad',`${esc(L.id)}: ${esc(T('Dieses Teil gibt es im aktuellen Plan nicht.'))}`);return}
+ const D=doneSet();
+ if(D.has(r.id)){say('was',`<b>${esc(r.id)}</b> ${esc(r.n)} – ${esc(T('schon abgehakt'))} <button id="scun" data-id="${esc(r.id)}">${esc(T('Rückgängig'))}</button>`);return}
+ setDone(r.id,true);const n=doneSet().size,N=cutList().length;
+ try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
+ say('ok',`✓ <b>${esc(r.id)}</b> ${esc(r.n)} · ${dimStr(r.l,r.b)}<br><small>${n} / ${N} ${esc(T('Teile gesägt'))}</small>`);renderOut()}
+async function scOpen(){scClose();
+ const ov=document.createElement('div');ov.id='scov';ov.className='ovl';
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(T('Etikett scannen'))}"><div class="dh"><h2>${esc(T('Etikett scannen'))}</h2><button id="scx" aria-label="${esc(T('Schließen'))}">×</button></div>
+ <div class="gb"><div class="scv"><video id="scvid" playsinline muted></video><i class="scfr"></i></div>
+ <div class="scfb" id="scfb">${esc(T('QR-Code des Etiketts in den Rahmen halten.'))}</div>
+ <form id="scman" class="acts" style="margin-top:12px"><input type="text" id="scin" placeholder="${esc(T('oder Nr. eingeben, z. B. 1-03'))}" autocomplete="off"><button class="pri">${esc(T('Abhaken'))}</button></form></div>
+ <div class="df"><button class="pri" id="scok">${esc(T('Fertig'))}</button></div></div>`;
+ document.body.appendChild(ov);SC={stop:false,lastT:'',lastAt:0};
+ const vid=$('scvid'),fb=$('scfb');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fb.textContent=T('Kamera nicht verfügbar – Nr. von Hand eingeben.');return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}
+ catch(e){fb.className='scfb bad';fb.textContent=T('Kein Zugriff auf die Kamera – im Browser erlauben oder Nr. von Hand eingeben.');return}
+ if(!SC||SC.stop){stream.getTracks().forEach(t=>t.stop());return}
+ SC.stream=stream;vid.srcObject=stream;try{await vid.play()}catch(e){}
+ let det=null;try{if('BarcodeDetector'in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']})}catch(e){}
+ if(!det)try{await loadJsQR()}catch(e){fb.textContent=T('Scanner konnte nicht geladen werden – Nr. von Hand eingeben.');return}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const tick=async()=>{if(!SC||SC.stop)return;let txt=null;
+  try{if(vid.readyState>=2){if(det){const r=await det.detect(vid);if(r[0])txt=r[0].rawValue}
+   else{const w=vid.videoWidth,h=vid.videoHeight,k=Math.min(1,640/Math.max(w,h));cv.width=w*k|0;cv.height=h*k|0;cx.drawImage(vid,0,0,cv.width,cv.height);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(r)txt=r.data}}}catch(e){}
+  const now=Date.now();if(txt&&txt===SC.lastT)SC.lastAt=now;else if(txt){SC.lastT=txt;SC.lastAt=now;scMark(txt)}
+  setTimeout(tick,det?120:200)};
+ tick()}
+function scClose(){if(SC){SC.stop=true;SC.stream&&SC.stream.getTracks().forEach(t=>t.stop());SC=null}$('scov')?.remove()}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.id==='scov'||t.closest('#scx')||t.closest('#scok')){scClose();return}
+ const u=t.closest('#scun');if(u){if(SC)SC.lastT='';setDone(u.dataset.id,false);renderOut();const fb=$('scfb');if(fb){fb.className='scfb';fb.textContent=u.dataset.id+' '+T('nicht mehr abgehakt')}}});
+document.addEventListener('submit',e=>{if(e.target.id!=='scman')return;e.preventDefault();const i=$('scin'),v=i.value.trim();if(!v)return;scMark(/^\d+-\d+$/.test(v)?'Nr: '+v:v);i.value='';i.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('scov'))scClose()});
+
+/* ================= Korpus-Generator ================= */
+const KDEF={n:'Unterschrank',q:1,B:600,H:720,T:560,m:'',s:'',bau:'seiten',top:'deckel',fb:1,fbz:20,rw:'nut',rwS:8,rwN:10,rwM:'',fr:'1',frN:3,fu:3,frM:'',so:0,eV:1,eF:2,grain:1};
+let K=null;
+function kLoad(){let o={};try{o=JSON.parse(localStorage.getItem('sw-korpus'))||{}}catch(e){}K={...KDEF,...o};const M=mats();
+ for(const f of['m','rwM','frM'])if(!M.includes(K[f]))K[f]=f==='rwM'?(M.find(x=>/hdf|rückw|ruckw|3\s*mm|8\s*mm/i.test(x))||M[0]):M[0]}
+const kSave=()=>{try{localStorage.setItem('sw-korpus',JSON.stringify(K))}catch(e){}};
+const kS=()=>num(K.s)>0?num(K.s):matThick(K.m,19);
+const r1=v=>Math.round(v*10)/10;
+function kParts(){const B=num(K.B),H=num(K.H),D=num(K.T),s=kS(),q=Math.max(1,Math.floor(num(K.q))),pre=(K.n||'Korpus').trim(),o=[];
+ if(!(B>2*s&&H>2*s&&D>0))return o;
+ const eV=st.oEdge?+K.eV||0:0,eF=st.oEdge?+K.eF||0:0,rg=K.grain?0:1;
+ const add=(n,l,b,c,k,m,r=rg)=>{l=r1(l);b=r1(b);if(l>0&&b>0&&c>0)o.push({n:pre+': '+T(n),l,b,q:c*q,r,k,m})};
+ const sd=K.bau==='seiten',iw=B-2*s;let ih;
+ if(sd){add('Seite',H,D,2,[eV,0,0,0],K.m);add('Boden',iw,D,1,[eV,0,0,0],K.m);
+  if(K.top==='deckel')add('Deckel',iw,D,1,[eV,0,0,0],K.m);else if(K.top==='trav')add('Traverse',iw,100,2,[eV,0,0,0],K.m,1);
+  ih=H-s-(K.top==='deckel'?s:0)}
+ else{const nt=K.top==='deckel'?2:1;add('Boden',B,D,1,[eV,0,eV,eV],K.m);if(nt===2)add('Deckel',B,D,1,[eV,0,eV,eV],K.m);
+  add('Seite',H-nt*s,D,2,[eV,0,0,0],K.m);ih=H-nt*s}
+ const rwS=num(K.rwS),rwN=num(K.rwN),back=K.rw==='nut'?rwN+rwS:K.rw==='auf'?0:0;
+ if(+K.fb>0)add('Fachboden',iw-2,D-back-num(K.fbz),+K.fb,[eV,0,0,0],K.m);
+ if(K.rw==='auf')add('Rückwand',H-2,B-2,1,[0,0,0,0],K.rwM,1);
+ else if(K.rw==='nut'){const nd=Math.min(10,s/2);add('Rückwand',ih+2*(nd-1),iw+2*(nd-1),1,[0,0,0,0],K.rwM,1)}
+ const f=num(K.fu),FE=[eF,eF,eF,eF];
+ if(K.fr==='1')add('Tür',H-f,B-f,1,FE,K.frM,K.grain?0:1);
+ else if(K.fr==='2')add('Tür',H-f,(B-2*f)/2,2,FE,K.frM,K.grain?0:1);
+ else if(K.fr==='sk'){const n=Math.max(1,Math.floor(num(K.frN)));add('Schubkastenfront',B-f,(H-n*f)/n,n,FE,K.frM,K.grain?0:1)}
+ if(num(K.so)>0)add('Sockelblende',B,num(K.so),1,[eV,0,0,0],K.m,1);
+ return o}
+function kOpen(){kLoad();let ov=$('kov');if(!ov){ov=document.createElement('div');ov.id='kov';ov.className='ovl wz';document.body.appendChild(ov)}kDraw()}
+function kDraw(){const ov=$('kov');if(!ov)return;const M=mats(),U=ul();
+ const nf=(f,lab,u=1,ex='')=>`<label class="f"><span>${esc(T(lab))}${u?' '+U:''}</span><input type="number" inputmode="decimal" step="any" min="0" data-kf="${f}"${u?' data-ku="1"':''} value="${esc(u?inU(K[f]):K[f])}"${ex}></label>`;
+ const sel=(f,lab,ops)=>`<label class="f"><span>${esc(T(lab))}</span><select data-kf="${f}">${ops.map(([v,l])=>opt(v,K[f],T(l))).join('')}</select></label>`;
+ const ms=f=>M.map(m=>[m,m]);
+ const ets=[['0','keine'],...ET().map((e,i)=>[String(i+1),e.n||(T('Kante')+' '+(i+1))])];
+ ov.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(T('Korpus-Generator'))}"><div class="dh"><h2>${esc(T('Korpus-Generator'))}</h2><button id="kx" aria-label="${esc(T('Schließen'))}">×</button></div>
+ <div class="wzb" id="kbody">
+ <p class="lead">${esc(T('Außenmaße eingeben – die Teileliste für den Schrank entsteht automatisch.'))}</p>
+ <div class="set"><label class="f w2"><span>${esc(T('Bezeichnung'))}</span><input type="text" data-kf="n" value="${esc(K.n)}"></label>
+ ${nf('B','Breite')}${nf('H','Höhe')}${nf('T','Tiefe')}${nf('q','Anzahl',0,' step="1" min="1"')}</div>
+ <h3>${esc(T('Korpus'))}</h3><div class="set">${sel('m','Material',ms())}${nf('s','Plattenstärke',1,` placeholder="${esc(String(matThick(K.m,19)))}"`)}
+ ${sel('bau','Bauart',[['seiten','Seiten durchgehend'],['boden','Boden & Deckel durchgehend']])}
+ ${sel('top','Oben',K.bau==='seiten'?[['deckel','Deckel'],['trav','2 Traversen (Küche)'],['none','offen']]:[['deckel','Deckel'],['none','offen']])}
+ ${nf('fb','Fachböden',0,' step="1"')}${nf('fbz','Fachboden vorne zurück')}</div>
+ <h3>${esc(T('Rückwand'))}</h3><div class="set">${sel('rw','Rückwand',[['nut','eingenutet'],['auf','aufgesetzt'],['none','keine']])}
+ ${K.rw!=='none'?sel('rwM','Material',ms())+nf('rwS','Stärke')+(K.rw==='nut'?nf('rwN','Nut von hinten'):''):''}</div>
+ <h3>${esc(T('Fronten'))}</h3><div class="set">${sel('fr','Fronten',[['0','keine'],['1','1 Tür'],['2','2 Türen'],['sk','Schubkästen']])}
+ ${K.fr==='sk'?nf('frN','Anzahl Schubkästen',0,' step="1" min="1"'):''}${K.fr!=='0'?sel('frM','Material',ms())+nf('fu','Fuge'):''}
+ ${nf('so','Sockelblende Höhe (0 = keine)')}</div>
+ ${st.oEdge?`<h3>${esc(T('Kanten'))}</h3><div class="set">${sel('eV','Vorderkanten Korpus',ets)}${K.fr!=='0'?sel('eF','Fronten rundum',ets):''}</div>`:''}
+ <label class="chk"><input type="checkbox" data-kf="grain"${K.grain?' checked':''}>${esc(T('Maserung beachten'))}</label>
+ <div id="kprev"></div></div>
+ <div class="wzf"><button id="kxx">${esc(T('Abbrechen'))}</button><div class="btns"><button class="pri" id="kadd">${esc(T('Teile hinzufügen'))}</button></div></div></div>`;
+ kPrev()}
+function kPrev(){const P=kParts(),el=$('kprev');if(!el)return;const[c1,c2]=colsLB(),hd={l:T('Länge'),b:T('Breite')};
+ el.innerHTML=P.length?`<h3>${esc(T('Teileliste'))} · ${P.reduce((a,p)=>a+p.q,0)} ${esc(T('Teile'))}</h3><table class="cl stack"><thead><tr><th>${esc(T('Teil'))}</th><th class="n">${esc(hd[c1])}</th><th class="n">${esc(hd[c2])}</th><th class="n">${esc(T('Stk'))}</th><th>${esc(T('Kante'))}</th></tr></thead><tbody>
+ ${P.map(p=>`<tr><td>${esc(p.n.replace(/^[^:]*:\s*/,''))}${mats().length>1?` <small>${esc(p.m)}</small>`:''}</td><td class="n">${fmt(p[c1])}</td><td class="n">${fmt(p[c2])}</td><td class="n">${p.q}</td><td>${esc(kShort(p.k))||'–'}</td></tr>`).join('')}</tbody></table>
+ ${K.rw!=='none'&&K.rwM===K.m?`<p class="note">${esc(T('Tipp: Lege für die Rückwand ein eigenes Material im Lager an (z. B. „HDF 8 weiß“), sonst wird sie aus der Korpusplatte geschnitten.'))}</p>`:''}
+ <p class="note">${esc(T('Plattenstärke'))}: ${fmt(kS())} ${ul()} · ${esc(T('Fachböden mit 1 mm Luft je Seite. Kantendicke wird beim Berechnen abgezogen, wenn eingeschaltet.'))}</p>`
+ :`<p class="wze">${esc(T('Breite, Höhe und Tiefe eingeben.'))}</p>`}
+const kClose=()=>{$('kov')?.remove()};
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#kov')||!t.dataset.kf)return;const f=t.dataset.kf;
+ K[f]=t.type==='checkbox'?(t.checked?1:0):t.dataset.ku?(t.value===''?'':num(t.value)*uf()):t.value;kSave();
+ if(t.tagName==='SELECT'){if(f==='bau'&&K.bau!=='seiten'&&K.top==='trav')K.top='deckel';const sc=$('kbody')?.scrollTop;kDraw();const b=$('kbody');if(b&&sc)b.scrollTop=sc;const n=document.querySelector(`#kov [data-kf="${f}"]`);n&&n.focus()}else kPrev()});
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='kov'||t.closest('#kx')||t.closest('#kxx')){kClose();return}
+ if(t.closest('#kadd')){const P=kParts();if(!P.length){toast(T('Breite, Höhe und Tiefe eingeben.'));return}snap();
+  const plain=st.parts.length===0||(st.parts.length&&st.parts.every(p=>!num(p.l)&&!num(p.b)));if(plain)st.parts=[];
+  st.parts.push(...P);kClose();drawInputs();refresh();
+  toast(T('{n} Teile übernommen',{n:P.length})+' – '+T('▶ tippen zum Berechnen'),1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('kov'))kClose()});
+
+[['Korpus','Carcass','Korpus'],['+ Korpus','+ Carcass','+ Korpus'],['Korpus-Generator','Carcass generator','Generator korpusa'],['Scannen','Scan','Skeniraj'],['Etikett scannen','Scan label','Skeniraj etiketu'],
+ ['App installieren','Install app','Instaliraj aplikaciju'],['Installieren','Install','Instaliraj'],['Offline','Offline','Offline'],['Wieder online','Back online','Ponovo online'],
+ ['App installiert – sie läuft jetzt auch offline.','App installed – it now also works offline.','Aplikacija instalirana – radi i offline.'],
+ ['Offline – du kannst weiterarbeiten. Speichern geht vorerst nur auf diesem Gerät.','Offline – you can keep working. Saving only works on this device for now.','Offline – možeš nastaviti raditi. Spremanje za sada samo na ovom uređaju.'],
+ ['Offline – Projekte werden auf diesem Gerät gespeichert.','Offline – projects are saved on this device.','Offline – projekti se spremaju na ovom uređaju.'],
+ ['Fortschritt','Progress','Napredak'],['Gesägte Teile abhaken','Tick off cut parts','Označi izrezane dijelove'],['Teile gesägt','parts cut','dijelova izrezano'],['Zurücksetzen','Reset','Resetuj'],['Teile abhaken','Tick off parts','Označi dijelove'],
+ ['QR-Code auf dem Etikett mit der Handykamera scannen – das Teil wird abgehakt und im Plan grün markiert. Ohne Kamera: unten von Hand abhaken.','Scan the QR code on the label with your phone camera – the part is ticked off and marked green in the plan. No camera: tick off by hand below.','Skeniraj QR kod na etiketi kamerom telefona – dio se označi i u planu postane zelen. Bez kamere: označi ručno ispod.'],
+ ['Abhaken zurückgesetzt','Ticks reset','Oznake resetovane'],['Kein SchnittWundeR-Etikett erkannt.','No SchnittWundeR label recognised.','Nije prepoznata SchnittWundeR etiketa.'],
+ ['Etikett gehört zu einem anderen Auftrag','Label belongs to another job','Etiketa pripada drugom nalogu'],['Dieses Teil gibt es im aktuellen Plan nicht.','This part is not in the current plan.','Ovaj dio nije u trenutnom planu.'],
+ ['schon abgehakt','already ticked','već označeno'],['nicht mehr abgehakt','no longer ticked','više nije označeno'],['QR-Code des Etiketts in den Rahmen halten.','Hold the label QR code inside the frame.','Drži QR kod etikete u okviru.'],
+ ['oder Nr. eingeben, z. B. 1-03','or enter no., e.g. 1-03','ili unesi br., npr. 1-03'],['Abhaken','Tick off','Označi'],['Fertig','Done','Gotovo'],
+ ['Kamera nicht verfügbar – Nr. von Hand eingeben.','Camera not available – enter the number by hand.','Kamera nije dostupna – unesi broj ručno.'],
+ ['Kein Zugriff auf die Kamera – im Browser erlauben oder Nr. von Hand eingeben.','No camera access – allow it in the browser or enter the number by hand.','Nema pristupa kameri – dozvoli u pregledniku ili unesi broj ručno.'],
+ ['Scanner konnte nicht geladen werden – Nr. von Hand eingeben.','Scanner could not be loaded – enter the number by hand.','Skener se nije mogao učitati – unesi broj ručno.'],
+ ['Außenmaße eingeben – die Teileliste für den Schrank entsteht automatisch.','Enter the outside dimensions – the parts list for the cabinet is created automatically.','Unesi vanjske mjere – lista dijelova za ormar nastaje automatski.'],
+ ['Höhe','Height','Visina'],['Tiefe','Depth','Dubina'],['Anzahl','Quantity','Količina'],['Plattenstärke','Board thickness','Debljina ploče'],['Bauart','Construction','Konstrukcija'],
+ ['Seiten durchgehend','Sides full height','Stranice cijelom visinom'],['Boden & Deckel durchgehend','Bottom & top full width','Dno i poklopac cijelom širinom'],['Oben','Top','Gore'],['Deckel','Top panel','Poklopac'],
+ ['2 Traversen (Küche)','2 rails (kitchen)','2 traverze (kuhinja)'],['offen','open','otvoreno'],['Fachböden','Shelves','Police'],['Fachboden vorne zurück','Shelf set back at front','Polica uvučena naprijed'],
+ ['Rückwand','Back panel','Leđa'],['eingenutet','grooved in','u utoru'],['aufgesetzt','nailed on','nabijena'],['Stärke','Thickness','Debljina'],['Nut von hinten','Groove from back','Utor od pozadi'],
+ ['Fronten','Fronts','Fronte'],['1 Tür','1 door','1 vrata'],['2 Türen','2 doors','2 vrata'],['Schubkästen','Drawers','Ladice'],['Anzahl Schubkästen','Number of drawers','Broj ladica'],['Fuge','Gap','Fuga'],
+ ['Sockelblende Höhe (0 = keine)','Plinth height (0 = none)','Visina sokla (0 = nema)'],['Kanten','Edges','Kantovi'],['Vorderkanten Korpus','Carcass front edges','Prednji kantovi korpusa'],['Fronten rundum','Fronts all round','Fronte okolo'],
+ ['Seite','Side','Stranica'],['Boden','Bottom','Dno'],['Traverse','Rail','Traverza'],['Fachboden','Shelf','Polica'],['Tür','Door','Vrata'],['Schubkastenfront','Drawer front','Fronta ladice'],['Sockelblende','Plinth','Sokl'],
+ ['Fachböden mit 1 mm Luft je Seite. Kantendicke wird beim Berechnen abgezogen, wenn eingeschaltet.','Shelves with 1 mm clearance per side. Edge thickness is subtracted on calculation if enabled.','Police s 1 mm zazora po strani. Debljina kanta se oduzima pri izračunu ako je uključeno.'],
+ ['Breite, Höhe und Tiefe eingeben.','Enter width, height and depth.','Unesi širinu, visinu i dubinu.'],['Tipp: Lege für die Rückwand ein eigenes Material im Lager an (z. B. „HDF 8 weiß“), sonst wird sie aus der Korpusplatte geschnitten.','Tip: add a separate back-panel material to stock (e.g. “HDF 8 white”), otherwise it is cut from the carcass board.','Savjet: dodaj poseban materijal za leđa na stanje (npr. „HDF 8 bijela“), inače se reže iz ploče korpusa.'],['▶ tippen zum Berechnen','tap ▶ to calculate','dodirni ▶ za izračun']
+].forEach(([de,en,bs])=>{D.en[de]=en;D.bs[de]=bs});
+compute(true);renderAll();importHash();
 (async()=>{
  const show=()=>document.getElementById('authhide')?.remove();
  if(!window.sb){show();return}
- let s=null;try{s=(await sb.auth.getSession()).data.session}catch(e){show();return}
- if(!s){location.replace('login.html');return}
- user=s.user;show();drawUser();loadCloud();
+ let s=null,se=0;try{s=(await sb.auth.getSession()).data.session}catch(e){se=1}
+ if(!s&&(!navigator.onLine||se)){const ou=offUser();if(ou){user=ou;offMode=1;show();drawUser();toast(T('Offline – Projekte werden auf diesem Gerät gespeichert.'));urlActs();return}}
+ if(se){show();urlActs();return}
+ if(!s){let demo=new URLSearchParams(location.search).has('demo');try{if(demo)sessionStorage.setItem('sw-demo','1');else demo=!!sessionStorage.getItem('sw-demo')}catch(e){}
+  if(!demo){location.replace('login.html');return}
+  show();drawUser();toast(T('Demo: Projekte bleiben nur in diesem Browser. Mit Konto speicherst du in der Cloud.'));urlActs();return}
+ user=s.user;show();drawUser();loadProf();loadCloud();if(urlActs())return;
  if(tourWanted()){try{sessionStorage.setItem('sw-wiz','1')}catch(e){}tourOpen()}
  else try{if(wAuto()&&!sessionStorage.getItem('sw-wiz')){sessionStorage.setItem('sw-wiz','1');wizOpen()}}catch(e){}
  sb.auth.onAuthStateChange((ev,ss)=>{if(ev==='SIGNED_OUT')location.replace('login.html')});

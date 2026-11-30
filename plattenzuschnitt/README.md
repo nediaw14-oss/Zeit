@@ -1,14 +1,21 @@
 # SchnittWundeR – Plattenzuschnitt Optimierer
 
-Kostenloser Zuschnitt-Optimierer für Plattenwerkstoffe (Spanplatte, MDF, Multiplex …) als einzelne HTML-Datei – ohne Server, ohne Anmeldung, ohne Limit.
+Kostenloser Zuschnitt-Optimierer für Plattenwerkstoffe (Spanplatte, MDF, Multiplex …) im Browser – ohne Limit. Mit Konto werden Projekte in der Cloud gespeichert, ohne Konto lässt sich das Tool im Demo-Modus ausprobieren (`app.html?demo=1`, Speichern nur im Browser).
 
 ## Seiten
 - `index.html` – Startseite (Landing Page)
 - `login.html` – Anmelden, Registrieren, Passwort vergessen (Supabase Auth)
-- `app.html` – das Zuschnitt-Tool; nur angemeldet, Projekte werden in Supabase gespeichert
+- `app.html` – das Zuschnitt-Tool; angemeldet werden Projekte in Supabase gespeichert, mit `?demo=1` geht es auch ohne Konto
+- `impressum.html`, `datenschutz.html` – Pflichtseiten (gelb markierte Platzhalter vor dem Veröffentlichen ausfüllen)
+- `fonts.css`, `fonts/` – Schriften Inter und Barlow lokal (kein Google Fonts, wegen DSGVO)
+- `favicon.svg` – Symbol im Browser-Tab
+- `sw.js`, `manifest.webmanifest`, `icon-*.png` – Offline-App (installierbar)
 - `supa.js` – Supabase-Adresse und öffentlicher Schlüssel (Daten sind per Row Level Security geschützt)
 
 ## Funktionen
+- **Offline-App (PWA)**: lässt sich auf Handy/PC installieren („Installieren“ oben oder im Browser-Menü „Zum Startbildschirm“) und läuft auch ohne Internet in der Werkstatt (`sw.js`, `manifest.webmanifest`). Offline wird lokal gespeichert, wieder online geht es in die Cloud.
+- **Etiketten scannen & abhaken**: unter „Fortschritt“ (oder oben „Scannen“) den QR-Code auf dem Etikett mit der Handykamera scannen – das Teil wird abgehakt und im Schnittplan grün markiert. Ohne Kamera: Nr. eintippen oder in der Liste abhaken. Bei gespeicherten Projekten wird der Stand automatisch in die Cloud übernommen, so sieht man ihn auf jedem Gerät.
+- **Korpus-Generator** (oben „Korpus“ oder „+ Korpus“ bei den Teilen): Breite, Höhe, Tiefe eingeben – Seiten, Boden, Deckel/Traversen, Fachböden, Rückwand (eingenutet/aufgesetzt), Türen oder Schubkastenfronten und Sockelblende werden mit Kanten automatisch als Teile angelegt.
 - **Assistent** (öffnet sich nach dem Anmelden, oder oben über „Assistent“): fragt Schritt für Schritt Auftrag, Platten, Bekantung, Teile und Optimierung ab und erzeugt am Ende Schnittplan und Schnittliste (PDF/CSV); mit Auftragsnamen wird das Projekt automatisch gespeichert
 - **▶ Play-Button**: berechnet den Schnittplan; nach Änderungen erscheint „Schnittplan veraltet“
 - **Optionen** wie bei Cut List Optimizer: Schnittfuge, Alles auf eine Platte, Etiketten, Materialien, Kantenanleimung, Maserungsrichtung
@@ -21,6 +28,7 @@ Kostenloser Zuschnitt-Optimierer für Plattenwerkstoffe (Spanplatte, MDF, Multip
 - Einstellungen-Fenster: Sprache (Deutsch/English/Bosanski), Einheiten (mm/cm/Zoll), Reihenfolge der Maße, Nachkommastellen, gleiche Platten stapeln, Optimierungspriorität, Schnittrichtung, minimales Besäummaß, Randbeschnitt pro Seite
 - Projekte speichern/laden, als Datei sichern und öffnen (.json)
 - Teile aus Excel einfügen oder als .csv öffnen, Schnittliste als CSV exportieren
+- **CNC-Export** (`cnc-export.js`, `cnc-export-ui.js`): Schnittplan als G-Code (GRBL, Mach3/4, LinuxCNC, UCCNC, Fanuc/ISO, Haas – mit Fräserkorrektur, Zustellung, Haltestegen, Rampe), DXF R12 (Homag/Weeke woodWOP, Biesse, SCM, Felder, Holz-Her, VCarve/Aspire, Fusion 360, Alphacam, EstlCAM), SVG (Carbide Create, Easel, Laser) und CSV-Teileliste mit Koordinaten (Cut Rite, Ardis, OptiCut). Plattenstärke wird aus dem Materialnamen gelesen. G-Code vor dem ersten Lauf immer im Simulator prüfen.
 - Mehrere Materialien (Teil → Material), unbegrenztes Lager (Stk leer)
 - Kanten pro Teil (L1/L2/B1/B2) als gestrichelte Linie, Kantendicke abziehen, lfm-Summe
 - Erster Schnitt längs/quer/automatisch, Ziel wenig Verschnitt oder wenig Schnitte

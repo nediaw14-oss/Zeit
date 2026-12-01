@@ -125,7 +125,9 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(!window.sb)retu
   if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;location.replace('app.html')}
   else if(mode==='up'){try{localStorage.setItem('sw-erfahrung',xp)}catch(er){}
    const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:pageUrl('app.html'),data:{erfahrung:xp}}});if(error)throw error;
-   if(data.session)location.replace('app.html');else{msg('Fast geschafft! Wir haben dir eine E-Mail geschickt – klick auf den Link darin, dann bist du angemeldet.',1)}}
+   if(data.session){location.replace('app.html');return}
+   const r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){location.replace('app.html');return}
+   msg('Fast geschafft! Wir haben dir eine E-Mail geschickt – klick auf den Link darin, dann bist du angemeldet.',1)}
   else if(mode==='fg'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:pageUrl('login.html')});if(error)throw error;msg('Wenn es ein Konto mit dieser E-Mail gibt, ist der Link unterwegs. Schau auch im Spam-Ordner nach.',1)}
   else{const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;msg('Passwort gespeichert – du wirst weitergeleitet …',1);setTimeout(()=>location.replace('app.html'),900)}
  }catch(er){msg(de(er))}finally{go.disabled=false}

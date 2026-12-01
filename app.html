@@ -356,6 +356,7 @@ button:active{transform:translateY(1px)}
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
 <script src="supa.js"></script>
+<script src="xlsx-export.js"></script>
 <script src="cnc-export.js"></script>
 <script src="cnc-export-ui.js"></script>
 <script>
@@ -373,7 +374,7 @@ en:{'Gehrung':'Miter','Seite für Gehrung antippen':'Tap the mitred side','Gleic
 'Auftrag & Optionen':'Job & options','Auftrag / Kunde (steht auf Plan und Etiketten)':'Job / customer (shown on plan and labels)','z. B. Küche Huber':'e.g. Kitchen Smith','Sägeblatt':'Saw kerf','Kantendicke abziehen':'Subtract edge thickness','Kante Preis (€/lfm)':'Edge price (€/m)','Reststücke merken ab (kürzere Seite, 0 = aus)':'Keep offcuts from (shorter side, 0 = off)',
 'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen unter „Säge & Einstellungen“.':'Saw kerf, cut direction, trimming and more are under “Saw & settings”.','Säge & Einstellungen':'Saw & settings','Berechnen':'Calculate',
 'Bezeichnung':'Name','Länge':'Length','Breite':'Width','Stk':'Qty','drehen':'rotate','Kante':'Edge','Kopie':'Copy','€/Platte':'€/sheet','Noch keine Teile. Tippe auf „+ Teil“.':'No parts yet. Tap “+ Part”.',
-'Noch nichts zu schneiden':'Nothing to cut yet','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Enter your parts with length, width and quantity.','Drucken & Etiketten':'Print & labels','Schnittplan als PDF':'Cutting plan PDF','Drucken':'Print','Schnittliste kopieren':'Copy cut list','Schnittliste als CSV':'Cut list CSV','Etiketten als PDF':'Labels PDF',
+'Noch nichts zu schneiden':'Nothing to cut yet','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Enter your parts with length, width and quantity.','Drucken & Etiketten':'Print & labels','Schnittplan als PDF':'Cutting plan PDF','Drucken':'Print','Schnittliste kopieren':'Copy cut list','Schnittliste als Excel':'Cut list Excel','Schnittliste':'Cut list','Anzahl':'Qty','Etiketten als PDF':'Labels PDF',
 'Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.':'Plan: one A4 landscape page per sheet with dimension chains and part list. Labels: one per part ({n}) with QR code.',
 'Nummer im Plan = Nummer auf dem Etikett (1-03 = Platte 1, Teil 3)':'Number in plan = number on label (1-03 = sheet 1, part 3)','Platte':'Sheet','von':'of','genutzt':'used','Schnitte':'cuts','m Schnittlänge':'m cut length','{n}× schneiden':'cut {n}×',
 'Teil':'Part','Nr.':'No.','gedreht':'rotated','fertig':'finished','Reststück':'Offcut','Reststücke':'Offcuts','Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.':'Dashed in the plan. Move them to stock for the next job – they are checked first.','Reste ins Lager übernehmen':'Move offcuts to stock','Rest':'Offcut',
@@ -399,7 +400,7 @@ bs:{'Gehrung':'Gerung','Seite für Gehrung antippen':'Dodirni stranu za gerung',
 'Auftrag & Optionen':'Nalog i opcije','Auftrag / Kunde (steht auf Plan und Etiketten)':'Nalog / kupac (piše na planu i etiketama)','z. B. Küche Huber':'npr. Kuhinja Hodžić','Sägeblatt':'List pile','Kantendicke abziehen':'Oduzmi debljinu kanta','Kante Preis (€/lfm)':'Cijena kanta (€/m)','Reststücke merken ab (kürzere Seite, 0 = aus)':'Pamti ostatke od (kraća strana, 0 = isključeno)',
 'Sägeblatt, Schnittrichtung, Besäumen und mehr stehen unter „Säge & Einstellungen“.':'List pile, smjer reza, obrezivanje i više su pod „Pila i postavke“.','Säge & Einstellungen':'Pila i postavke','Berechnen':'Izračunaj',
 'Bezeichnung':'Naziv','Länge':'Dužina','Breite':'Širina','Stk':'Kom','drehen':'okreni','Kante':'Kant','Kopie':'Kopija','€/Platte':'€/ploča','Noch keine Teile. Tippe auf „+ Teil“.':'Još nema dijelova. Dodirni „+ Dio“.',
-'Noch nichts zu schneiden':'Još nema ništa za rezati','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Unesi dijelove s dužinom, širinom i količinom.','Drucken & Etiketten':'Štampa i etikete','Schnittplan als PDF':'Plan rezanja PDF','Drucken':'Štampaj','Schnittliste kopieren':'Kopiraj listu rezova','Schnittliste als CSV':'Lista rezova CSV','Etiketten als PDF':'Etikete PDF',
+'Noch nichts zu schneiden':'Još nema ništa za rezati','Trag links deine Teile mit Länge, Breite und Stückzahl ein.':'Unesi dijelove s dužinom, širinom i količinom.','Drucken & Etiketten':'Štampa i etikete','Schnittplan als PDF':'Plan rezanja PDF','Drucken':'Štampaj','Schnittliste kopieren':'Kopiraj listu rezova','Schnittliste als Excel':'Lista rezova Excel','Schnittliste':'Lista rezova','Anzahl':'Kom.','Etiketten als PDF':'Etikete PDF',
 'Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.':'Plan: jedna A4 stranica po ploči, s kotama i listom dijelova. Etikete: jedna po dijelu ({n} kom) s QR kodom.',
 'Nummer im Plan = Nummer auf dem Etikett (1-03 = Platte 1, Teil 3)':'Broj u planu = broj na etiketi (1-03 = ploča 1, dio 3)','Platte':'Ploča','von':'od','genutzt':'iskorišteno','Schnitte':'rezova','m Schnittlänge':'m dužina rezova','{n}× schneiden':'reži {n}×',
 'Teil':'Dio','Nr.':'Br.','gedreht':'okrenut','fertig':'gotovo','Reststück':'Ostatak','Reststücke':'Ostaci','Gestrichelt im Plan. Für den nächsten Auftrag ins Lager übernehmen – sie werden dann zuerst geprüft.':'Isprekidano u planu. Prebaci ih na stanje za sljedeći nalog – tada se prvo provjeravaju.','Reste ins Lager übernehmen':'Prebaci ostatke na stanje','Rest':'Ostatak',
@@ -1114,7 +1115,7 @@ function renderOut(){
  /* Drucken */
  const F=FMTS();
  h+=`<div class="card acts-card"><h2>${esc(T('Drucken & Etiketten'))}</h2>
- <div class="acts"><button class="pri" id="share">${esc(T('Teilen'))}</button><button class="pri" id="plan">${esc(T('Schnittplan als PDF'))}</button><button id="lists">${esc(T('Listen als PDF'))}</button>${standalone?`<button id="prt">${esc(T('Drucken'))}</button>`:''}<button id="copy">${esc(T('Schnittliste kopieren'))}</button><button id="csvout">${esc(T('Schnittliste als CSV'))}</button><button id="cncout">${esc(T('CNC-Export'))}</button></div>
+ <div class="acts"><button class="pri" id="share">${esc(T('Teilen'))}</button><button class="pri" id="plan">${esc(T('Schnittplan als PDF'))}</button><button id="lists">${esc(T('Listen als PDF'))}</button>${standalone?`<button id="prt">${esc(T('Drucken'))}</button>`:''}<button id="copy">${esc(T('Schnittliste kopieren'))}</button><button id="csvout">${esc(T('Schnittliste als Excel'))}</button><button id="cncout">${esc(T('CNC-Export'))}</button></div>
  <div class="acts" style="margin-top:10px"><select id="fmt" aria-label="${esc(T('Etikettenformat'))}">${F.map((f,k)=>opt(k,fmtSel,f.t)).join('')}</select>
  <button class="pri" id="pdf">${esc(T('Etiketten als PDF'))}</button></div>
  <p class="note" id="pnote">${esc(T('Plan: eine A4-Seite quer pro Platte, mit Maßketten und Teileliste. Etiketten: eins pro Teil ({n} Stück) mit QR-Code.',{n:npl}))}</p>
@@ -1382,7 +1383,7 @@ async function importHash(){const m=location.hash.match(/^#p=([\w-]+)/);if(!m)re
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  let o=null;try{o=await unpackState(m[1])}catch(e){}
  if(o&&loadState(o)){compute(true);toast(T('Geteilter Schnittplan geöffnet'),1)}else toast(T('Link ist beschädigt oder unvollständig.'))}
-const SHF=[['plan','Schnittplan als PDF',1],['lists','Listen als PDF',1],['labels','Etiketten mit QR-Code (PDF)',1],['csv','Schnittliste als CSV',0],['json','Projektdatei (zum Weiterbearbeiten)',0]];
+const SHF=[['plan','Schnittplan als PDF',1],['lists','Listen als PDF',1],['labels','Etiketten mit QR-Code (PDF)',1],['csv','Schnittliste als Excel',0],['json','Projektdatei (zum Weiterbearbeiten)',0]];
 let shSel=null,shTo='';
 try{shSel=JSON.parse(localStorage.getItem(KEY+'-share'))}catch(e){}
 if(!shSel||typeof shSel!=='object')shSel=Object.fromEntries(SHF.map(([k,,d])=>[k,d]));
@@ -1392,7 +1393,7 @@ function shareFiles(){
  if(shSel.plan){const d=makePlanPDF(1);if(d)add(d.output('blob'),fname('Schnittplan'))}
  if(shSel.lists){const d=makeListPDF(1);if(d)add(d.output('blob'),fname('Listen'))}
  if(shSel.labels){const d=makeLabelPDF(1);if(d)add(d.output('blob'),fname('Etiketten'))}
- if(shSel.csv)add(new Blob(['﻿'+cutCSV()],{type:'text/csv'}),fname('Schnittliste','csv'));
+ if(shSel.csv)add(cutXLSX(),fname('Schnittliste','xlsx'));
  if(shSel.json)add(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}),fname('Projekt','json'));
  return f}
 function shareSummary(){const job=(st.job||'').trim(),cuts=res.sheets.reduce((s,x)=>s+x.cuts,0);
@@ -1455,6 +1456,20 @@ function cutCSV(){
  res.sheets.forEach(sh=>sh.pl.forEach(x=>rows.push([x.id,x.p.n,fmt(x.p.l),fmt(x.p.b),fmt(x.p.fl),fmt(x.p.fb),kgTxt(x.p.k,x.p.gh,x.p.ga),sh.S.n,sh.n,x.rot?T('ja'):T('nein')])));
  res.sheets.forEach(sh=>sh.rests.forEach(r=>rows.push(['',T('Reststück'),fmt(r.w),fmt(r.h),'','','',sh.S.n,sh.n,''])));
  return'\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+}
+function cutXLSX(){
+ const dec=+cfg.dec||0,u=ul(),N=mm=>+(mm/uf()).toFixed(dec),job=(st.job||'').trim();
+ const cols=[{h:T('Anzahl'),w:9,t:'n'},{h:T('Nr'),w:22},{h:T('Teil'),w:22},{h:T('Zuschnitt Länge')+' ('+u+')',w:13,t:'n'},{h:T('Zuschnitt Breite')+' ('+u+')',w:13,t:'n'},{h:T('Fertig Länge')+' ('+u+')',w:13,t:'n'},{h:T('Fertig Breite')+' ('+u+')',w:13,t:'n'},{h:T('Kante'),w:28},{h:T('Gehrung'),w:14,t:'c'},{h:T('Material'),w:24},{h:T('Platte'),w:9,t:'c'},{h:T('gedreht'),w:10,t:'c'}];
+ const merge=rows=>{const m=new Map();for(const r of rows){const k=JSON.stringify(r.slice(1)),e=m.get(k);if(e){e[0]++;if(r[0])e.ids.push(r[0])}else{const n=[1,...r];n.ids=r[0]?[r[0]]:[];m.set(k,n)}}
+  return[...m.values()].map(e=>{e[1]=e.ids.join(', ');return e})};
+ const blocks=res.sheets.map(sh=>({head:`${T('Platte')} ${sh.n}  ·  ${sh.S.n}  ·  ${dimStr(sh.S.l,sh.S.b)} ${u}`,rows:merge(sh.pl.map(x=>[x.id,x.p.n,N(x.p.l),N(x.p.b),N(x.p.fl),N(x.p.fb),kTxt(x.p.k),x.p.gh?(gSides(x.p.ga).length?'∠ '+gSides(x.p.ga).join(' '):'∠ '+T('ja')):'',sh.S.n,sh.n,x.rot?T('ja'):T('nein')]))}));
+ const rr=[];res.sheets.forEach(sh=>sh.rests.forEach(r=>rr.push(['',T('Reststück'),N(r.w),N(r.h),'','','','',sh.S.n,sh.n,''])));
+ if(rr.length)blocks.push({head:T('Reststücke'),rows:merge(rr)});
+ const cuts=res.sheets.reduce((s,x)=>s+x.cuts,0);
+ return XLSXW.build({sheet:T('Schnittliste'),dec,cols,blocks,
+  title:T('SCHNITTLISTE')+(job?' – '+job:''),
+  subtitle:`${new Date().toLocaleDateString(loc())}  ·  ${res.sheets.length} ${T('Platten')}  ·  ${cuts} ${T('Schnitte')}  ·  ${T('Sägeblatt')} ${fmt(res.kerf)} ${u}  ·  ${T('Besäumen')} ${fmt(res.trim)} ${u}`+(res.kl?`  ·  ${T('Kante gesamt')} ${pct(res.kl)} m`:''),
+  footer:'SchnittWundeR'+(job?' – '+job:'')});
 }
 function parseCSV(txt){
  const lines=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return[];
@@ -1557,7 +1572,7 @@ document.addEventListener('click',e=>{
  else if(t.id==='plan'){if(libsOk())makePlanPDF()}
  else if(t.id==='pdf'){if(libsOk())makeLabelPDF()}
  else if(t.id==='prt'){try{window.print()}catch(er){}}
- else if(t.id==='csvout'){saveData(fname('Schnittliste','csv'),cutCSV())}
+ else if(t.id==='csvout'){saveData(fname('Schnittliste','xlsx'),cutXLSX())}
  else if(t.id==='cncout'){openCNC()}
  else if(t.id==='copy'){const txt=cutText();
   const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.cssText='width:100%;height:220px;margin-top:10px';t.closest('.card').appendChild(a);a.select();toast(T('Text markiert – jetzt kopieren'))};
@@ -1652,7 +1667,7 @@ function wizBody(){
   ${un?`<div class="warn"><b>${esc(T('{n} Teil(e) passen nicht – zu groß oder zu wenig Platten auf Lager:',{n:un}))}</b> ${esc([...new Set(res.un.map(p=>p.n||T('Teil')))].join(', '))}</div>`:''}
   ${W.saved?`<p class="note" style="margin-top:0">${cloud?"☁ ":""}${esc(T("Gespeichert als"))}: <b>${esc(W.saved)}</b></p>`:''}
   <p class="lead">${esc(T('Auf der Seite stehen der Plan pro Platte, die Schnittfolge und alle Listen.'))}</p>
-  <div class="acts"><button type="button" class="pri" id="share">${esc(T('Teilen'))}</button><button type="button" class="pri" data-wz="lists">${esc(T('Listen als PDF'))}</button><button type="button" data-wz="plan">${esc(T('Schnittplan als PDF'))}</button><button type="button" data-wz="labels">${esc(T('Etiketten als PDF'))}</button><button type="button" data-wz="csvout">${esc(T('Schnittliste als CSV'))}</button><button type="button" data-wz="cnc">${esc(T('CNC-Export'))}</button></div>`;
+  <div class="acts"><button type="button" class="pri" id="share">${esc(T('Teilen'))}</button><button type="button" class="pri" data-wz="lists">${esc(T('Listen als PDF'))}</button><button type="button" data-wz="plan">${esc(T('Schnittplan als PDF'))}</button><button type="button" data-wz="labels">${esc(T('Etiketten als PDF'))}</button><button type="button" data-wz="csvout">${esc(T('Schnittliste als Excel'))}</button><button type="button" data-wz="cnc">${esc(T('CNC-Export'))}</button></div>`;
 }
 function wizDraw(top){
  let ov=$('wov');const first=!ov;
@@ -1719,7 +1734,7 @@ document.addEventListener('click',e=>{
  else if(a==='lists'){if(libsOk())makeListPDF();return}
  else if(a==='plan'){if(libsOk())makePlanPDF();return}
  else if(a==='labels'){if(libsOk())makeLabelPDF();return}
- else if(a==='csvout'){saveData(fname('Schnittliste','csv'),cutCSV());return}
+ else if(a==='csvout'){saveData(fname('Schnittliste','xlsx'),cutXLSX());return}
  else if(a==='cnc'){openCNC();return}
  wizDraw();
 });
@@ -2082,7 +2097,7 @@ function pmOpen(){const m=$('pmenu'),b=$('pfab');if(!m||!res)return;const F=FMTS
  m.innerHTML=`<h3>${esc(T('Drucken & Etiketten'))}</h3>
  ${it('plan','📐','Schnittplan als PDF',1)}${it('pdf','🏷️','Etiketten als PDF',1)}
  <select id="pmfmt" aria-label="${esc(T('Etikettenformat'))}">${F.map((f,k)=>opt(k,fmtSel,f.t)).join('')}</select><hr>
- ${it('lists','📋','Listen als PDF')}${it('prt','🖨️','Drucken')}${it('share','📤','Teilen')}${it('copy','📄','Schnittliste kopieren')}${it('csvout','📊','Schnittliste als CSV')}${it('cncout','⚙️','CNC-Export')}`;
+ ${it('lists','📋','Listen als PDF')}${it('prt','🖨️','Drucken')}${it('share','📤','Teilen')}${it('copy','📄','Schnittliste kopieren')}${it('csvout','📊','Schnittliste als Excel')}${it('cncout','⚙️','CNC-Export')}`;
  m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus()}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#pfab')){const m=$('pmenu');if(m&&m.hidden)pmOpen();else pmClose();return}

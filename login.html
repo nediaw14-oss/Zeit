@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="theme-color" content="#0b1f3a">
+<script src="theme.js"></script>
 <style>
 :root{--slate:#0b1f3a;--acc:#1d4ed8;--accD:#1e40af;--accL:#93b4f5;--red:#c2410c;--ink:#0f172a;--mut:#556274;--line:#e3e8ef;--field:#f4f6f6}
 *{box-sizing:border-box;min-width:0}
@@ -55,6 +56,12 @@ fieldset.xp legend{font-size:15px;font-weight:600;color:var(--ink);padding:0;mar
 .wa:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .wa svg{width:28px;height:28px;flex:none}
 @media(max-width:600px){.wa{width:58px;height:58px;padding:0;justify-content:center}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+:root{color-scheme:light dark;--ink:light-dark(#0f172a,#e8edf3);--mut:light-dark(#556274,#9aa7b6);--line:light-dark(#e3e8ef,#2a3441);--field:light-dark(#f4f6f6,#1d2631);--card:light-dark(#fff,#141c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.card{background:var(--card)!important}
+.msg.err{background:light-dark(#fde8e4,#3a1d18)!important;color:light-dark(#7a1d10,#ffcfc4)!important}.msg.ok{background:light-dark(#eaf5ea,#18301b)!important;color:light-dark(#1b4d1e,#bfe8c1)!important}
+.tabs button[aria-selected=true]{background:var(--card)!important}.xpo input:checked+span{background:light-dark(#e6edfc,#16294a)!important}
+.thm{position:fixed;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;color:#fff;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:8px;background:#ffffff14;border:1px solid #ffffff30;cursor:pointer}.thm svg{width:17px;height:17px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,8 +70,9 @@ fieldset.xp legend{font-size:15px;font-weight:600;color:var(--ink);padding:0;mar
 <script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
 <body>
+<button class="thm" data-theme-btn type="button"></button>
 <main class="box">
- <a class="logo" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" width="160" height="34"></a>
+ <a class="logo" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" width="130" height="34"></a>
  <div class="card">
   <div class="tabs" role="tablist" id="tabs"><button role="tab" data-m="in" aria-selected="true">Anmelden</button><button role="tab" data-m="up" aria-selected="false">Registrieren</button></div>
   <div id="msg" class="msg" hidden role="status"></div>
@@ -107,8 +115,9 @@ const de=e=>{const s=(e&&e.message)||'';
  return s||'Das hat nicht geklappt, bitte nochmal versuchen.'};
 if(!window.sb){msg('Die Anmeldung lädt gerade nicht (keine Verbindung). Du kannst das Tool trotzdem ohne Konto nutzen.');$('off').hidden=false}
 else{
- sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setMode('np');else if(ev==='SIGNED_IN'&&mode!=='np'&&s)location.replace('app.html')});
- sb.auth.getSession().then(({data})=>{if(data.session&&!/type=recovery/.test(location.hash))location.replace('app.html')});
+ const NEXT=({'admin.html':'admin.html','konto.html':'konto.html'})[new URLSearchParams(location.search).get('next')]||'app.html';
+ sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setMode('np');else if(ev==='SIGNED_IN'&&mode!=='np'&&s)location.replace(NEXT)});
+ sb.auth.getSession().then(({data})=>{if(data.session&&!/type=recovery/.test(location.hash))location.replace(NEXT)});
 }
 if(new URLSearchParams(location.search).has('neu'))setMode('up');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
@@ -122,14 +131,14 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(!window.sb)retu
  if(mode==='up'&&!xp){msg('Bitte noch auswählen, ob du so ein Tool schon kennst.');$('xp').querySelector('input').focus();return}
  go.disabled=true;
  try{
-  if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;location.replace('app.html')}
+  if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;location.replace(NEXT)}
   else if(mode==='up'){try{localStorage.setItem('sw-erfahrung',xp)}catch(er){}
    const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:pageUrl('app.html'),data:{erfahrung:xp}}});if(error)throw error;
-   if(data.session){location.replace('app.html');return}
-   const r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){location.replace('app.html');return}
+   if(data.session){location.replace(NEXT);return}
+   const r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){location.replace(NEXT);return}
    msg('Fast geschafft! Wir haben dir eine E-Mail geschickt – klick auf den Link darin, dann bist du angemeldet.',1)}
   else if(mode==='fg'){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:pageUrl('login.html')});if(error)throw error;msg('Wenn es ein Konto mit dieser E-Mail gibt, ist der Link unterwegs. Schau auch im Spam-Ordner nach.',1)}
-  else{const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;msg('Passwort gespeichert – du wirst weitergeleitet …',1);setTimeout(()=>location.replace('app.html'),900)}
+  else{const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;msg('Passwort gespeichert – du wirst weitergeleitet …',1);setTimeout(()=>location.replace(NEXT),900)}
  }catch(er){msg(de(er))}finally{go.disabled=false}
 });
 }

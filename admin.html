@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<style>html{display:none}</style><script>if(self===top)document.documentElement.style.display='block';else top.location=self.location</script>
+<title>Admin – SchnittWundeR</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1f3a">
+<script src="theme.js"></script>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--slate:#0b1f3a;--acc:#1d4ed8;--accD:#1e40af;--accL:#93b4f5;--red:#c2410c;--ok:#2e7d32;
+--bg:light-dark(#eef1f5,#0b1118);--card:light-dark(#fff,#141c25);--ink:light-dark(#0f172a,#e8edf3);--mut:light-dark(#556274,#98a6b5);--line:light-dark(#e3e8ef,#283342);--field:light-dark(#f4f6f8,#1b2530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--slate);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0003}
+.hin{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px Inter,sans-serif}
+.brand img{width:34px;height:34px;border-radius:8px}.brand em{font-style:normal;font-weight:500;color:#c7d3e6}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;background:#f59e0b;color:#1b1300;border-radius:999px;padding:2px 10px}
+.sp{flex:1}
+.hb{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff30;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.hb:hover{background:#ffffff24}.hb svg{width:18px;height:18px}
+nav.tabs{max-width:1100px;margin:16px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px #0000000f}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font:700 30px/1.1 Inter,sans-serif}.kpis span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pv{border-top:4px solid var(--c,#635bff)}
+.pv h2{display:flex;align-items:center;gap:10px}.pv h2 small{font-size:12px;font-weight:600;color:var(--mut)}
+label{display:block;margin-bottom:12px}label>span{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+input[type=text],input[type=password],input[type=number],input[type=date],select{width:100%;font:15px Inter,sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #1d4ed833}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>label{flex:1 1 140px}
+.sw{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--ok)}
+.btn{min-height:44px;border:0;border-radius:8px;padding:0 18px;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--accD)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:12.5px;color:var(--mut);margin:4px 0 0}.hint a,.sub a{color:var(--acc)}
+.set{font-size:12.5px;color:var(--ok);font-weight:600}
+.msg{border-radius:8px;padding:9px 12px;margin:10px 0 0;font-size:14px}
+.msg.err{background:light-dark(#fde8e4,#3a1d18);border:1px solid var(--red)}.msg.ok{background:light-dark(#eaf5ea,#18301b);border:1px solid var(--ok)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--field);border:1px solid var(--line);color:var(--mut)}
+.badge.on{background:light-dark(#e3f4e4,#18301b);border-color:var(--ok);color:var(--ok)}
+.badge.live{background:light-dark(#fff1d6,#3a2c10);border-color:#d97706;color:#b45309}
+#gate{text-align:center;padding:60px 16px;color:var(--mut)}
+[hidden]{display:none!important}
+.warnbox{background:light-dark(#fff8e6,#2d2410);border:1px solid #f1c46b;border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header><div class="hin">
+ <a class="brand" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" style="width:auto;height:34px;border-radius:0"></a><span class="tag">ADMIN</span>
+ <span class="sp"></span>
+ <button class="hb" data-theme-btn></button>
+ <a class="hb" href="app.html">Zur App</a>
+ <button class="hb" id="out">Abmelden</button>
+</div></header>
+<p id="gate">Lädt …</p>
+<div id="page" hidden>
+<nav class="tabs" role="tablist">
+ <button role="tab" data-tab="ueb" aria-selected="true">Übersicht</button>
+ <button role="tab" data-tab="zahl" aria-selected="false">Zahlungen</button>
+ <button role="tab" data-tab="preis" aria-selected="false">Preise &amp; Gratiszeit</button>
+</nav>
+<main>
+<section id="t-ueb">
+ <div class="kpis">
+  <div><b id="k-nutzer">–</b><span>Konten gesamt</span></div>
+  <div><b id="k-neu">–</b><span>neu (7 Tage)</span></div>
+  <div><b id="k-aktiv">–</b><span>aktiv (7 Tage)</span></div>
+  <div><b id="k-proj">–</b><span>gespeicherte Projekte</span></div>
+  <div><b id="k-abo">–</b><span>zahlende Abos</span></div>
+ </div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2>Neueste Konten</h2><button class="btn sec" id="csv">Als CSV laden</button></div>
+  <p class="sub">Die letzten 50 Registrierungen. Wer viele Projekte hat, nutzt die App wirklich – gute Kandidaten für Feedback oder ein Angebot.</p>
+  <div class="tw"><table><thead><tr><th>E-Mail</th><th>Firma</th><th>Registriert</th><th>Zuletzt da</th><th>Projekte</th></tr></thead><tbody id="users"></tbody></table></div>
+ </div>
+</section>
+
+<section id="t-zahl" hidden>
+ <div class="warnbox"><b>So funktioniert's:</b> Schlüssel hier eintragen und speichern. Geheime Schlüssel (Secret Key, Webhook-Secret) werden nur in der Datenbank gespeichert und nie wieder angezeigt – du siehst nur die letzten 4 Zeichen. Feld leer lassen = alter Schlüssel bleibt, <code>-</code> eintragen = Schlüssel löschen. Es kann immer nur <b>ein</b> Anbieter aktiv sein. Erst im Modus <b>Test</b> ausprobieren.</div>
+ <div class="grid" id="prov"></div>
+</section>
+
+<section id="t-preis" hidden>
+ <div class="card"><h2>Preise &amp; Gratiszeit</h2><p class="sub">Diese Werte sieht später die Bezahlseite. Bis zum Datum „Gratis bis“ ist alles kostenlos.</p>
+  <div class="row">
+   <label><span>Preis pro Monat (€)</span><input type="number" id="p-monat" step="0.01" min="0"></label>
+   <label><span>Preis pro Jahr (€)</span><input type="number" id="p-jahr" step="0.01" min="0"></label>
+   <label><span>Gratis bis</span><input type="date" id="p-gratis"></label>
+  </div>
+  <label><span>Hinweis-Text in der App (optional, z. B. „Bis 31.01. kostenlos“)</span><input type="text" id="p-hinweis" maxlength="160"></label>
+  <button class="btn" id="p-save">Speichern</button><div id="m-preis"></div>
+ </div>
+</section>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script src="supa.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=s=>s?new Date(s).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'–';
+const msg=(el,t,ok)=>{el.innerHTML=t?`<div class="msg ${ok?'ok':'err'}">${esc(t)}</div>`:''};
+const PROV={
+ stripe:{n:'Stripe',c:'#635bff',info:'Karten, Apple Pay, Google Pay, SEPA, Klarna. Am einfachsten für Abos.',
+  pk:['Publishable Key','pk_test_… / pk_live_…'],sk:['Secret Key','sk_test_… / sk_live_… (oder rk_… Restricted Key)'],wh:['Webhook-Secret','whsec_…'],id:null,
+  link:'https://dashboard.stripe.com/apikeys',pre:{pk:/^pk_(test|live)_/,sk:/^(sk|rk)_(test|live)_/,wh:/^whsec_/}},
+ sumup:{n:'SumUp',c:'#1a1a1a',info:'Online-Checkout und Kartenterminal. Gut, wenn du schon SumUp nutzt.',
+  pk:['Client ID (OAuth, optional)',''],sk:['API Key / Secret Key','sup_sk_…'],wh:null,id:['Merchant-Code','z. B. MH4H92C7'],
+  link:'https://me.sumup.com/settings/api-keys',pre:{sk:/^sup_sk_/}},
+ '2checkout':{n:'2Checkout (Verifone)',c:'#e11d48',info:'Übernimmt als Händler die Umsatzsteuer weltweit. Höhere Gebühren.',
+  pk:['Publishable Key',''],sk:['Secret Key',''],wh:['INS/Webhook Secret Word',''],id:['Merchant Code (Seller ID)',''],
+  link:'https://secure.2checkout.com/cpanel/'},
+ paypal:{n:'PayPal',c:'#0070e0',info:'Viele Handwerker zahlen gern per PayPal. Abos über PayPal Subscriptions.',
+  pk:['Client ID',''],sk:['Client Secret',''],wh:['Webhook-ID',''],id:null,link:'https://developer.paypal.com/dashboard/applications'}
+};
+let user=null,stats=null;
+
+async function init(){
+ if(!window.sb){$('gate').textContent='Supabase nicht erreichbar.';return}
+ const{data:{session}}=await sb.auth.getSession();
+ if(!session){location.replace('login.html?next=admin.html');return}
+ user=session.user;
+ const{data:ok,error}=await sb.rpc('is_admin');
+ if(error||!ok){$('gate').innerHTML='Kein Zugriff. Dieses Konto ('+esc(user.email)+') ist kein Admin.<br><small>Admin-Rechte werden in <code>supabase/admin.sql</code> vergeben.</small>';return}
+ $('gate').hidden=true;$('page').hidden=false;
+ loadStats();loadProv();loadPreis();
+}
+async function loadStats(){
+ const{data,error}=await sb.rpc('admin_uebersicht');if(error){$('users').innerHTML=`<tr><td colspan="5">${esc(error.message)}</td></tr>`;return}
+ stats=data;$('k-nutzer').textContent=data.nutzer;$('k-neu').textContent=data.nutzer_7t;$('k-aktiv').textContent=data.aktiv_7t;$('k-proj').textContent=data.projekte;$('k-abo').textContent=data.abos;
+ $('users').innerHTML=(data.neueste||[]).map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.company||'')}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in_at)}</td><td>${u.projekte}</td></tr>`).join('')||'<tr><td colspan="5">Noch keine Konten.</td></tr>';
+}
+$('csv').onclick=()=>{if(!stats)return;const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^[=+\-@]/,"'$&")+'"';
+ const rows=[['E-Mail','Firma','Registriert','Zuletzt','Projekte'],...(stats.neueste||[]).map(u=>[u.email,u.company,u.created_at,u.last_sign_in_at,u.projekte])];
+ const b=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schnittwunder-konten.csv';a.click()};
+
+async function loadProv(){
+ const{data,error}=await sb.rpc('admin_zahlung_lesen');
+ if(error){$('prov').innerHTML=`<div class="card"><div class="msg err">${esc(error.message)}</div></div>`;return}
+ const by=Object.fromEntries((data||[]).map(r=>[r.anbieter,r]));
+ $('prov').innerHTML=Object.entries(PROV).map(([k,p])=>{const r=by[k]||{};const f=(key,def,kind)=>def?`<label><span>${esc(def[0])}${kind==='sec'&&r[key==='sk'?'secret_gesetzt':'webhook_gesetzt']?` · <span class="set">gespeichert ${esc(r[key==='sk'?'secret_gesetzt':'webhook_gesetzt'])}</span>`:''}</span><input type="${kind==='sec'?'password':'text'}" data-f="${key}" autocomplete="off" spellcheck="false" placeholder="${esc(kind==='sec'&&r[key==='sk'?'secret_gesetzt':'webhook_gesetzt']?'leer lassen = behalten':def[1])}" value="${kind==='sec'?'':esc(key==='pk'?r.public_key:r.konto_id)}"></label>`:'';
+  return`<form class="card pv" data-p="${k}" style="--c:${p.c}" autocomplete="off">
+  <h2>${esc(p.n)} ${r.aktiv?'<span class="badge on">AKTIV</span>':'<span class="badge">aus</span>'} ${r.modus==='live'?'<span class="badge live">LIVE</span>':'<span class="badge">TEST</span>'}</h2>
+  <p class="sub">${esc(p.info)} <a href="${p.link}" target="_blank" rel="noopener noreferrer">Schlüssel holen ↗</a></p>
+  <label class="sw"><input type="checkbox" data-f="aktiv"${r.aktiv?' checked':''}> Diesen Anbieter für Zahlungen nutzen</label>
+  <label><span>Modus</span><select data-f="modus"><option value="test"${r.modus!=='live'?' selected':''}>Test (keine echten Zahlungen)</option><option value="live"${r.modus==='live'?' selected':''}>Live (echtes Geld)</option></select></label>
+  ${f('pk',p.pk,'pub')}${f('id',p.id,'pub')}${f('sk',p.sk,'sec')}${f('wh',p.wh,'sec')}
+  <button class="btn" type="submit">Speichern</button>${r.updated_at?`<p class="hint">Zuletzt geändert: ${dt(r.updated_at)}</p>`:''}<div class="m"></div></form>`}).join('');
+}
+document.addEventListener('submit',async e=>{const fm=e.target.closest('form[data-p]');if(!fm)return;e.preventDefault();
+ const k=fm.dataset.p,p=PROV[k],g=n=>fm.querySelector(`[data-f="${n}"]`),v=n=>g(n)?(g(n).type==='checkbox'?g(n).checked:g(n).value.trim()):'';
+ const m=fm.querySelector('.m'),bt=fm.querySelector('button[type=submit]');
+ const pk=v('pk'),sk=v('sk'),wh=v('wh'),mo=v('modus');
+ if(p.pre){
+  if(pk&&p.pre.pk&&!p.pre.pk.test(pk))return msg(m,'Der öffentliche Schlüssel sieht nicht richtig aus (erwartet '+p.pk[1]+').');
+  if(sk&&sk!=='-'&&p.pre.sk&&!p.pre.sk.test(sk))return msg(m,'Der geheime Schlüssel sieht nicht richtig aus (erwartet '+p.sk[1]+').');
+  if(wh&&wh!=='-'&&p.pre.wh&&!p.pre.wh.test(wh))return msg(m,'Das Webhook-Secret sieht nicht richtig aus (erwartet '+p.wh[1]+').');
+  if(k==='stripe'){const live=/_live_/;if((pk&&live.test(pk)!==(mo==='live'))||(sk&&sk!=='-'&&live.test(sk)!==(mo==='live')))return msg(m,'Modus passt nicht zum Schlüssel: Test-Schlüssel enthalten „_test_“, Live-Schlüssel „_live_“.')}
+ }
+ if(sk&&sk.startsWith('pk_'))return msg(m,'Das ist ein öffentlicher Schlüssel – der gehört ins obere Feld.');
+ bt.disabled=true;
+ const{error}=await sb.rpc('admin_zahlung_speichern',{p_anbieter:k,p_aktiv:v('aktiv'),p_modus:mo,p_public_key:pk,p_secret_key:sk,p_webhook_secret:wh,p_konto_id:v('id')});
+ bt.disabled=false;
+ if(error)return msg(m,error.message);
+ await loadProv();const n=document.querySelector(`form[data-p="${k}"] .m`);if(n)msg(n,'Gespeichert.',1);
+});
+
+async function loadPreis(){
+ const{data}=await sb.from('app_config').select('key,value');const c=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+ $('p-monat').value=c.preis_monat??'';$('p-jahr').value=c.preis_jahr??'';$('p-gratis').value=c.gratis_bis??'';$('p-hinweis').value=c.hinweis??'';
+}
+$('p-save').onclick=async()=>{const b=$('p-save');b.disabled=true;
+ const num=id=>{const x=$(id).value;return x===''?null:Math.round(parseFloat(x)*100)/100};
+ const items=[['preis_monat',num('p-monat')],['preis_jahr',num('p-jahr')],['gratis_bis',$('p-gratis').value||null],['hinweis',$('p-hinweis').value.trim()||null]];
+ for(const[k,val]of items){const{error}=await sb.rpc('admin_config_speichern',{p_key:k,p_value:val});if(error){b.disabled=false;return msg($('m-preis'),error.message)}}
+ b.disabled=false;msg($('m-preis'),'Gespeichert.',1)};
+
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ['ueb','zahl','preis'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.tab)};
+$('out').onclick=()=>sb.auth.signOut().then(()=>location.replace('index.html'));
+init();
+</script>
+</body>
+</html>

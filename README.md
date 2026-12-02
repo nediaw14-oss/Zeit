@@ -6,6 +6,9 @@ Kostenloser Zuschnitt-Optimierer für Plattenwerkstoffe (Spanplatte, MDF, Multip
 - `index.html` – Startseite (Landing Page)
 - `login.html` – Anmelden, Registrieren, Passwort vergessen (Supabase Auth)
 - `app.html` – das Zuschnitt-Tool; angemeldet werden Projekte in Supabase gespeichert, mit `?demo=1` geht es auch ohne Konto
+- `admin.html` – Admin-Bereich (nur für Konten in `public.admins`): Übersicht über Konten/Projekte, Zahlungsanbieter (Stripe, SumUp, 2Checkout, PayPal) mit Schlüsseln, Preise & Gratiszeit
+- `theme.js` – Hell/Dunkel-Modus (Automatisch/Hell/Dunkel, wird im Browser gemerkt)
+- `supabase/admin.sql` – Tabellen und Funktionen für den Admin-Bereich; `supabase/functions/checkout` und `stripe-webhook` – Bezahlung mit Stripe
 - `impressum.html`, `datenschutz.html` – Pflichtseiten (gelb markierte Platzhalter vor dem Veröffentlichen ausfüllen)
 - `fonts.css`, `fonts/` – Schriften Inter und Barlow lokal (kein Google Fonts, wegen DSGVO)
 - `favicon.svg` – Symbol im Browser-Tab

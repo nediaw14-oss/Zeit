@@ -2,7 +2,7 @@
    Seiten: erst Netz, sonst Cache (immer aktuell, offline trotzdem da).
    Bibliotheken, Schriften, Bilder: erst Cache, im Hintergrund auffrischen.
    Supabase (Login, Cloud) läuft nie über den Cache. */
-const VER = 'sw-v14';
+const VER = 'sw-v15';
 const CORE = [
   './', 'index.html', 'app.html', 'login.html', 'konto.html', 'impressum.html', 'datenschutz.html',
   'fonts.css', 'favicon.svg', 'supa.js', 'theme.js', 'xlsx-export.js', 'cnc-export.js', 'cnc-export-ui.js',

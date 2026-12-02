@@ -36,7 +36,7 @@ header p{margin:6px 0 0;color:#b9c2c6;max-width:56ch}
 .gear:hover{background:#ffffff24;border-color:#ffffff60}
 .gear svg{width:20px;height:20px}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:#c9d1d5}.who button{min-height:34px;padding:0 12px;font-size:14px;background:#ffffff14;border-color:#ffffff30;color:#fff}.who a{color:var(--accL)}
-.who .acc{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:34px;padding:2px 12px 2px 2px;border-radius:17px;background:#ffffff14;border:1px solid #ffffff30;max-width:100%}.who .acc:hover{background:#ffffff24}.who .acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who .acc img,.who .acc b{width:28px;height:28px;border-radius:50%;flex:none;object-fit:cover}.who .acc b{display:grid;place-items:center;background:var(--accL);color:#0b1f3a;font-size:14px}
+.who .acc{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;min-height:34px;padding:2px 12px 2px 2px;border-radius:17px;background:#ffffff14;border:1px solid #ffffff30;max-width:100%}.who .adm{padding:2px 14px;background:#f59e0b;border-color:#f59e0b;color:#1b1300;font-weight:700}.who .acc:hover{background:#ffffff24}.who .acc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who .acc img,.who .acc b{width:28px;height:28px;border-radius:50%;flex:none;object-fit:cover}.who .acc b{display:grid;place-items:center;background:var(--accL);color:#0b1f3a;font-size:14px}
 .credit{display:inline-block;margin-top:8px;font-size:13px;color:#9fabb1;letter-spacing:.01em}.credit b{color:var(--accL);font-weight:600}
 .nav .legal{align-self:center;font-size:12px;color:#8d989d}.nav .legal a{color:#b9c2c6}
 .nav{position:sticky;top:0;z-index:15;background:#151c20;border-bottom:1px solid #ffffff1f;box-shadow:0 2px 10px #0003}
@@ -1502,11 +1502,11 @@ function parseCSV(txt){
 const PK=KEY+'-projekte';
 const localP=()=>{try{return JSON.parse(localStorage.getItem(PK))||{}}catch(e){return{}}};
 const projs=()=>cloud||localP();
-let prof=null;
+let prof=null,isAdm=false;
 function drawUser(){const w=$('who');if(!w)return;
  const nm=(prof&&prof.display_name)||(user&&user.email)||'',av=prof&&typeof prof.avatar_url==='string'&&prof.avatar_url.startsWith(window.SUPA_URL+'/storage/v1/object/public/avatars/')?prof.avatar_url:'';
- w.innerHTML=user?`<a class="acc" href="konto.html" title="${esc(T('Konto'))}">${av?`<img src="${esc(av)}" alt="">`:`<b>${esc((nm[0]||'?').toUpperCase())}</b>`}<span>${esc(nm)}</span></a><button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html?neu=1">${esc(T('Konto anlegen'))}</a>`:''}
-async function loadProf(){if(!user||!window.sb)return;try{const{data}=await sb.from('profiles').select('display_name,avatar_url').eq('id',user.id).maybeSingle();if(data){prof=data;drawUser()}}catch(e){}}
+ w.innerHTML=user?`<a class="acc" href="konto.html" title="${esc(T('Konto'))}">${av?`<img src="${esc(av)}" alt="">`:`<b>${esc((nm[0]||'?').toUpperCase())}</b>`}<span>${esc(nm)}</span></a>${isAdm?`<a class="acc adm" href="admin.html">Admin</a>`:''}<button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html?neu=1">${esc(T('Konto anlegen'))}</a>`:''}
+async function loadProf(){if(!user||!window.sb)return;sb.rpc('is_admin').then(({data})=>{if(data===true&&!isAdm){isAdm=true;drawUser()}},()=>{});try{const{data}=await sb.from('profiles').select('display_name,avatar_url').eq('id',user.id).maybeSingle();if(data){prof=data;drawUser()}}catch(e){}}
 async function loadCloud(){
  const{data,error}=await sb.from('projects').select('name,data').order('name');
  if(error){toast(T('Cloud nicht erreichbar'));return}

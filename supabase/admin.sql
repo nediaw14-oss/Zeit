@@ -12,7 +12,7 @@ revoke all on public.admins from anon, authenticated;
 
 -- >>> HIER deine Login-E-Mail eintragen (die, mit der du dich bei schnittwunder.eu anmeldest) <<<
 insert into public.admins (user_id)
-select id from auth.users where lower(email) in ('info@schnittwunder.eu')
+select id from auth.users where lower(email) in ('info@schnittwunder.eu', 'nediaw14@gmail.com')
 on conflict do nothing;
 
 create or replace function public.is_admin()

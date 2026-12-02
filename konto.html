@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1f3a">
+<script src="theme.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
@@ -35,7 +36,7 @@ input:disabled{color:var(--mut)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn{min-height:46px;border:0;border-radius:6px;padding:0 18px;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .btn:hover{background:var(--accD)}.btn:disabled{opacity:.6;cursor:wait}
-.btn.sec{background:var(--field);color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{background:#e8ecef}
+.btn.sec{background:var(--field);color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{background:light-dark(#e8ecef,#26313d)}
 .btn.red{background:var(--red)}.btn.red:hover{background:var(--redD)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .av{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
@@ -49,12 +50,17 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;color:var(--red);m
 .legal{text-align:center;font-size:13px;color:#8d989d}.legal a{color:#b9c2c6}
 [hidden]{display:none!important}
 #gate{color:#fff;text-align:center;padding:40px 0}
+:root{color-scheme:light dark;--ink:light-dark(#0f172a,#e8edf3);--mut:light-dark(#556274,#9aa7b6);--line:light-dark(#e3e8ef,#2a3441);--field:light-dark(#f4f6f6,#1d2631);--card:light-dark(#fff,#141c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.card{background:var(--card)!important}
+.msg.err{background:light-dark(#fde8e4,#3a1d18)!important;color:light-dark(#7a1d10,#ffcfc4)!important}.msg.ok{background:light-dark(#eaf5ea,#18301b)!important;color:light-dark(#1b4d1e,#bfe8c1)!important}
+.thm{display:inline-flex;align-items:center;gap:6px;color:#fff;font:600 14px Inter,sans-serif;padding:8px 12px;border-radius:8px;background:#ffffff14;border:1px solid #ffffff30;cursor:pointer}.thm svg{width:17px;height:17px}
 </style>
 <script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </head>
 <body>
 <main class="box">
- <div class="top"><a class="logo" href="./"><i></i><span>Schnitt<em>WundeR</em></span></a><a class="toapp" href="app.html">← zur App</a></div>
+ <div class="top"><a class="logo" href="./"><i></i><span>Schnitt<em>WundeR</em></span></a><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="thm" data-theme-btn type="button"></button><a class="toapp" id="toadmin" href="admin.html" hidden>Admin</a><a class="toapp" href="app.html">← zur App</a></span></div>
  <p id="gate">Lädt …</p>
  <div id="page" hidden>
  <h1>Mein Konto</h1>
@@ -164,7 +170,7 @@ async function init(){
  prof=data||{};if(!data)await sb.from('profiles').upsert({id:user.id});
  $('dn').value=prof.display_name||'';$('co').value=prof.company||'';
  drawUser();drawPic();
- const{count}=await sb.from('projects').select('id',{count:'exact',head:true});$('nproj').textContent=count??'–';
+ sb.rpc('is_admin').then(({data})=>{if(data===true)$('toadmin').hidden=false},()=>{});const{count}=await sb.from('projects').select('id',{count:'exact',head:true});$('nproj').textContent=count??'–';
  $('gate').hidden=true;$('page').hidden=false;
  if(/type=email_change|message=/.test(location.hash)){const h=new URLSearchParams(location.hash.slice(1));
   msg('m-mail',h.get('message')||'E-Mail bestätigt.',1);history.replaceState(null,'',location.pathname)}

@@ -4,104 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14110f">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="stylesheet" href="../fonts.css">
+<script src="../theme.js"></script>
 <title>SchnittWundeR – Kampagnen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f28c28'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' font-family='Arial' font-weight='700' fill='%2314110f'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --bg:#14110f; --panel:#1e1a17; --panel2:#27221e; --line:#3a332d;
-  --text:#f3ede6; --muted:#a59a8f; --accent:#f28c28; --accent2:#ffb469;
-  --ok:#4cc38a; --warn:#e6b84a; --bad:#e5604f; --info:#6aa8e8;
-  --r:12px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:light dark;--slate:#0b1f3a;--acc:#1d4ed8;--accD:#1e40af;--accL:#93b4f5;--red:#c2410c;--ok:#2e7d32;--warn:#b45309;--info:#0369a1;
+--bg:light-dark(#eef1f5,#0b1118);--card:light-dark(#fff,#141c25);--ink:light-dark(#0f172a,#e8edf3);--mut:light-dark(#556274,#98a6b5);--line:light-dark(#e3e8ef,#283342);--field:light-dark(#f4f6f8,#1b2530);--sel:light-dark(#e6edfc,#16294a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--accent2)}
+a{color:var(--acc)}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:5;background:rgba(20,17,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.2px}
-.logo b{color:var(--accent)}
-.logo svg{width:28px;height:28px}
+header{position:sticky;top:0;z-index:5;background:var(--slate);color:#fff;box-shadow:0 2px 12px #0003}
+.bar{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 19px Inter,sans-serif}
+.brand img{height:34px;width:auto}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;background:#f59e0b;color:#1b1300;border-radius:999px;padding:2px 10px}
 .spacer{flex:1}
-nav{max-width:1100px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto}
-nav button{background:none;border:0;padding:10px 12px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--text);border-color:var(--accent)}
-main{max-width:1100px;margin:0 auto;padding:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-h2{font-size:17px;margin:0 0 12px}
-h3{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
-.kpi .v{font-size:26px;font-weight:700}
-.kpi .l{color:var(--muted);font-size:13px}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
-.btn:hover{border-color:var(--muted)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#1a1209;font-weight:600}
-.btn.pri:hover{background:var(--accent2)}
-.btn.bad{color:var(--bad)}
-.btn.sm{padding:4px 10px;font-size:13px}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.hb{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff30;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.hb:hover{background:#ffffff24}.hb svg{width:18px;height:18px}
+#who{color:#c7d3e6}
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:0 auto;padding:0 10px;display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;padding:12px 14px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;font-weight:600;font-size:15px}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px #0000000f}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:12px;margin:0 0 8px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font:700 30px/1.1 Inter,sans-serif}
+.kpi .l{color:var(--mut);font-size:13px}
+.btn{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 16px;background:var(--field);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;min-height:44px}
+.btn.pri:hover{background:var(--accD)}
+.btn.bad{color:var(--red)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select,textarea{
-  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #1d4ed833}
 textarea{min-height:120px;resize:vertical}
-textarea.big{min-height:380px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+textarea.big{min-height:380px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+code{background:var(--field);border-radius:4px;padding:1px 5px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media(max-width:700px){.grid2{grid-template-columns:1fr}}
-.muted{color:var(--muted)}
+.muted{color:var(--mut)}
 .small{font-size:13px}
-.chart{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:6px}
-.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
-.chart .b{width:100%;max-width:34px;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
-.chart .n{font-size:11px;color:var(--muted);margin-bottom:2px}
-.chart .d{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
-table{width:100%;border-collapse:collapse}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:6px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .b{width:100%;max-width:34px;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.chart .n{font-size:11px;color:var(--mut);margin-bottom:2px}
+.chart .d{font-size:10px;color:var(--mut);margin-top:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 tbody tr{cursor:pointer}
-tbody tr:hover{background:var(--panel2)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--panel2);border:1px solid var(--line)}
-.s-gesendet{color:var(--muted)}
-.s-fehler{color:var(--bad);border-color:var(--bad)}
-.s-geantwortet{color:var(--info);border-color:var(--info)}
-.s-interessiert{color:var(--warn);border-color:var(--warn)}
-.s-registriert{color:var(--accent2);border-color:var(--accent2)}
-.s-kunde{color:var(--ok);border-color:var(--ok)}
-.s-abgemeldet{color:var(--bad);border-color:var(--bad)}
+tbody tr:hover{background:var(--field)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--field);border:1px solid var(--line);white-space:nowrap}
+.s-gesendet{color:var(--mut)}
+.s-fehler,.s-abgemeldet{color:var(--red);border-color:currentColor}
+.s-geantwortet{color:var(--info);border-color:currentColor}
+.s-interessiert{color:var(--warn);border-color:currentColor}
+.s-registriert{color:var(--acc);border-color:currentColor}
+.s-kunde{color:var(--ok);border-color:currentColor}
+:root[data-theme=dark] .s-geantwortet,:root[data-theme=dark] .s-registriert{color:var(--accL)}
 .tablewrap{overflow-x:auto}
-@media(max-width:700px){
-  .hide-m{display:none}
-  th,td{padding:8px 5px}
-}
-.login{max-width:380px;margin:12vh auto;padding:0 16px}
-.err{color:var(--bad);font-size:14px;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);padding:10px 16px;border-radius:10px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;width:min(560px,94vw);padding:18px}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-.preview{white-space:pre-wrap;background:#fbf8f4;color:#222;border-radius:10px;padding:16px;font-family:Arial,sans-serif;font-size:14px;max-height:520px;overflow:auto}
-.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
-.switch input{width:42px;height:24px;appearance:none;background:var(--line);border-radius:99px;position:relative;cursor:pointer;transition:.2s}
-.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
-.switch input:checked{background:var(--ok)}
-.switch input:checked::after{left:21px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:3px 6px 3px 11px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
-.chip button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px;font-size:15px}
-.chip.today{border-color:var(--accent);color:var(--accent2)}
+@media(max-width:700px){.tag{display:none}.bar{padding:10px 14px}nav button{padding:11px 10px;font-size:14px}.chart .c:nth-child(even) .d{visibility:hidden}.hide-m{display:none}th,td{padding:8px 4px}.hb[data-theme-btn] span{display:none}}
+.loginwrap{min-height:100dvh;display:flex;flex-direction:column}
+.login{max-width:400px;width:100%;margin:8vh auto;padding:0 16px}
+.err{color:var(--red);font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--slate);color:#fff;padding:10px 18px;border-radius:10px;z-index:50;box-shadow:0 8px 30px #0005;font-weight:600}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(560px,94vw);padding:20px}
+dialog::backdrop{background:#0008}
+.preview{white-space:pre-wrap;background:#fff;color:#222;border:1px solid var(--line);border-radius:10px;padding:16px;font-family:Arial,sans-serif;font-size:14px;max-height:520px;overflow:auto}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;color:var(--ink);font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--ok);margin:0}
 </style>
 </head>
 <body>
 
 <!-- LOGIN -->
 <section id="loginView" class="login hidden">
-  <div class="logo" style="justify-content:center;margin-bottom:22px;font-size:20px">
-    <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f28c28"/><text x="16" y="22" font-size="17" text-anchor="middle" font-family="Arial" font-weight="700" fill="#14110f">S</text></svg>
-    <span>Schnitt<b>WundeR</b> · Kampagnen</span>
-  </div>
+  <div style="text-align:center;margin-bottom:20px"><img src="../favicon.svg" alt="" style="width:64px;height:64px"><h2 style="margin:10px 0 0">SchnittWundeR · Kampagnen</h2></div>
   <form id="loginForm" class="card">
     <label for="lEmail">E-Mail</label>
     <input id="lEmail" type="email" autocomplete="username" required>
@@ -117,20 +109,18 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div id="appView" class="hidden">
 <header>
   <div class="bar">
-    <div class="logo">
-      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f28c28"/><text x="16" y="22" font-size="17" text-anchor="middle" font-family="Arial" font-weight="700" fill="#14110f">S</text></svg>
-      <span>Schnitt<b>WundeR</b></span>
-    </div>
+    <a class="brand" href="../"><img src="../assets/logo-header.svg" alt="SchnittWundeR"></a><span class="tag">KAMPAGNEN</span>
     <div class="spacer"></div>
-    <span id="who" class="muted small hide-m"></span>
-    <button class="btn sm" id="logoutBtn">Abmelden</button>
+    <span id="who" class="small hide-m"></span>
+    <button class="hb" data-theme-btn></button>
+    <button class="hb" id="logoutBtn">Abmelden</button>
   </div>
-  <nav>
+  <nav><div class="in">
     <button data-tab="uebersicht" class="on">Übersicht</button>
     <button data-tab="versand">Gesendet</button>
     <button data-tab="kampagne">Kampagne bearbeiten</button>
     <button data-tab="sperrliste">Sperrliste</button>
-  </nav>
+  </div></nav>
 </header>
 
 <main>
@@ -193,7 +183,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <input type="text" id="cBranchen">
       <label for="cBetreff">Betreff</label>
       <input type="text" id="cBetreff">
-      <label for="cText">Text <span class="muted">– <code>{ANREDE}</code> wird automatisch ersetzt („Sehr geehrter Herr …“ oder „Guten Tag,“)</span></label>
+      <label for="cText">Text <span class="muted">– Platzhalter: <code>{ANREDE}</code> („Sehr geehrter Herr …“ / „Guten Tag,“), <code>{FIRMA}</code>, <code>{ORT}</code></span></label>
       <textarea id="cText" class="big"></textarea>
       <div class="row" style="margin-top:8px"><button class="btn sm" id="previewBtn">Vorschau</button></div>
       <label for="cRegionen">Regionen (eine pro Zeile, Reihenfolge = Reihenfolge der Tage)</label>
@@ -202,6 +192,24 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <textarea id="cAusschluss" style="min-height:70px"></textarea>
       <label for="cNotizen">Zusätzliche Anweisungen für den Versand (optional)</label>
       <textarea id="cNotizen" style="min-height:70px" placeholder="z. B. Diese Woche bevorzugt Messebauer anschreiben."></textarea>
+      <h2 style="margin-top:26px">Versand</h2>
+      <label>Versandtage</label>
+      <div class="row" id="cTage"></div>
+      <div class="grid2">
+        <div><label for="cOverride">Region für den nächsten Lauf</label><select id="cOverride"></select></div>
+        <div><label for="cGroesse">Betriebsgröße</label>
+          <select id="cGroesse"><option value="klein">Nur kleine Betriebe (bis ca. 10 Leute)</option><option value="klein_mittel">Kleine und mittlere Betriebe</option><option value="alle">Alle Größen</option></select></div>
+        <div><label for="cAbsName">Absendername</label><input type="text" id="cAbsName" maxlength="80"></div>
+        <div><label for="cReply">Antworten gehen an</label><input type="text" id="cReply" maxlength="120"></div>
+      </div>
+      <label>Bundesländer nie anschreiben</label>
+      <div class="row small" id="cLaender"></div>
+      <h2 style="margin-top:26px">Optionen</h2>
+      <label class="switch"><input type="checkbox" id="cAp"> Nur Betriebe mit bekanntem Inhaber/Ansprechpartner (persönliche Anrede)</label><br>
+      <label class="switch"><input type="checkbox" id="cSatz"> Einen persönlichen Satz zum Betrieb erlauben (nur wenn er wirklich auf deren Website steht)</label><br>
+      <label class="switch"><input type="checkbox" id="cTest"> Testmodus: statt an Betriebe nur 1 Probe-Mail an „Antworten gehen an“ schicken</label><br>
+      <label class="switch"><input type="checkbox" id="cBericht"> Bericht nach jedem Lauf aufs Handy</label><br>
+      <label class="switch"><input type="checkbox" id="cBerichtAntw"> … nur wenn es Antworten oder Abmeldungen gab</label>
       <div class="row" style="margin-top:16px;justify-content:space-between">
         <span class="muted small" id="cUpdated"></span>
         <button class="btn pri" id="saveCamp">Speichern</button>
@@ -257,7 +265,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <h2 style="margin:0">Vorschau</h2>
     <button class="btn sm" onclick="this.closest('dialog').close()">✕</button>
   </div>
-  <div class="muted small" style="margin-bottom:6px">Betreff: <b id="pSubj" style="color:var(--text)"></b></div>
+  <div class="muted small" style="margin-bottom:6px">Betreff: <b id="pSubj" style="color:var(--ink)"></b></div>
   <div class="preview" id="pBody"></div>
 </dialog>
 
@@ -266,6 +274,8 @@ const SUPABASE_URL = "https://otumisjdoxjzfyyuuklj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_kHSjy42yEPk8NmpKYzjVHQ_iZQEanRk";
 const REGION_START = "2026-12-06"; // Tag 0 der Regionsliste
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const WT = ["Mo","Di","Mi","Do","Fr","Sa","So"];
+const LAENDER = ["Baden-Württemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen","Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen","Sachsen-Anhalt","Schleswig-Holstein","Thüringen"];
 
 const STATUS = {
   gesendet: "Gesendet", fehler: "Fehler", geantwortet: "Geantwortet",
@@ -371,7 +381,7 @@ function renderOverview(){
       <div style="font-weight:600;margin-bottom:4px">${esc(camp.name)}</div>
       <div class="row small" style="margin-bottom:8px">
         <span class="pill ${camp.aktiv ? "s-kunde" : "s-fehler"}">${camp.aktiv ? "Aktiv" : "Pausiert"}</span>
-        <span class="muted">${camp.taeglich_limit} Mails/Tag · ${camp.umkreis_km} km Umkreis</span>
+        <span class="muted">${camp.taeglich_limit} Mails/Tag · ${camp.umkreis_km} km Umkreis</span>${camp.testmodus ? `<span class="pill s-interessiert">Testmodus</span>` : ""}
       </div>
       <div class="small muted">Betreff:</div>
       <div class="small">${esc(camp.betreff)}</div>
@@ -380,11 +390,15 @@ function renderOverview(){
     if (regs.length){
       const base = new Date(REGION_START + "T00:00:00");
       const out = [];
+      const firstRun = new Date().getHours() >= 7 ? 1 : 0; // Lauf ist morgens ca. 6:54
       for (let i = 0; i < 7; i++){
         const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + i);
         const idx = ((Math.round((d - base) / 864e5) % regs.length) + regs.length) % regs.length;
+        const wd = (d.getDay() + 6) % 7 + 1;
+        const off = !(camp.wochentage || []).includes(wd);
+        const reg = off ? "– kein Versand –" : (i === firstRun && camp.region_override ? camp.region_override + " (manuell)" : regs[idx]);
         const label = i === 0 ? "Heute" : i === 1 ? "Morgen" : d.toLocaleDateString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit"});
-        out.push(`<div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${label}</span><span>${esc(regs[idx])}</span></div>`);
+        out.push(`<div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">${label}</span><span class="${off ? "muted" : ""}">${esc(reg)}</span></div>`);
       }
       $("#nextRegions").innerHTML = (camp.aktiv ? "" : `<p class="muted">Kampagne ist pausiert – es wird nichts verschickt.</p>`) + out.join("");
     } else $("#nextRegions").innerHTML = `<span class="muted">Keine Regionen eingetragen.</span>`;
@@ -407,7 +421,7 @@ function renderList(){
   $("#rows").innerHTML = list.map(r => `
     <tr data-id="${r.id}">
       <td class="small">${fmtDate(r.gesendet_am)}</td>
-      <td><div style="font-weight:600">${esc(r.firma || r.domain)}</div><div class="muted small">${esc(r.email)}</div>${r.notiz ? `<div class="small" style="color:var(--accent2)">📝 ${esc(r.notiz.slice(0, 80))}</div>` : ""}</td>
+      <td><div style="font-weight:600">${esc(r.firma || r.domain)}</div><div class="muted small">${esc(r.email)}</div>${r.notiz ? `<div class="small" style="color:var(--acc)">📝 ${esc(r.notiz.slice(0, 80))}</div>` : ""}</td>
       <td class="hide-m small">${esc([r.plz, r.ort].filter(Boolean).join(" ")) || `<span class="muted">${esc(r.region || "–")}</span>`}</td>
       <td><span class="pill s-${r.status}">${STATUS[r.status]}</span></td>
     </tr>`).join("") || `<tr><td colspan="4" class="muted">Keine Einträge.</td></tr>`;
@@ -459,6 +473,14 @@ function renderCamp(){
   $("#cBranchen").value = camp.branchen; $("#cBetreff").value = camp.betreff; $("#cText").value = camp.text;
   $("#cRegionen").value = (camp.regionen || []).join("\n"); $("#cAusschluss").value = camp.ausschluss;
   $("#cNotizen").value = camp.notizen;
+  const tage = camp.wochentage || [];
+  $("#cTage").innerHTML = WT.map((t, i) => `<label class="switch" style="margin:0 10px 0 0"><input type="checkbox" data-tag="${i+1}" ${tage.includes(i+1) ? "checked" : ""}> ${t}</label>`).join("");
+  $("#cOverride").innerHTML = `<option value="">Automatisch (Liste der Reihe nach)</option>` + (camp.regionen || []).map(r => `<option ${r === camp.region_override ? "selected" : ""}>${esc(r)}</option>`).join("");
+  $("#cGroesse").value = camp.betriebsgroesse; $("#cAbsName").value = camp.absender_name; $("#cReply").value = camp.antwort_an;
+  const aus = camp.bundeslaender_aus || [];
+  $("#cLaender").innerHTML = LAENDER.map(l => `<label class="switch" style="margin:0 12px 6px 0;font-weight:500"><input type="checkbox" data-land="${esc(l)}" ${aus.includes(l) ? "checked" : ""}> ${esc(l)}</label>`).join("");
+  $("#cAp").checked = camp.nur_mit_ansprechpartner; $("#cSatz").checked = camp.persoenlicher_satz;
+  $("#cTest").checked = camp.testmodus; $("#cBericht").checked = camp.bericht_handy; $("#cBerichtAntw").checked = camp.bericht_nur_bei_antworten;
   $("#cUpdated").textContent = "Zuletzt geändert: " + fmtDT(camp.updated_at);
 }
 $("#cAktiv").onchange = () => $("#cAktivTxt").textContent = $("#cAktiv").checked ? "Aktiv" : "Pausiert";
@@ -471,7 +493,13 @@ $("#saveCamp").onclick = async () => {
     umkreis_km: Math.max(5, Math.min(200, parseInt($("#cKm").value) || 40)),
     branchen: $("#cBranchen").value.trim(), betreff: $("#cBetreff").value.trim(), text,
     regionen: $("#cRegionen").value.split("\n").map(s => s.trim()).filter(Boolean),
-    ausschluss: $("#cAusschluss").value.trim(), notizen: $("#cNotizen").value.trim()
+    ausschluss: $("#cAusschluss").value.trim(), notizen: $("#cNotizen").value.trim(),
+    wochentage: [...document.querySelectorAll("#cTage input:checked")].map(i => +i.dataset.tag),
+    region_override: $("#cOverride").value, betriebsgroesse: $("#cGroesse").value,
+    absender_name: $("#cAbsName").value.trim() || "SchnittWundeR", antwort_an: $("#cReply").value.trim() || "info@schnittwunder.eu",
+    bundeslaender_aus: [...document.querySelectorAll("#cLaender input:checked")].map(i => i.dataset.land),
+    nur_mit_ansprechpartner: $("#cAp").checked, persoenlicher_satz: $("#cSatz").checked,
+    testmodus: $("#cTest").checked, bericht_handy: $("#cBericht").checked, bericht_nur_bei_antworten: $("#cBerichtAntw").checked
   };
   const { error } = await sb.from("mail_kampagnen").update(upd).eq("id", camp.id);
   if (error) return toast("Fehler: " + error.message);
@@ -479,7 +507,7 @@ $("#saveCamp").onclick = async () => {
 };
 $("#previewBtn").onclick = () => {
   $("#pSubj").textContent = $("#cBetreff").value;
-  $("#pBody").textContent = $("#cText").value.replace("{ANREDE}", "Sehr geehrter Herr Mustermann,");
+  $("#pBody").textContent = $("#cText").value.replaceAll("{ANREDE}", "Sehr geehrter Herr Mustermann,").replaceAll("{FIRMA}", "Schreinerei Mustermann").replaceAll("{ORT}", "Musterstadt");
   $("#prevDlg").showModal();
 };
 

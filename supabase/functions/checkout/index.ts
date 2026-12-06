@@ -25,17 +25,47 @@ Deno.serve(async (req) => {
   if (!ur.ok) return json({ error: "nicht angemeldet" }, 401);
   const user = await ur.json();
 
-  const { plan = "monat" } = await req.json().catch(() => ({}));
+  const body = await req.json().catch(() => ({}));
+  const { plan = "monat" } = body;
+
+  // Vorerst nur für Admins (Testphase bis zum Verkaufsstart)
+  const adm = await rest(`admins?user_id=eq.${user.id}&select=user_id`);
+  if (!Array.isArray(adm) || !adm.length) return json({ error: "Kaufen ist noch nicht freigeschaltet" }, 403);
+
+  // SumUp: Rückkehr prüfen und Abo eintragen
+  if (body.pruefen) return sumupPruefen(String(body.pruefen), user.id);
   if (plan !== "monat" && plan !== "jahr") return json({ error: "Plan unbekannt" }, 400);
 
   // 2) Anbieter + Preis
-  const [prov] = await rest("zahlung_anbieter?aktiv=eq.true&select=anbieter,modus,secret_key&limit=1");
+  const [prov] = await rest("zahlung_anbieter?aktiv=eq.true&select=anbieter,modus,secret_key,konto_id&limit=1");
   if (!prov || !prov.secret_key) return json({ error: "Zahlung ist noch nicht eingerichtet" }, 503);
   const cfg = Object.fromEntries(
     (await rest("app_config?select=key,value")).map((r: { key: string; value: unknown }) => [r.key, r.value]),
   );
   const preis = Number(plan === "jahr" ? cfg.preis_jahr : cfg.preis_monat);
   if (!(preis > 0)) return json({ error: "Kein Preis hinterlegt" }, 503);
+
+  if (prov.anbieter === "sumup") {
+    if (!prov.konto_id) return json({ error: "SumUp Merchant-Code fehlt im Admin" }, 503);
+    if (preis < 1) return json({ error: "SumUp nimmt erst Zahlungen ab 1,00 € – bitte Preis im Admin erhöhen" }, 400);
+    const ref = `${user.id}-${Date.now()}`;
+    const sr = await fetch("https://api.sumup.com/v0.1/checkouts", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${prov.secret_key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        checkout_reference: ref,
+        amount: Math.round(preis * 100) / 100,
+        currency: "EUR",
+        merchant_code: prov.konto_id,
+        description: `SchnittWundeR Pro (${plan === "jahr" ? "1 Jahr" : "1 Monat"})`,
+        redirect_url: `${SITE}/konto.html?sumup=${encodeURIComponent(ref)}&plan=${plan}#abo`,
+        hosted_checkout: { enabled: true },
+      }),
+    });
+    const s = await sr.json().catch(() => ({}));
+    if (!sr.ok || !s.hosted_checkout_url) return json({ error: s?.message || s?.error_message || `SumUp-Fehler (${sr.status})` }, 502);
+    return json({ url: s.hosted_checkout_url });
+  }
 
   if (prov.anbieter !== "stripe") return json({ error: `${prov.anbieter} ist noch nicht angebunden – bitte Stripe aktivieren` }, 501);
 
@@ -67,3 +97,29 @@ Deno.serve(async (req) => {
   if (!sr.ok) return json({ error: s?.error?.message || "Stripe-Fehler" }, 502);
   return json({ url: s.url });
 });
+
+// SumUp hat keine Abos: jede bezahlte Zahlung verlängert um 1 Monat bzw. 1 Jahr
+async function sumupPruefen(ref: string, uid: string) {
+  if (!ref.startsWith(uid + "-")) return json({ error: "falsche Referenz" }, 400);
+  const [prov] = await rest("zahlung_anbieter?anbieter=eq.sumup&select=secret_key&limit=1");
+  if (!prov?.secret_key) return json({ error: "SumUp nicht eingerichtet" }, 503);
+  const r = await fetch(`https://api.sumup.com/v0.1/checkouts?checkout_reference=${encodeURIComponent(ref)}`, {
+    headers: { Authorization: `Bearer ${prov.secret_key}` },
+  });
+  const list = await r.json().catch(() => []);
+  const c = (Array.isArray(list) ? list : []).find((x: { status: string }) => x.status === "PAID");
+  if (!c) return json({ bezahlt: false, status: (Array.isArray(list) && list[0]?.status) || "unbekannt" });
+  const [abo] = await rest(`abos?user_id=eq.${uid}&select=abo_ref,bezahlt_bis`);
+  if (abo?.abo_ref === c.id) return json({ bezahlt: true, bezahlt_bis: abo.bezahlt_bis });
+  const jahr = /\b1 Jahr\b/.test(c.description || "");
+  const start = new Date(Math.max(Date.now(), abo?.bezahlt_bis ? Date.parse(abo.bezahlt_bis) : 0));
+  if (jahr) start.setFullYear(start.getFullYear() + 1); else start.setMonth(start.getMonth() + 1);
+  const w = await fetch(`${SB}/rest/v1/abos?on_conflict=user_id`, {
+    method: "POST",
+    headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify({ user_id: uid, anbieter: "sumup", status: "aktiv", plan: jahr ? "jahr" : "monat",
+      kunde_ref: ref, abo_ref: c.id, bezahlt_bis: start.toISOString(), updated_at: new Date().toISOString() }),
+  });
+  if (!w.ok) return json({ error: "Abo konnte nicht gespeichert werden" }, 500);
+  return json({ bezahlt: true, bezahlt_bis: start.toISOString() });
+}

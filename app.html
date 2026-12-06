@@ -1505,7 +1505,7 @@ const projs=()=>cloud||localP();
 let prof=null,isAdm=false;
 function drawUser(){const w=$('who');if(!w)return;
  const nm=(prof&&prof.display_name)||(user&&user.email)||'',av=prof&&typeof prof.avatar_url==='string'&&prof.avatar_url.startsWith(window.SUPA_URL+'/storage/v1/object/public/avatars/')?prof.avatar_url:'';
- w.innerHTML=user?`<a class="acc" href="konto.html" title="${esc(T('Konto'))}">${av?`<img src="${esc(av)}" alt="">`:`<b>${esc((nm[0]||'?').toUpperCase())}</b>`}<span>${esc(nm)}</span></a>${isAdm?`<a class="acc adm" href="admin.html">Admin</a>`:''}<button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html?neu=1">${esc(T('Konto anlegen'))}</a>`:''}
+ w.innerHTML=user?`<a class="acc" href="konto.html" title="${esc(T('Konto'))}">${av?`<img src="${esc(av)}" alt="">`:`<b>${esc((nm[0]||'?').toUpperCase())}</b>`}<span>${esc(nm)}</span></a>${isAdm?`<a class="acc adm" href="konto.html#abo">Abo</a>`:''}${isAdm?`<a class="acc adm" href="admin.html">Admin</a>`:''}<button id="logout">${esc(T('Abmelden'))}</button>`:window.sb?`<a href="login.html?neu=1">${esc(T('Konto anlegen'))}</a>`:''}
 async function loadProf(){if(!user||!window.sb)return;sb.rpc('is_admin').then(({data})=>{if(data===true&&!isAdm){isAdm=true;drawUser()}},()=>{});try{const{data}=await sb.from('profiles').select('display_name,avatar_url').eq('id',user.id).maybeSingle();if(data){prof=data;drawUser()}}catch(e){}}
 async function loadCloud(){
  const{data,error}=await sb.from('projects').select('name,data').order('name');

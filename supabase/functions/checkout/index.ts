@@ -47,6 +47,7 @@ Deno.serve(async (req) => {
 
   if (prov.anbieter === "sumup") {
     if (!prov.konto_id) return json({ error: "SumUp Merchant-Code fehlt im Admin" }, 503);
+    if (preis < 1) return json({ error: "SumUp nimmt erst Zahlungen ab 1,00 € – bitte Preis im Admin erhöhen" }, 400);
     const ref = `${user.id}-${Date.now()}`;
     const sr = await fetch("https://api.sumup.com/v0.1/checkouts", {
       method: "POST",

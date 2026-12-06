@@ -208,7 +208,7 @@ async function loadPreis(){
 $('p-save').onclick=async()=>{const b=$('p-save');b.disabled=true;
  const num=id=>{const x=String($(id).value).trim().replace(',','.');const n=parseFloat(x);return x===''||isNaN(n)?null:Math.round(n*100)/100};
  const items=[['preis_monat',num('p-monat')],['preis_jahr',num('p-jahr')],['gratis_bis',$('p-gratis').value||null],['hinweis',$('p-hinweis').value.trim()]];
- const lo=[items[0][1],items[1][1]].find(v=>v!==null&&v>0&&v<0.5);if(lo!==undefined&&!confirm(`Achtung: Stripe nimmt mindestens 0,50 € pro Zahlung. ${String(lo).replace('.',',')} € wird beim Kauf abgelehnt. Trotzdem speichern?`)){b.disabled=false;return}
+ const lo=[items[0][1],items[1][1]].find(v=>v!==null&&v>0&&v<1);if(lo!==undefined&&!confirm(`Achtung: SumUp nimmt mindestens 1,00 € pro Zahlung. ${String(lo).replace('.',',')} € wird beim Kauf abgelehnt. Trotzdem speichern?`)){b.disabled=false;return}
  for(const[k,val]of items){if(val===null)continue;const{error}=await sb.rpc('admin_config_speichern',{p_key:k,p_value:val});if(error){b.disabled=false;return msg($('m-preis'),error.message)}}
  b.disabled=false;msg($('m-preis'),'Gespeichert.',1)};
 

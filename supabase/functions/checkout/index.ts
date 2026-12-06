@@ -120,5 +120,13 @@ async function sumupPruefen(ref: string, uid: string) {
       kunde_ref: ref, abo_ref: c.id, bezahlt_bis: start.toISOString(), updated_at: new Date().toISOString() }),
   });
   if (!w.ok) return json({ error: "Abo konnte nicht gespeichert werden" }, 500);
+  // Zahlung für den Kundenbereich festhalten (doppelte Meldungen werden ignoriert)
+  await fetch(`${SB}/rest/v1/zahlungen?on_conflict=ref`, {
+    method: "POST",
+    headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=minimal" },
+    body: JSON.stringify({ user_id: uid, anbieter: "sumup", ref: c.id, betrag: Number(c.amount) || 0,
+      waehrung: c.currency || "EUR", status: "bezahlt", beschreibung: (c.description || "SchnittWundeR Pro").slice(0, 200),
+      zeitraum_bis: start.toISOString(), bezahlt_am: c.date || new Date().toISOString() }),
+  }).catch(() => {});
   return json({ bezahlt: true, bezahlt_bis: start.toISOString() });
 }

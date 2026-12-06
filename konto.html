@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https://otumisjdoxjzfyyuuklj.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>html{display:none}</style><script>if(self===top)document.documentElement.style.display='block';else top.location=self.location</script>
-<title>Mein Konto – SchnittWundeR</title>
+<title>Kundenbereich – SchnittWundeR</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1f3a">
@@ -47,7 +47,7 @@ input:disabled{color:var(--mut)}
 .msg.err{background:#fde8e4;border:1px solid var(--red);color:#7a1d10}.msg.ok{background:#eaf5ea;border:1px solid #2e7d32;color:#1b4d1e}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:0}.meta dt{color:var(--mut)}.meta dd{margin:0;overflow-wrap:anywhere}
 details{margin-top:4px}summary{cursor:pointer;font-weight:600;color:var(--red);min-height:40px;display:flex;align-items:center}
-.legal{text-align:center;font-size:13px;color:#8d989d}.legal a{color:#b9c2c6}
+.zl{display:grid;gap:8px}.zr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}.zr b{font-size:16px}.zr .am{font-weight:700;text-align:right;white-space:nowrap}.zr small{color:var(--mut);font-size:13px}.zr .st{text-align:right}.zr .st.ok{color:light-dark(#1b6e20,#8fd694)}.zr .st.no{color:var(--red)}.zr a{color:var(--acc);font-size:13px}.legal{text-align:center;font-size:13px;color:#8d989d}.legal a{color:#b9c2c6}
 [hidden]{display:none!important}
 #gate{color:#fff;text-align:center;padding:40px 0}
 :root{color-scheme:light dark;--ink:light-dark(#0f172a,#e8edf3);--mut:light-dark(#556274,#9aa7b6);--line:light-dark(#e3e8ef,#2a3441);--field:light-dark(#f4f6f6,#1d2631);--card:light-dark(#fff,#141c25)}
@@ -63,12 +63,17 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;color:var(--red);m
  <div class="top"><a class="logo" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" width="130" height="34" style="display:block;height:34px;width:auto"></a><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="thm" data-theme-btn type="button"></button><a class="toapp" id="toadmin" href="admin.html" hidden>Admin</a><a class="toapp" href="app.html">← zur App</a></span></div>
  <p id="gate">Lädt …</p>
  <div id="page" hidden>
- <h1>Mein Konto</h1>
+ <h1>Kundenbereich</h1>
 
  <section class="card" id="abo" aria-labelledby="h-abo">
   <h2 id="h-abo">Abo</h2><p class="sub" id="abo-info">Lädt …</p>
   <div class="msg" id="m-abo" hidden role="status"></div>
   <div class="btns"><button type="button" class="btn" id="abo-buy" hidden>Abo kaufen</button></div>
+ </section>
+
+ <section class="card" id="zahlungen" aria-labelledby="h-zahl">
+  <h2 id="h-zahl">Meine Zahlungen</h2><p class="sub" id="zahl-info">Lädt …</p>
+  <div class="zl" id="zahl-list"></div>
  </section>
 
  <section class="card" aria-labelledby="h-prof">
@@ -187,6 +192,26 @@ async function loadAbo(){
  if(/bezahlt=1/.test(location.search))msg('m-abo','Danke! Deine Zahlung ist angekommen.',1);
  if(/abgebrochen=1/.test(location.search))msg('m-abo','Zahlung abgebrochen – es wurde nichts abgebucht.');
 }
+async function loadZahl(){
+ const{data,error}=await sb.from('zahlungen').select('bezahlt_am,anbieter,betrag,waehrung,status,beschreibung,zeitraum_bis,beleg_url').eq('user_id',user.id).order('bezahlt_am',{ascending:false}).limit(100);
+ const L=$('zahl-list');L.textContent='';
+ if(error){$('zahl-info').textContent=/relation|does not exist|schema cache/i.test(error.message||'')?'Hier erscheinen bald deine Zahlungen.':'Zahlungen gerade nicht erreichbar.';return}
+ if(!data||!data.length){$('zahl-info').textContent='Noch keine Zahlungen. Sobald du bezahlst, steht jede Zahlung hier.';return}
+ const sum=data.filter(z=>z.status==='bezahlt').reduce((a,z)=>a+Number(z.betrag),0);
+ const eur=(n,w)=>Number(n).toLocaleString('de-DE',{style:'currency',currency:w||'EUR'});
+ $('zahl-info').textContent=`${data.length} ${data.length===1?'Zahlung':'Zahlungen'}, zusammen ${eur(sum,data[0].waehrung)}.`;
+ const AN={sumup:'SumUp',stripe:'Stripe',paypal:'PayPal','2checkout':'2Checkout'},ST={bezahlt:['bezahlt','ok'],erstattet:['erstattet',''],fehlgeschlagen:['fehlgeschlagen','no']};
+ for(const z of data){const r=document.createElement('div');r.className='zr';
+  const d=new Date(z.bezahlt_am).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const st=ST[z.status]||[z.status,''];
+  const a=document.createElement('b');a.textContent=z.beschreibung||'SchnittWundeR Pro';
+  const b=document.createElement('span');b.className='am';b.textContent=eur(z.betrag,z.waehrung);
+  const c=document.createElement('small');c.textContent=`${d} · ${AN[z.anbieter]||z.anbieter}${z.zeitraum_bis?' · gültig bis '+new Date(z.zeitraum_bis).toLocaleDateString('de-DE'):''}`;
+  const e=document.createElement('small');e.className='st '+st[1];e.textContent=st[0];
+  r.append(a,b,c,e);
+  if(z.beleg_url&&/^https:\/\//.test(z.beleg_url)){const l=document.createElement('a');l.href=z.beleg_url;l.target='_blank';l.rel='noopener';l.textContent='Rechnung ansehen';r.append(l)}
+  L.append(r)}
+}
 $('abo-buy').onclick=e=>busy(e.target,async()=>{
  const{data,error}=await sb.functions.invoke('checkout',{body:{plan:'monat'}});
  let m=data&&data.error;if(error){try{m=(await error.context.json()).error}catch(_){m=m||de(error)}}
@@ -202,7 +227,7 @@ async function init(){
  $('dn').value=prof.display_name||'';$('co').value=prof.company||'';
  drawUser();drawPic();
  sb.rpc('is_admin').then(({data})=>{if(data===true)$('toadmin').hidden=false},()=>{});const{count}=await sb.from('projects').select('id',{count:'exact',head:true});$('nproj').textContent=count??'–';
- loadAbo().catch(()=>{$('abo-info').textContent='Abo-Infos gerade nicht erreichbar.'});
+ loadAbo().catch(()=>{$('abo-info').textContent='Abo-Infos gerade nicht erreichbar.'}).finally(()=>loadZahl().catch(()=>{$('zahl-info').textContent='Zahlungen gerade nicht erreichbar.'}));
  $('gate').hidden=true;$('page').hidden=false;
  if(/type=email_change|message=/.test(location.hash)){const h=new URLSearchParams(location.hash.slice(1));
   msg('m-mail',h.get('message')||'E-Mail bestätigt.',1);history.replaceState(null,'',location.pathname)}
@@ -261,7 +286,8 @@ $('f-pw').addEventListener('submit',e=>{e.preventDefault();const o=$('pwOld').va
 // Daten herunterladen (DSGVO)
 $('export').onclick=()=>busy($('export'),async()=>{
  const{data,error}=await sb.from('projects').select('name,data,updated_at').order('name');if(error)return msg('m-sec',de(error));
- const out={exportiert:new Date().toISOString(),konto:{email:user.email,erstellt:user.created_at},profil:{name:prof.display_name||null,firma:prof.company||null,profilbild:prof.avatar_url||null},projekte:data};
+ const{data:zl}=await sb.from('zahlungen').select('bezahlt_am,anbieter,betrag,waehrung,status,beschreibung,zeitraum_bis').eq('user_id',user.id).order('bezahlt_am');
+ const out={exportiert:new Date().toISOString(),konto:{email:user.email,erstellt:user.created_at},profil:{name:prof.display_name||null,firma:prof.company||null,profilbild:prof.avatar_url||null},zahlungen:zl||[],projekte:data};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
  a.download='schnittwunder-daten.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('m-sec','Download gestartet.',1)});
 $('out').onclick=()=>sb.auth.signOut().then(()=>location.replace('index.html'));

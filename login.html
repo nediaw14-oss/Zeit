@@ -115,7 +115,7 @@ const de=e=>{const s=(e&&e.message)||'';
  return s||'Das hat nicht geklappt, bitte nochmal versuchen.'};
 if(!window.sb){msg('Die Anmeldung lädt gerade nicht (keine Verbindung). Du kannst das Tool trotzdem ohne Konto nutzen.');$('off').hidden=false}
 else{
- const NEXT=({'admin.html':'admin.html','konto.html':'konto.html'})[new URLSearchParams(location.search).get('next')]||'app.html';
+ const NEXT=({'admin.html':'admin.html','konto.html':'konto.html','bauplaene.html':'bauplaene.html'})[new URLSearchParams(location.search).get('next')]||'app.html';
  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')setMode('np');else if(ev==='SIGNED_IN'&&mode!=='np'&&s)location.replace(NEXT)});
  sb.auth.getSession().then(({data})=>{if(data.session&&!/type=recovery/.test(location.hash))location.replace(NEXT)});
 }

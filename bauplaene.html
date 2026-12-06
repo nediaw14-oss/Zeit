@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: blob: https://otumisjdoxjzfyyuuklj.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Baupläne mit Schnittplan – Werkbank, Regal, Hochbeet, Schuhschrank | SchnittWundeR</title>
+<meta name="description" content="Fertige Baupläne mit Teileliste, Schnittplan pro Platte und Bauanleitung als PDF – je 5 €. Alle Möbel vorher in 3D ansehen, drehen und zerlegen.">
+<link rel="canonical" href="https://schnittwunder.eu/bauplaene.html">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--navy:#0b1f3a;--navy2:#081629;--acc:#1d4ed8;--accD:#1e40af;--accL:#93b4f5;--ink:#0f172a;--mut:#556274;--bg:#f6f8fb;--card:#fff;--line:#e3e8ef}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,sans-serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.w{width:min(1120px,100% - 32px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:var(--accD)}
+.btn.gh{border-color:#ffffff38;color:#fff;background:none}.btn.gh:hover{background:#ffffff12}
+.btn.dk{border-color:var(--line);background:#fff;color:var(--ink)}.btn.dk:hover{border-color:#c5cfdc}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top{background:var(--navy2);color:#e8edf5;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff14}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo img{display:block;height:34px;width:auto}
+.top nav{display:flex;gap:8px}
+.hero{background:var(--navy);color:#e8edf5;padding:44px 0 30px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accL);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);color:#fff}.hero h1 em{font-style:normal;color:var(--accL)}
+.hero p{color:#aebbd0;font-size:17px;max-width:60ch;margin:14px 0 0}
+/* 3D-Ansicht */
+.viewer{background:var(--navy);padding:0 0 48px}
+.vbox{background:#0f2747;border:1px solid #ffffff1f;border-radius:12px;overflow:hidden}
+.vtabs{display:flex;gap:4px;padding:8px;overflow-x:auto;border-bottom:1px solid #ffffff14}
+.vtabs button{flex:none;background:none;border:0;color:#aebbd0;font:600 14px Inter,sans-serif;padding:9px 14px;border-radius:6px;cursor:pointer}
+.vtabs button[aria-selected=true]{background:#ffffff14;color:#fff}
+#stage{position:relative;height:min(62vh,520px);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+#info{position:absolute;left:12px;top:12px;background:#081629d9;color:#e8edf5;font:500 13px Inter,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none;max-width:calc(100% - 24px)}
+#info b{color:#fff}
+#hint{position:absolute;right:12px;bottom:12px;color:#8fa0b8;font:500 12px Inter,sans-serif;pointer-events:none}
+.vctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;border-top:1px solid #ffffff14;color:#c7d3e6;font:500 14px Inter,sans-serif}
+.vctl label{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.vctl input[type=range]{flex:1;accent-color:var(--accL)}
+.vctl .btn{min-height:38px;padding:0 14px;font-size:14px}
+/* Karten */
+main{padding:48px 0 64px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top nav .hide{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font:500 13px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink)}
+.price{font:700 26px Inter,sans-serif;letter-spacing:-.02em}
+.price small{font:500 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.ok{color:#15803d;font-weight:600;font-size:14px}
+.inc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:22px}
+.inc h2{font-size:22px;margin-bottom:10px}
+.inc ul{margin:0;padding-left:20px;color:var(--mut)}
+.consent{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}
+.consent input{margin-top:3px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;box-shadow:0 10px 30px #0005;z-index:30;max-width:calc(100% - 32px)}
+#msg[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" width="130" height="34"></a>
+ <nav><a class="btn gh hide" href="app.html">Zum Tool</a><a class="btn pri" id="nav-login" href="login.html?next=bauplaene.html">Anmelden</a></nav>
+</div></header>
+
+<section class="hero"><div class="w">
+ <span class="tag">Baupläne · je 5 €</span>
+ <h1>Nachbauen statt planen: <em>Baupläne mit fertigem Schnittplan</em></h1>
+ <p>Teileliste mit Kanten, Schnittplan für jede Platte und Bauanleitung Schritt für Schritt als PDF. Schau dir jedes Möbel vorher in 3D an: drehen, zoomen und in seine Einzelteile zerlegen.</p>
+</div></section>
+
+<section class="viewer" aria-label="3D-Ansicht"><div class="w"><div class="vbox">
+ <div class="vtabs" role="tablist" id="tabs"></div>
+ <div id="stage"><div id="info">Tippe auf ein Teil, um Maße zu sehen.</div><div id="hint">Ziehen = drehen · Zwei Finger / Mausrad = zoomen</div></div>
+ <div class="vctl">
+  <label for="exp">Zerlegen <input type="range" id="exp" min="0" max="100" value="0"></label>
+  <button class="btn gh" id="btn-exp" type="button">Explodieren</button>
+  <button class="btn gh" id="btn-rot" type="button" aria-pressed="true">Drehen: an</button>
+  <button class="btn gh" id="btn-reset" type="button">Ansicht zurücksetzen</button>
+ </div>
+</div></div></section>
+
+<main><div class="w">
+ <div class="grid" id="cards"></div>
+ <div class="inc">
+  <h2>Das steckt in jedem Bauplan</h2>
+  <ul>
+   <li>Teileliste mit Länge, Breite, Stückzahl und Kanten (L1/L2/B1/B2)</li>
+   <li>Schnittplan für jede Platte, mit Maßen und Ausnutzung, direkt zum Zuschneiden oder für den Baumarkt-Zuschnitt</li>
+   <li>Material-, Beschlag- und Werkzeugliste</li>
+   <li>Bauanleitung Schritt für Schritt</li>
+   <li>Sofort-Download als PDF nach dem Kauf, jederzeit wieder herunterladbar in deinem Konto</li>
+  </ul>
+  <p class="consent" style="margin-top:14px">Du willst andere Maße? Gib die Teileliste in <a href="app.html">SchnittWundeR</a> ein, und der Schnittplan wird neu berechnet.</p>
+ </div>
+</div></main>
+
+<footer><div class="w"><span>SchnittWundeR · Baupläne</span><span><a href="./">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
+<div id="msg" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script src="supa.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/controls/OrbitControls.js":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js":"sha384-aJoe4qqS/DgF2jh9njAuvA6QIveJYoCuYOfYjdFY8P3eawzmc9bEQ40jq2TvOyuP"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- Daten: jedes Teil = Quader [Nr, Name, x, y, z, Breite(x), Höhe(y), Tiefe(z), Material] in mm ---------- */
+const MAT = { mpx:0xe6cf9f, weiss:0xf3f3f0, eiche:0xc9a06a, sieb:0x6b4a2f, hdf:0xd6d8db, kant:0xb98a52, erde:0x5a3d24 };
+const P = {
+ werkbank:{ titel:'Werkbank 150 × 65 cm', sub:'Stabile Werkbank aus Multiplex mit doppelter Arbeitsplatte und Ablageboden.',
+  facts:['B 1500 × T 650 × H 900 mm','ca. 1 Tag','mittel','Multiplex 18 mm'],
+  teile:[[1,'Arbeitsplatte unten',0,864,0,1500,18,650,'mpx'],[1,'Arbeitsplatte oben',0,882,0,1500,18,650,'mpx'],
+   [2,'Seitenwange links',0,0,25,18,864,600,'mpx'],[2,'Seitenwange rechts',1482,0,25,18,864,600,'mpx'],
+   [3,'Zarge hinten',18,564,607,1464,300,18,'mpx'],[4,'Zarge vorne',18,764,25,1464,100,18,'mpx'],
+   [5,'Ablageboden',18,150,45,1464,18,560,'mpx']] },
+ regal:{ titel:'Regal 80 × 180 cm', sub:'Standregal mit 5 Böden, Sockelblende und Rückwand – passt in jede Wohnung.',
+  facts:['B 800 × T 300 × H 1800 mm','ca. ½ Tag','leicht','Spanplatte weiß 19 mm'],
+  teile:[[1,'Seite links',0,0,0,19,1800,300,'weiss'],[1,'Seite rechts',781,0,0,19,1800,300,'weiss'],
+   [2,'Deckel',19,1781,0,762,19,300,'weiss'],[2,'Boden',19,80,0,762,19,300,'weiss'],
+   [3,'Fachboden',19,416,0,762,19,290,'weiss'],[3,'Fachboden',19,752,0,762,19,290,'weiss'],[3,'Fachboden',19,1089,0,762,19,290,'weiss'],[3,'Fachboden',19,1425,0,762,19,290,'weiss'],
+   [4,'Sockelblende',19,0,0,762,80,19,'weiss'],[5,'Rückwand (HDF 3 mm)',5,5,300,790,1790,3,'hdf']] },
+ hochbeet:{ titel:'Hochbeet 120 × 60 cm', sub:'Wetterfestes Hochbeet aus Siebdruckplatte, rückenschonende Arbeitshöhe 80 cm.',
+  facts:['L 1200 × B 600 × H 800 mm','ca. ½ Tag','leicht','Siebdruck 18 mm'],
+  teile:[[1,'Längsseite vorne',0,0,0,1200,800,18,'sieb'],[1,'Längsseite hinten',0,0,582,1200,800,18,'sieb'],
+   [2,'Stirnseite links',0,0,18,18,800,564,'sieb'],[2,'Stirnseite rechts',1182,0,18,18,800,564,'sieb'],
+   [0,'Eckpfosten 45 × 45',18,0,18,45,800,45,'kant'],[0,'Eckpfosten 45 × 45',1137,0,18,45,800,45,'kant'],[0,'Eckpfosten 45 × 45',18,0,537,45,800,45,'kant'],[0,'Eckpfosten 45 × 45',1137,0,537,45,800,45,'kant'],
+   [3,'Abdeckleiste lang',-18,800,-31,1236,18,80,'sieb'],[3,'Abdeckleiste lang',-18,800,551,1236,18,80,'sieb'],
+   [4,'Abdeckleiste kurz',-31,800,49,80,18,502,'sieb'],[4,'Abdeckleiste kurz',1151,800,49,80,18,502,'sieb'],
+   [0,'Füllung (Erde)',18,500,18,1164,260,564,'erde']] },
+ schuhschrank:{ titel:'Schuhschrank 80 × 100 cm', sub:'Flurschrank mit 2 Türen und 3 Fachböden für ca. 18 Paar Schuhe.',
+  facts:['B 800 × T 350 × H 1000 mm','ca. 1 Tag','mittel','Spanplatte Eiche 19 mm'],
+  teile:[[2,'Deckplatte',0,981,0,800,19,350,'eiche'],[1,'Seite links',0,0,0,19,981,350,'eiche'],[1,'Seite rechts',781,0,0,19,981,350,'eiche'],
+   [3,'Boden',19,80,0,762,19,350,'eiche'],[4,'Fachboden',19,305,20,762,19,320,'eiche'],[4,'Fachboden',19,530,20,762,19,320,'eiche'],[4,'Fachboden',19,755,20,762,19,320,'eiche'],
+   [5,'Sockelblende',19,0,20,762,80,19,'eiche'],[6,'Tür links',2,85,-19,397,896,19,'eiche'],[6,'Tür rechts',401,85,-19,397,896,19,'eiche'],
+   [7,'Rückwand (HDF 3 mm)',5,85,350,790,896,3,'hdf']] },
+};
+const ORDER = ['werkbank','regal','hochbeet','schuhschrank'];
+
+/* ---------- 3D ---------- */
+const stage = document.getElementById('stage'), info = document.getElementById('info');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.setClearColor(0x0f2747);
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(38, 1, 0.01, 50);
+const ctl = new OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2; ctl.minDistance = .5; ctl.maxDistance = 10;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3b55, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(2, 4, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left:-2, right:2, top:2, bottom:-2 }); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 48), new THREE.ShadowMaterial({ opacity:.25 }));
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+
+let group = null, parts = [], explode = 0, target = 0, sel = null, cur = null;
+const S = 1/1000;
+function build(key){
+  if (group) { scene.remove(group); group.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); }
+  group = new THREE.Group(); parts = []; sel = null; cur = key;
+  const T = P[key].teile;
+  let mx=[1e9,1e9,1e9], Mx=[-1e9,-1e9,-1e9];
+  T.forEach(t => { [t[2],t[3],t[4]].forEach((v,i)=>{ mx[i]=Math.min(mx[i],v); Mx[i]=Math.max(Mx[i],v+t[5+i]); }); });
+  const c = [(mx[0]+Mx[0])/2, (mx[1]+Mx[1])/2, (mx[2]+Mx[2])/2];
+  T.forEach(t => {
+    const [no,name,x,y,z,w,h,d,m] = t;
+    const geo = new THREE.BoxGeometry(w*S, h*S, d*S);
+    const mat = new THREE.MeshStandardMaterial({ color:MAT[m], roughness:.75, metalness:0 });
+    const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = mesh.receiveShadow = true;
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color:0x1b2a40, transparent:true, opacity:.55 }));
+    mesh.add(edges);
+    const home = new THREE.Vector3((x+w/2-c[0])*S, (y+h/2-mx[1])*S, (z+d/2-c[2])*S);
+    // Richtung fürs Zerlegen: vom Mittelpunkt weg, Höhe etwas stärker
+    const dir = new THREE.Vector3((x+w/2-c[0]), (y+h/2-c[1])*1.2, (z+d/2-c[2])).multiplyScalar(S);
+    if (dir.length() < 1e-4) dir.set(0, .3, 0);
+    mesh.userData = { no, name, w, h, d, m, home, dir, base:MAT[m] };
+    mesh.position.copy(home); group.add(mesh); parts.push(mesh);
+  });
+  scene.add(group);
+  const size = Math.max(Mx[0]-mx[0], Mx[1]-mx[1], Mx[2]-mx[2]) * S;
+  group.userData.size = size; group.userData.h = (Mx[1]-mx[1])*S;
+  resetView();
+  info.innerHTML = `<b>${P[key].titel}</b> · ${T.filter(t=>t[0]>0).length} Teile · Tippe auf ein Teil.`;
+}
+function resetView(){
+  const s = group.userData.size, d = s * 2.6 / Math.min(1, cam.aspect * 1.3);
+  const v = new THREE.Vector3(.55, .42, .72).normalize().multiplyScalar(d);
+  ctl.target.set(0, group.userData.h / 2, 0); cam.position.copy(ctl.target).add(v); ctl.update();
+}
+function resize(){ const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width/r.height; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  pt.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(pt, cam);
+  const hit = ray.intersectObjects(parts, false)[0];
+  if (sel) sel.material.emissive.setHex(0);
+  sel = hit ? hit.object : null;
+  if (sel) {
+    sel.material.emissive.setHex(0x1d4ed8); sel.material.emissiveIntensity = .35;
+    const u = sel.userData, dims = [u.w,u.h,u.d].sort((a,b)=>b-a);
+    info.innerHTML = `${u.no ? `<b>Nr. ${u.no}</b> · ` : ''}<b>${u.name}</b><br>${dims[0]} × ${dims[1]} × ${dims[2]} mm${u.no ? '' : ' · nicht im Plattenzuschnitt'}`;
+  } else info.innerHTML = `<b>${P[cur].titel}</b> · Tippe auf ein Teil.`;
+});
+
+const expEl = document.getElementById('exp'), rotBtn = document.getElementById('btn-rot');
+expEl.addEventListener('input', () => { target = expEl.value/100; });
+document.getElementById('btn-exp').addEventListener('click', () => { target = target > .5 ? 0 : 1; expEl.value = target*100; });
+rotBtn.addEventListener('click', () => { ctl.autoRotate = !ctl.autoRotate; rotBtn.textContent = 'Drehen: ' + (ctl.autoRotate ? 'an' : 'aus'); rotBtn.setAttribute('aria-pressed', ctl.autoRotate); });
+document.getElementById('btn-reset').addEventListener('click', () => { target = 0; expEl.value = 0; resetView(); });
+renderer.domElement.addEventListener('pointerdown', () => { if (ctl.autoRotate) rotBtn.click(); }, { once:true });
+
+(function loop(){
+  requestAnimationFrame(loop);
+  explode += (target - explode) * .12;
+  const k = explode * 0.9;
+  for (const m of parts) m.position.copy(m.userData.home).addScaledVector(m.userData.dir, k);
+  ctl.update(); renderer.render(scene, cam);
+})();
+
+/* ---------- Tabs + Karten ---------- */
+const tabs = document.getElementById('tabs'), cards = document.getElementById('cards');
+function show(key, scroll){
+  [...tabs.children].forEach(b => b.setAttribute('aria-selected', b.dataset.k === key));
+  target = 0; expEl.value = 0; build(key);
+  if (scroll) document.querySelector('.viewer').scrollIntoView({ behavior:'smooth' });
+}
+ORDER.forEach(k => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role','tab'); b.dataset.k = k;
+  b.textContent = P[k].titel.split(' ')[0]; b.onclick = () => show(k); tabs.append(b);
+  const c = document.createElement('article'); c.className = 'card'; c.id = 'plan-' + k;
+  c.innerHTML = `<h3>${P[k].titel}</h3><p>${P[k].sub}</p>
+   <div class="facts">${P[k].facts.map(f=>`<span>${f}</span>`).join('')}</div>
+   <div class="price">5,00 € <small>PDF-Download · inkl. Schnittplan</small></div>
+   <div class="row"><button class="btn dk" type="button" data-3d="${k}">3D ansehen</button><span class="buy" data-k="${k}"></span></div>`;
+  cards.append(c);
+});
+cards.addEventListener('click', e => { const k = e.target.closest('[data-3d]')?.dataset['3d']; if (k) show(k, true); });
+show('werkbank');
+
+/* ---------- Kaufen / Download ---------- */
+const msg = (t, ms=4500) => { const m = document.getElementById('msg'); m.textContent = t; m.hidden = false; clearTimeout(msg.t); msg.t = setTimeout(() => m.hidden = true, ms); };
+const call = async body => { const { data, error } = await sb.functions.invoke('bauplan', { body }); if (error) { let t = error.message; try { t = (await error.context.json()).error || t } catch {} throw new Error(t); } return data; };
+let state = { login:false, admin:false, offen:false, gekauft:[] };
+
+function renderBuy(){
+  document.querySelectorAll('.buy').forEach(el => {
+    const k = el.dataset.k;
+    if (state.gekauft.includes(k)) { el.innerHTML = `<button class="btn pri" type="button" data-dl="${k}">PDF herunterladen</button>`; return; }
+    if (!state.login) { el.innerHTML = `<a class="btn pri" href="login.html?next=bauplaene.html">Anmelden &amp; kaufen</a>`; return; }
+    if (!(state.offen || state.admin)) { el.innerHTML = `<button class="btn pri" type="button" disabled>Bald erhältlich</button>`; return; }
+    el.innerHTML = `<label class="consent"><input type="checkbox" data-ok="${k}"> Ich stimme zu, dass der Download sofort beginnt, und weiß, dass mein Widerrufsrecht damit erlischt.</label>
+      <button class="btn pri" type="button" data-kauf="${k}">Kaufen – 5,00 €${state.offen ? '' : ' (nur Admin)'}</button>`;
+  });
+}
+cards.addEventListener('click', async e => {
+  const dl = e.target.closest('[data-dl]')?.dataset.dl, kauf = e.target.closest('[data-kauf]')?.dataset.kauf;
+  if (dl) {
+    try {
+      msg('PDF wird geladen …');
+      const r = await call({ download: dl });
+      const bin = Uint8Array.from(atob(r.pdf), c => c.charCodeAt(0));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bin], { type:'application/pdf' })); a.download = r.name;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      msg('Download gestartet.');
+    } catch (err) { msg(err.message); }
+  }
+  if (kauf) {
+    if (!document.querySelector(`[data-ok="${kauf}"]`)?.checked) { msg('Bitte zuerst das Häkchen zum Widerrufsrecht setzen.'); return; }
+    try { e.target.disabled = true; msg('Weiter zu SumUp …'); const r = await call({ kaufen: kauf }); location.href = r.url; }
+    catch (err) { e.target.disabled = false; msg(err.message); }
+  }
+});
+
+(async () => {
+  renderBuy();
+  if (!window.sb) return;
+  const { data:{ session } } = await sb.auth.getSession();
+  const { data:cfg } = await sb.from('app_config').select('value').eq('key','shop_offen').maybeSingle();
+  state.offen = cfg?.value === true;
+  if (!session) { renderBuy(); return; }
+  state.login = true;
+  const nl = document.getElementById('nav-login'); nl.textContent = 'Mein Konto'; nl.href = 'konto.html';
+  const ref = new URLSearchParams(location.search).get('sumup');
+  if (ref) {
+    try {
+      msg('Zahlung wird geprüft …', 9000);
+      const v = await call({ pruefen: ref });
+      if (v.bezahlt) { msg('Danke für deinen Kauf! Dein Bauplan ist freigeschaltet.', 7000); history.replaceState(null, '', 'bauplaene.html#plan-' + v.slug); }
+      else msg('Zahlung noch nicht abgeschlossen (' + v.status + ').', 7000);
+    } catch (err) { msg(err.message, 7000); }
+  }
+  try { const r = await call({ kaeufe: true }); state.gekauft = r.gekauft || []; state.admin = !!r.admin; } catch {}
+  renderBuy();
+})();
+</script>
+</body>
+</html>

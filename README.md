@@ -9,6 +9,7 @@ Kostenloser Zuschnitt-Optimierer für Plattenwerkstoffe (Spanplatte, MDF, Multip
 - `admin.html` – Admin-Bereich (nur für Konten in `public.admins`): Übersicht über Konten/Projekte, Zahlungsanbieter (Stripe, SumUp, 2Checkout, PayPal) mit Schlüsseln, Preise & Gratiszeit
 - `theme.js` – Hell/Dunkel-Modus (Automatisch/Hell/Dunkel, wird im Browser gemerkt)
 - `supabase/admin.sql` – Tabellen und Funktionen für den Admin-Bereich; `supabase/functions/checkout` und `stripe-webhook` – Bezahlung mit Stripe
+- `bauplaene.html` – Bauplan-Shop (Werkbank, Regal, Hochbeet, Schuhschrank, je 5 € über SumUp) mit 3D-Ansicht zum Drehen und Zerlegen (Three.js). Die PDFs liegen nur verschlüsselt unter `bauplaene/*.bin`; die Edge Function `supabase/functions/bauplan` entschlüsselt sie nach dem Kauf (Schlüssel in `schluessel.ts`, nicht im Repo). Käufe stehen in `public.zahlungen`. Verkauf für alle erst mit `app_config.shop_offen = true`.
 - `impressum.html`, `datenschutz.html` – Pflichtseiten (gelb markierte Platzhalter vor dem Veröffentlichen ausfüllen)
 - `fonts.css`, `fonts/` – Schriften Inter und Barlow lokal (kein Google Fonts, wegen DSGVO)
 - `favicon.svg` – Symbol im Browser-Tab

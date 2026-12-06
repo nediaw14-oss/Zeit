@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Plattenzuschnitt berechnen – Verschnitt reduzieren | SchnittWundeR</title>
+<meta name="description" content="Plattenzuschnitt für Spanplatte, MDF, Multiplex und OSB berechnen: Wie viele Platten brauche ich, wie viel Verschnitt entsteht? Mit kostenlosem Zuschnitt-Optimierer.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://schnittwunder.eu/plattenzuschnitt-berechnen.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plattenzuschnitt berechnen und Verschnitt reduzieren">
+<meta property="og:description" content="Plattenzuschnitt für Spanplatte, MDF, Multiplex und OSB berechnen: Wie viele Platten brauche ich, wie viel Verschnitt entsteht? Mit kostenlosem Zuschnitt-Optimierer.">
+<meta property="og:image" content="https://schnittwunder.eu/hero-bg.jpg">
+<meta property="og:url" content="https://schnittwunder.eu/plattenzuschnitt-berechnen.html">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="SchnittWundeR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#0b1f3a">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Plattenzuschnitt berechnen und Verschnitt reduzieren", "description": "Plattenzuschnitt für Spanplatte, MDF, Multiplex und OSB berechnen: Wie viele Platten brauche ich, wie viel Verschnitt entsteht? Mit kostenlosem Zuschnitt-Optimierer.", "inLanguage": "de", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "mainEntityOfPage": "https://schnittwunder.eu/plattenzuschnitt-berechnen.html", "image": "https://schnittwunder.eu/hero-bg.jpg", "author": {"@type": "Person", "name": "Nedi Coralic"}, "publisher": {"@type": "Organization", "name": "SchnittWundeR", "url": "https://schnittwunder.eu/", "logo": {"@type": "ImageObject", "url": "https://schnittwunder.eu/assets/favicon-512.png"}}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SchnittWundeR", "item": "https://schnittwunder.eu/"}, {"@type": "ListItem", "position": 2, "name": "Plattenzuschnitt berechnen", "item": "https://schnittwunder.eu/plattenzuschnitt-berechnen.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Verschnitt ist normal?", "acceptedAnswer": {"@type": "Answer", "text": "Bei gemischten Teilen sind 10 bis 20 % üblich. Mit einem guten Zuschnittplan und genutzten Reststücken geht es oft darunter."}}, {"@type": "Question", "name": "Berücksichtigt der Rechner die Sägeblattstärke?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Sägeblattstärke, Randbeschnitt und Mindest-Besäummaß stellst du selbst ein."}}, {"@type": "Question", "name": "Kann ich Plattenpreise hinterlegen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Dann siehst du die Materialkosten des Projekts direkt im Ergebnis."}}]}]</script>
+<style>:root{--navy:#0b1f3a;--navy2:#081629;--acc:#1d4ed8;--accD:#1e40af;--ink:#0f172a;--mut:#556274;--bg:#f6f8fb;--line:#e3e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}.w{max-width:780px;margin:auto;padding:0 max(4vw,18px)}
+.top{background:var(--navy2);border-bottom:1px solid #ffffff14}.top .w{max-width:1160px;display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.logo img{display:block;height:34px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;background:var(--acc);color:#fff;white-space:nowrap}.btn:hover{background:var(--accD)}
+.btn.dk{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.crumb{font-size:14px;color:var(--mut);margin:28px 0 8px}.crumb a{color:var(--mut)}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:40px 0 10px}h3{font-size:19px;margin:24px 0 6px}
+.lead{font-size:19px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0;background:#fff}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef2f8}
+.box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:16px 20px;margin:24px 0}
+.cta{background:var(--navy);color:#e8edf5;border-radius:10px;padding:28px;margin:44px 0;text-align:center}.cta h2{margin-top:0;color:#fff}.cta p{color:#b8c4d6}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.more{border-top:1px solid var(--line);margin-top:44px;padding-top:12px}.more ul{padding-left:20px}
+footer{background:var(--navy2);color:#8fa0b8;font-size:13px;padding:28px 0 60px;margin-top:56px}footer .w{max-width:1160px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer a{color:#c9d3e1}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="./"><img src="assets/logo-header.svg" alt="SchnittWundeR" width="130" height="34"></a>
+ <a class="btn" href="app.html?demo=1">Kostenlos testen</a>
+</div></header>
+<main class="w">
+<nav class="crumb" aria-label="Brotkrumen"><a href="./">SchnittWundeR</a> › Plattenzuschnitt berechnen</nav>
+<article>
+<h1>Plattenzuschnitt berechnen und Verschnitt reduzieren</h1>
+<p class="lead">Wie viele Platten brauche ich für mein Projekt – und wie kriege ich den Verschnitt runter? So berechnest du den Plattenzuschnitt für Spanplatte, MDF, Multiplex und OSB richtig.</p>
+
+<h2>Gängige Plattenmaße</h2>
+<table>
+<tr><th>Material</th><th>Übliche Formate (mm)</th><th>Übliche Stärken (mm)</th></tr>
+<tr><td>Spanplatte / Melamin</td><td>2800 × 2070, 2620 × 2070</td><td>8, 10, 16, 19, 22, 25</td></tr>
+<tr><td>MDF</td><td>2800 × 2070, 2620 × 2070, 2440 × 1220</td><td>3 bis 38</td></tr>
+<tr><td>Multiplex Birke</td><td>2500 × 1250, 1525 × 1525</td><td>4 bis 40</td></tr>
+<tr><td>OSB</td><td>2500 × 1250, 2800 × 1250</td><td>12, 15, 18, 22, 25</td></tr>
+</table>
+<p>Die genauen Formate hängen vom Hersteller und Händler ab. Im Zuschnitt-Optimierer legst du deine eigenen Plattenmaße fest.</p>
+
+<h2>So rechnest du den Bedarf grob vorab</h2>
+<ol>
+<li>Fläche aller Teile zusammenzählen (Länge × Breite × Anzahl).</li>
+<li>Durch die Plattenfläche teilen.</li>
+<li>Für Verschnitt, Randbeschnitt und Sägeschnitte <b>10 bis 20 %</b> aufschlagen.</li>
+</ol>
+<div class="box"><b>Beispiel:</b> 4,9 m² Teile auf Spanplatte 2800 × 2070 mm (5,8 m²). Ohne Aufschlag wäre es knapp eine Platte – mit Verschnitt und Randbeschnitt brauchst du realistisch zwei. Ein Optimierer zeigt dir, ob es doch mit einer klappt.</div>
+
+<h2>Was den Verschnitt beeinflusst</h2>
+<ul>
+<li><b>Sägeblattstärke</b>: Bei 30 Schnitten mit 4,4 mm gehen über 13 cm verloren.</li>
+<li><b>Randbeschnitt</b>: Beschädigte Plattenkanten müssen weg – meist 5 bis 15 mm pro Seite.</li>
+<li><b>Maserung</b>: Teile mit Faserrichtung dürfen nicht gedreht werden, das kostet Fläche.</li>
+<li><b>Kantenumleimer</b>: Die Kantendicke wird vom Zuschnittmaß abgezogen.</li>
+<li><b>Reststücke</b>: Wer Reste als eigene Platten anlegt, verbraucht seltener eine neue Platte.</li>
+</ul>
+
+<h2>Schneller: mit dem Zuschnitt-Optimierer</h2>
+<p>SchnittWundeR rechnet all das automatisch: Teile eintragen, Säge einstellen, ▶ drücken. Du siehst sofort, wie viele Platten du brauchst, wie viel Prozent jeder Platte genutzt werden und was die Platten kosten.</p>
+
+<div class="cta">
+<h2>Jetzt Schnittplan erstellen</h2>
+<p>Bis 31.01.2027 kostenlos, ohne Limit. Ausprobieren geht auch ohne Anmeldung.</p>
+<div class="row"><a class="btn" href="app.html?demo=1">Ohne Anmeldung ausprobieren</a><a class="btn dk" href="login.html?neu=1">Kostenloses Konto</a></div>
+</div>
+<h2>Häufige Fragen</h2>
+<h3>Wie viel Verschnitt ist normal?</h3>
+<p>Bei gemischten Teilen sind 10 bis 20 % üblich. Mit einem guten Zuschnittplan und genutzten Reststücken geht es oft darunter.</p>
+<h3>Berücksichtigt der Rechner die Sägeblattstärke?</h3>
+<p>Ja. Sägeblattstärke, Randbeschnitt und Mindest-Besäummaß stellst du selbst ein.</p>
+<h3>Kann ich Plattenpreise hinterlegen?</h3>
+<p>Ja. Dann siehst du die Materialkosten des Projekts direkt im Ergebnis.</p>
+</article>
+<aside class="more">
+<h2>Weitere Ratgeber</h2>
+<ul>
+<li><a href="./">Plattenzuschnitt online optimieren – SchnittWundeR</a></li>
+<li><a href="cut-list-optimizer-alternative.html">Cut List Optimizer Alternative</a></li>
+<li><a href="schnittplan-erstellen.html">Schnittplan erstellen</a></li>
+<li><a href="kantenumleimer-berechnen.html">Kantenumleimer berechnen</a></li>
+</ul>
+</aside>
+</main>
+<footer><div class="w"><span>SchnittWundeR · Plattenzuschnitt Optimierer</span><span><a href="./">Start</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
+</body>
+</html>

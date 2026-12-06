@@ -167,15 +167,22 @@ function drawUser(){$('curMail').value=user.email||'';$('pwUser').value=user.ema
  $('since').textContent=fmt(user.created_at);$('last').textContent=fmt(user.last_sign_in_at);
  if(user.new_email)msg('m-mail',`Bestätigung ausstehend für ${user.new_email}. Klick auf den Link in der E-Mail.`,1)}
 
+let isAdm=false;
 async function loadAbo(){
+ isAdm=(await sb.rpc('is_admin')).data===true;
  const eur=n=>Number(n).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
  const[{data:cf},{data:ab}]=await Promise.all([sb.from('app_config').select('key,value'),sb.from('abos').select('status,bezahlt_bis').eq('user_id',user.id).maybeSingle()]);
  const c=Object.fromEntries((cf||[]).map(r=>[r.key,r.value]));const pm=Number(c.preis_monat);
  const gb=c.gratis_bis?new Date(c.gratis_bis+'T23:59:59'):null,gratis=gb&&gb>new Date();
  let t=gratis?`Bis ${gb.toLocaleDateString('de-DE')} ist alles kostenlos. `:'';
+ const ref=new URLSearchParams(location.search).get('sumup');
+ if(ref&&isAdm){history.replaceState(null,'',location.pathname+'#abo');
+  const{data:v}=await sb.functions.invoke('checkout',{body:{pruefen:ref}});
+  if(v&&v.bezahlt){msg('m-abo','Danke! Zahlung angekommen.',1);return loadAbo()}
+  msg('m-abo','Zahlung nicht abgeschlossen'+(v&&v.status?` (${v.status})`:'')+' – es wurde nichts abgebucht.')}
  if(ab&&ab.status==='aktiv'){t+=`Dein Abo ist aktiv${ab.bezahlt_bis?' bis '+new Date(ab.bezahlt_bis).toLocaleDateString('de-DE'):''}.`;$('abo-info').textContent=t;return}
- if(pm>0){t+=`SchnittWundeR Pro: ${eur(pm)} pro Monat, monatlich kündbar.`;const b=$('abo-buy');b.textContent=`Abo kaufen – ${eur(pm)}/Monat`;b.hidden=false}
- else t+='Ein Abo gibt es bald.';
+ if(pm>0&&isAdm){t+=`SchnittWundeR Pro: ${eur(pm)} für 1 Monat, keine automatische Verlängerung.`;const b=$('abo-buy');b.textContent=`Abo kaufen – ${eur(pm)}/Monat (nur Admin)`;b.hidden=false}
+ else if(!gratis)t+='Ein Abo gibt es bald.';
  $('abo-info').textContent=t;
  if(/bezahlt=1/.test(location.search))msg('m-abo','Danke! Deine Zahlung ist angekommen.',1);
  if(/abgebrochen=1/.test(location.search))msg('m-abo','Zahlung abgebrochen – es wurde nichts abgebucht.');

@@ -1,7 +1,7 @@
 // SchnittWundeR – Stripe meldet Zahlungen (Supabase Edge Function „stripe-webhook“)
 // Deploy: supabase functions deploy stripe-webhook --no-verify-jwt
 // In Stripe: Entwickler → Webhooks → Endpoint https://otumisjdoxjzfyyuuklj.supabase.co/functions/v1/stripe-webhook
-// Ereignisse: checkout.session.completed, customer.subscription.updated, customer.subscription.deleted
+// Ereignisse: checkout.session.completed, customer.subscription.updated, customer.subscription.deleted, invoice.paid
 // Das Signing-Secret (whsec_…) im Admin-Bereich bei Stripe → Webhook-Secret eintragen.
 const SB = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -55,6 +55,23 @@ Deno.serve(async (req) => {
     const end = o.current_period_end ?? o.items?.data?.[0]?.current_period_end;
     const status = ev.type === "customer.subscription.deleted" ? "abgelaufen" : o.cancel_at_period_end ? "gekuendigt" : (o.status === "active" || o.status === "trialing") ? "aktiv" : "abgelaufen";
     await upsertAbo({ user_id: o.metadata.user_id, status, plan: o.metadata.plan, kunde_ref: o.customer, abo_ref: o.id, bezahlt_bis: end ? new Date(end * 1000).toISOString() : null });
+  }
+  // Rechnung bezahlt → im Kundenbereich unter „Zahlungen“ zeigen
+  if (ev.type === "invoice.paid" || ev.type === "invoice.payment_succeeded") {
+    const uid = o.subscription_details?.metadata?.user_id ?? o.parent?.subscription_details?.metadata?.user_id;
+    if (uid && o.id) {
+      const end = o.lines?.data?.[0]?.period?.end;
+      await fetch(`${SB}/rest/v1/zahlungen?on_conflict=ref`, {
+        method: "POST",
+        headers: { ...H, Prefer: "resolution=ignore-duplicates,return=minimal" },
+        body: JSON.stringify({ user_id: uid, anbieter: "stripe", ref: o.id, betrag: (o.amount_paid ?? 0) / 100,
+          waehrung: String(o.currency || "eur").toUpperCase(), status: "bezahlt",
+          beschreibung: String(o.lines?.data?.[0]?.description || "SchnittWundeR Pro").slice(0, 200),
+          zeitraum_bis: end ? new Date(end * 1000).toISOString() : null,
+          beleg_url: o.hosted_invoice_url || null,
+          bezahlt_am: new Date(((o.status_transitions?.paid_at) || ev.created) * 1000).toISOString() }),
+      });
+    }
   }
   return new Response(JSON.stringify({ ok: true }), { headers: { "Content-Type": "application/json" } });
 });

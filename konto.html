@@ -65,6 +65,12 @@ details{margin-top:4px}summary{cursor:pointer;font-weight:600;color:var(--red);m
  <div id="page" hidden>
  <h1>Mein Konto</h1>
 
+ <section class="card" id="abo" aria-labelledby="h-abo">
+  <h2 id="h-abo">Abo</h2><p class="sub" id="abo-info">Lädt …</p>
+  <div class="msg" id="m-abo" hidden role="status"></div>
+  <div class="btns"><button type="button" class="btn" id="abo-buy" hidden>Abo kaufen</button></div>
+ </section>
+
  <section class="card" aria-labelledby="h-prof">
   <h2 id="h-prof">Profil</h2><p class="sub">So erscheinst du in SchnittWundeR.</p>
   <div class="msg" id="m-prof" hidden role="status"></div>
@@ -161,6 +167,24 @@ function drawUser(){$('curMail').value=user.email||'';$('pwUser').value=user.ema
  $('since').textContent=fmt(user.created_at);$('last').textContent=fmt(user.last_sign_in_at);
  if(user.new_email)msg('m-mail',`Bestätigung ausstehend für ${user.new_email}. Klick auf den Link in der E-Mail.`,1)}
 
+async function loadAbo(){
+ const eur=n=>Number(n).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+ const[{data:cf},{data:ab}]=await Promise.all([sb.from('app_config').select('key,value'),sb.from('abos').select('status,bezahlt_bis').eq('user_id',user.id).maybeSingle()]);
+ const c=Object.fromEntries((cf||[]).map(r=>[r.key,r.value]));const pm=Number(c.preis_monat);
+ const gb=c.gratis_bis?new Date(c.gratis_bis+'T23:59:59'):null,gratis=gb&&gb>new Date();
+ let t=gratis?`Bis ${gb.toLocaleDateString('de-DE')} ist alles kostenlos. `:'';
+ if(ab&&ab.status==='aktiv'){t+=`Dein Abo ist aktiv${ab.bezahlt_bis?' bis '+new Date(ab.bezahlt_bis).toLocaleDateString('de-DE'):''}.`;$('abo-info').textContent=t;return}
+ if(pm>0){t+=`SchnittWundeR Pro: ${eur(pm)} pro Monat, monatlich kündbar.`;const b=$('abo-buy');b.textContent=`Abo kaufen – ${eur(pm)}/Monat`;b.hidden=false}
+ else t+='Ein Abo gibt es bald.';
+ $('abo-info').textContent=t;
+ if(/bezahlt=1/.test(location.search))msg('m-abo','Danke! Deine Zahlung ist angekommen.',1);
+ if(/abgebrochen=1/.test(location.search))msg('m-abo','Zahlung abgebrochen – es wurde nichts abgebucht.');
+}
+$('abo-buy').onclick=e=>busy(e.target,async()=>{
+ const{data,error}=await sb.functions.invoke('checkout',{body:{plan:'monat'}});
+ let m=data&&data.error;if(error){try{m=(await error.context.json()).error}catch(_){m=m||de(error)}}
+ if(data&&data.url)location.href=data.url;else msg('m-abo',m||'Bezahlung konnte nicht gestartet werden.')});
+
 async function init(){
  if(!window.sb){$('gate').textContent='Keine Verbindung zur Cloud. Bitte später nochmal öffnen.';return}
  const{data:{session}}=await sb.auth.getSession();
@@ -171,6 +195,7 @@ async function init(){
  $('dn').value=prof.display_name||'';$('co').value=prof.company||'';
  drawUser();drawPic();
  sb.rpc('is_admin').then(({data})=>{if(data===true)$('toadmin').hidden=false},()=>{});const{count}=await sb.from('projects').select('id',{count:'exact',head:true});$('nproj').textContent=count??'–';
+ loadAbo().catch(()=>{$('abo-info').textContent='Abo-Infos gerade nicht erreichbar.'});
  $('gate').hidden=true;$('page').hidden=false;
  if(/type=email_change|message=/.test(location.hash)){const h=new URLSearchParams(location.hash.slice(1));
   msg('m-mail',h.get('message')||'E-Mail bestätigt.',1);history.replaceState(null,'',location.pathname)}

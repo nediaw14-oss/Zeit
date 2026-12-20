@@ -1,0 +1,8 @@
+Fotos: Pexels (pexels.com, Pexels-Lizenz) und Unsplash (unsplash.com, Unsplash-Lizenz).
+Beide Lizenzen erlauben kostenlose kommerzielle Nutzung ohne Namensnennung.
+hero, team, s-home, s-deep: Pexels 6195129, 6195125, 6195275, 6195111
+s-move: Pexels 5025639 · s-window: Pexels 3768910
+wipe: Unsplash photo-1600607687939-ce8a6c25118c · before-after: photo-1484154218962-a197022b5858
+s-office: photo-1497366811353-6870744d04b2 · s-build: photo-1504307651254-35680f356dfd
+s-stairs: photo-1502005229762-cf1b2da7c5d6 · s-special: photo-1527515637462-cff94eecc1ac
+Jede Datei liegt in Full HD (name.jpg, 1920 px) und 4K (name-4k.jpg, 3840 px) vor.

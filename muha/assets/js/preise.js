@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-/* Swiss Clean – Quadratur-Rechner (Preise pro m²)
+/* Rheinigung – Quadratur-Rechner (Preise pro m²)
  * Eigenständig, keine Abhängigkeiten. */
 (function () {
   'use strict';
@@ -63,12 +63,12 @@
   /* ======================= Ende Preise ================================= */
 
   var OBJECTS = [
-    { id: 'wohnung', img: 's-stairs',   name: 'Wohnung',        sub: 'Mietobjekt',    max: 5000,  icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6' },
-    { id: 'haus', img: 's-home',      name: 'Einfamilienhaus', sub: 'Eigentum',     max: 5000,  icon: 'M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5M16 6V3h2v4.5' },
-    { id: 'buero', img: 's-office',     name: 'Büro',           sub: 'Praxis',        max: 5000,  icon: 'M5 20V4h14v16M9 8h2M13 8h2M9 12h2M13 12h2M10 20v-4h4v4' },
-    { id: 'gewerbe', img: 's-deep',   name: 'Gewerbe',        sub: 'Laden',         max: 5000,  icon: 'M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M8 20v-6h4v6M14 13h4' },
-    { id: 'industrie', img: 's-special', name: 'Industriehalle', sub: 'Lager',         max: 20000, icon: 'M3 20V10l5 3V10l5 3V10l5 3V5h3v15zM7 17h2M12 17h2M17 17h2' },
-    { id: 'neubau', img: 's-build',    name: 'Neubau',         sub: 'Baureinigung',  max: 5000,  icon: 'M4 20h16M6 20V8h8v12M14 11h4v9M6 8l4-4 4 4M9 12h2M9 15h2' }
+    { id: 'wohnung', img: 's-stairs',   name: 'Wohnung',        sub: 'Mietobjekt',    max: 5000 },
+    { id: 'haus', img: 's-home',      name: 'Einfamilienhaus', sub: 'Eigentum',     max: 5000 },
+    { id: 'buero', img: 's-office',     name: 'Büro',           sub: 'Praxis',        max: 5000 },
+    { id: 'gewerbe', img: 's-deep',   name: 'Gewerbe',        sub: 'Laden',         max: 5000 },
+    { id: 'industrie', img: 's-special', name: 'Industriehalle', sub: 'Lager',         max: 20000 },
+    { id: 'neubau', img: 's-build',    name: 'Neubau',         sub: 'Baureinigung',  max: 5000 }
   ];
 
   var SERVICES = {
@@ -80,7 +80,7 @@
   };
   var STAGES = { grob: 'Grobreinigung', fein: 'Feinreinigung', end: 'Endreinigung' };
   var CHIPS = [20, 50, 80, 120, 200, 500, 1000];
-  var MAIL = 'info@swissclean-rheintal.ch';
+  var MAIL = (document.querySelector('meta[name="kontakt-email"]') || {}).content || '';
 
   var state = { obj: 'buero', svc: 'unterhalt', stage: 'fein', area: 120, freq: 'weekly', extras: {} };
 
@@ -92,12 +92,13 @@
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
   }
   function chf(n) { return thousands(n); }
+  // Zahl und Einheit nicht trennen
+  function nb(t) { return t.replace(/(\d) (?=%|m²|Std|Person|h\b)/g, '$1\u00a0').replace(/CHF (?=\d)/g, 'CHF\u00a0'); }
   function dec(n) { return n.toFixed(2); }
   function roundChf(n) { return n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n / 5) * 5; }
   function halfHours(h) { return Math.max(0.5, Math.round(h * 2) / 2); }
   function hoursText(h) {
-    var s = (h % 1 === 0) ? String(h) : String(h).replace('.', ',');
-    return s + (h === 1 ? ' Std.' : ' Std.');
+    return h + ' Std.';
   }
 
   /* ---------- Rechenlogik ---------- */
@@ -178,23 +179,13 @@
   }
 
   /* ---------- Aufbau UI ---------- */
-  function svgIcon(d) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
-  }
-
   function buildObjects() {
-    var html = OBJECTS.map(function (o, i) {
+    $('objects').innerHTML = OBJECTS.map(function (o) {
       return '<label class="tile">' +
         '<input type="radio" name="obj" value="' + o.id + '"' + (o.id === state.obj ? ' checked' : '') + '>' +
-        '<span class="tile__box">' +
-          '<span class="tile__media"><img src="assets/img/' + o.img + '.jpg" srcset="assets/img/' + o.img + '.jpg 1920w, assets/img/' + o.img + '-4k.jpg 3840w" sizes="(min-width: 1040px) 280px, (min-width: 680px) 30vw, 46vw" alt="" loading="lazy" decoding="async" width="1920" height="1280" onerror="this.remove()"></span>' +
-          '<span class="tile__no">0' + (i + 1) + '</span>' +
-          '<span class="tile__icon">' + svgIcon(o.icon) + '</span>' +
-          '<span class="tile__name">' + o.name + '</span>' +
-          '<span class="tile__sub">' + o.sub + '</span>' +
-        '</span></label>';
+        '<span class="tile__pic"><img src="assets/img/' + o.img + '.jpg" alt="" decoding="async" width="1920" height="1280"></span>' +
+        '<span class="tile__name">' + o.name + '</span><span class="tile__sub">' + o.sub + '</span></label>';
     }).join('');
-    $('objects').innerHTML = html;
   }
 
   function buildServices() {
@@ -203,24 +194,24 @@
     if (avail.indexOf(state.svc) < 0) state.svc = avail.indexOf('bau') >= 0 ? 'bau' : order.filter(function (k) { return avail.indexOf(k) >= 0; })[0];
     $('services').innerHTML = order.filter(function (k) { return avail.indexOf(k) >= 0; }).map(function (k) {
       return '<label class="opt"><input type="radio" name="svc" value="' + k + '"' + (k === state.svc ? ' checked' : '') + '>' +
-        '<span>' + SERVICES[k].name + (k === 'umzug' ? ' <i>mit Abnahmegarantie</i>' : '') + '</span></label>';
+        '<span>' + SERVICES[k].name + '</span></label>';
     }).join('');
     $('stage-row').innerHTML = Object.keys(STAGES).map(function (k) {
-      return '<label class="opt opt--sm"><input type="radio" name="stage" value="' + k + '"' + (k === state.stage ? ' checked' : '') + '><span>' + STAGES[k] + '</span></label>';
+      return '<label class="opt"><input type="radio" name="stage" value="' + k + '"' + (k === state.stage ? ' checked' : '') + '><span>' + STAGES[k] + '</span></label>';
     }).join('');
   }
 
   function buildChips() {
     $('chips').innerHTML = CHIPS.map(function (c) {
-      return '<button type="button" class="chip" data-area="' + c + '">' + thousands(c) + ' m²</button>';
+      return '<button type="button" class="chip" aria-pressed="false" data-area="' + c + '">' + thousands(c) + ' m²</button>';
     }).join('');
   }
 
   function buildFreq() {
     $('freqs').innerHTML = Object.keys(PRICES.freq).map(function (k) {
       var f = PRICES.freq[k];
-      return '<label class="opt opt--freq"><input type="radio" name="freq" value="' + k + '"' + (k === state.freq ? ' checked' : '') + '>' +
-        '<span><b>' + f.label + '</b><small>' + (f.disc ? '– ' + Math.round(f.disc * 100) + ' %' : 'ohne Rabatt') + '</small></span></label>';
+      return '<label class="opt opt--two"><input type="radio" name="freq" value="' + k + '"' + (k === state.freq ? ' checked' : '') + '>' +
+        '<span><b>' + f.label + '</b><small>' + (f.disc ? '−' + Math.round(f.disc * 100) + ' %' : 'ohne Rabatt') + '</small></span></label>';
     }).join('');
   }
 
@@ -260,7 +251,7 @@
     $('area-num').max = maxArea();
     $('range-max').textContent = thousands(maxArea()) + ' m²';
     Array.prototype.forEach.call($('chips').children, function (c) {
-      c.classList.toggle('is-on', Number(c.dataset.area) === state.area);
+      c.setAttribute('aria-pressed', Number(c.dataset.area) === state.area);
     });
   }
 
@@ -281,6 +272,18 @@
     })(t0);
   }
 
+  // Klinge zieht einmal über das Ergebnis, sobald die Eingabe ruht
+  var wipeT = 0, painted = false;
+  function wipe() {
+    if (reduce) return;
+    if (!painted) { painted = true; return; }
+    clearTimeout(wipeT);
+    wipeT = setTimeout(function () {
+      var r = $('result');
+      r.classList.remove('is-wipe'); void r.offsetWidth; r.classList.add('is-wipe');
+    }, 140);
+  }
+
   /* ---------- Darstellung ---------- */
   function objName(id) { var o = OBJECTS.filter(function (x) { return x.id === id; })[0]; return o.name + ' / ' + o.sub; }
   function svcName(s) { return SERVICES[s.svc].name + (s.svc === 'bau' ? ' (' + STAGES[s.stage] + ')' : ''); }
@@ -294,7 +297,6 @@
     $('service-hint').textContent = SERVICES[s.svc].hint;
     var showFreq = s.svc === 'unterhalt';
     $('step-freq').hidden = !showFreq;
-    $('extras-no').textContent = showFreq ? '05' : '04';
     $('area-desc').textContent = s.obj === 'industrie' ? 'Hallen- bzw. Lagerfläche (bis 20\'000 m²)' :
       s.svc === 'fenster' ? 'Wohn- bzw. Nutzfläche – wir rechnen die Glasfläche daraus ab' :
       s.obj === 'neubau' ? 'Bruttogeschossfläche des Neubaus' : 'Wohnfläche bzw. zu reinigende Bodenfläche';
@@ -304,11 +306,10 @@
     $('res-dash').hidden = same; $('res-high').hidden = same;
     tween($('res-low'), r.low, chf);
     tween($('res-high'), r.high, chf);
-    var result = $('result');
-    result.classList.remove('is-pulse'); void result.offsetWidth; if (!reduce) result.classList.add('is-pulse');
+    wipe();
 
-    $('res-summary').textContent = objName(s.obj) + ' · ' + svcName(s) + ' · ' + thousands(s.area) + ' m²' +
-      (r.recurring ? ' · ' + PRICES.freq[s.freq].short : '');
+    $('res-summary').textContent = nb(objName(s.obj).replace(' / ', ', ') + ', ' + thousands(s.area) + ' m²: ' + svcName(s) +
+      (r.recurring ? ', ' + PRICES.freq[s.freq].short : ''));
     $('res-sqm').textContent = 'CHF ' + dec(r.sqmLow) + ' – ' + dec(r.sqmHigh);
     $('res-hours').textContent = r.days ? 'ca. ' + r.days + ' Arbeitstage' : 'ca. ' + hoursText(r.hours);
     $('res-people').textContent = r.people + (r.people === 1 ? ' Person' : ' Personen');
@@ -321,7 +322,7 @@
     r.extras.forEach(function (k) { notes.push(PRICES.extras[k].label + ' +' + Math.round(PRICES.extras[k].pct * 100) + ' %'); });
     if (r.minHit) notes.push(r.recurring ? 'Minimum CHF ' + r.min + ' pro Einsatz' : 'Mindestauftrag CHF ' + r.min);
     if (s.svc === 'umzug') notes.push('Abnahmegarantie bei der Wohnungsübergabe');
-    $('res-notes').innerHTML = notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
+    $('res-notes').innerHTML = notes.map(function (n) { return '<li>' + nb(n) + '</li>'; }).join('');
 
     var priceTxt = 'CHF ' + chf(r.low) + (same ? '' : ' – ' + chf(r.high));
     $('dock-price').textContent = priceTxt;
@@ -355,16 +356,16 @@
     var r2 = calc(ex2);
     function row(title, s, r, extra) {
       return '<div class="ex">' +
-        '<p class="ex__q">Beispiel: ' + title + '</p>' +
-        '<p class="ex__a"><span class="ex__arrow" aria-hidden="true">&rarr;</span> CHF ' + chf(r.low) + (r.low === r.high ? '' : ' – ' + chf(r.high)) +
+        '<h3>' + title + '</h3>' +
+        '<p class="ex__a">CHF ' + chf(r.low) + (r.low === r.high ? '' : ' – ' + chf(r.high)) +
         (r.recurring ? ' <small>pro Einsatz</small>' : '') + '</p>' +
-        '<p class="ex__d">' + extra + '</p>' +
-        '<button type="button" class="ex__load" data-ex=\'' + JSON.stringify(s) + '\'>In den Rechner übernehmen</button>' +
+        '<p class="ex__d">' + nb(extra) + '</p>' +
+        '<button type="button" class="ex__load more" data-ex=\'' + JSON.stringify(s) + '\'>In den Rechner übernehmen</button>' +
         '</div>';
     }
     $('example').innerHTML =
       row('20 m² Büro, Unterhaltsreinigung wöchentlich', ex, r,
-        'Rund CHF ' + chf(r.monthLow) + ' – ' + chf(r.monthHigh) + ' pro Monat bei ' + String(PRICES.freq.weekly.perMonth).replace('.', ',') +
+        'Rund CHF ' + chf(r.monthLow) + ' – ' + chf(r.monthHigh) + ' pro Monat bei ' + PRICES.freq.weekly.perMonth +
         ' Einsätzen. Bei so kleinen Flächen greift das Minimum von CHF ' + PRICES.minVisitRecurring + ' pro Einsatz; Dauer ca. ' + hoursText(r.hours) + ', ' + r.people + ' Person.') +
       row('80 m² Wohnung, Umzugsreinigung', ex2, r2,
         'Inklusive Abnahmegarantie bei der Wohnungsübergabe. Aufwand ca. ' + (r2.days ? r2.days + ' Arbeitstage' : hoursText(r2.hours)) + ' mit ' + r2.people + ' Personen.');
@@ -379,7 +380,7 @@
     var body = '<tbody>' + OBJECTS.map(function (o) {
       return '<tr><th scope="row">' + o.name + '<small>' + o.sub + '</small></th>' + cols.map(function (c) {
         var r = PRICES.rates[o.id][c];
-        if (!r) return '<td class="na" aria-label="nicht angeboten">—</td>';
+        if (!r) return '<td class="na" aria-label="nicht angeboten">–</td>';
         if (c === 'bau') {
           return '<td>' + Object.keys(STAGES).map(function (k) {
             return '<span class="stg"><i>' + STAGES[k].replace('reinigung', '') + '</i> ' + dec(r[k][0]) + '–' + dec(r[k][1]) + '</span>';
@@ -391,16 +392,16 @@
     $('ptable').innerHTML = '<caption class="sr">Richtpreise in CHF pro m² nach Objektart und Reinigungsart</caption>' + head + body;
 
     var sd = PRICES.staffel.standard, sv = PRICES.staffel.intensiv, si = PRICES.staffel.industrie;
-    function tiers(st) { return st.slice(1).map(function (t) { return 'ab ' + thousands(t.ab) + ' m² – ' + pct(t.f); }).join(', '); }
+    function tiers(st) { return st.slice(1).map(function (t) { return pct(t.f) + ' ab ' + thousands(t.ab) + ' m²'; }).join(', '); }
     function pct(f) { return Math.round((1 - f) * 100) + ' %'; }
     var items = [
       ['Mindestauftrag', 'CHF ' + PRICES.minOrder + ' pro Einsatz, Umzugsreinigung CHF ' + PRICES.minOrderMove + '. Regelmässige Unterhaltsreinigung ab CHF ' + PRICES.minVisitRecurring + ' pro Einsatz.'],
-      ['Häufigkeit', 'Monatlich – ' + pct(1 - PRICES.freq.monthly.disc) + ', 14-täglich – ' + pct(1 - PRICES.freq.biweekly.disc) + ', wöchentlich – ' + pct(1 - PRICES.freq.weekly.disc) + ' auf die Unterhaltsreinigung.'],
+      ['Häufigkeit', 'Monatlich ' + pct(1 - PRICES.freq.monthly.disc) + ', 14-täglich ' + pct(1 - PRICES.freq.biweekly.disc) + ', wöchentlich ' + pct(1 - PRICES.freq.weekly.disc) + ' Rabatt auf die Unterhaltsreinigung.'],
       ['Mengenrabatt', 'Stufenweise auf den Flächenanteil. Unterhalt und Fenster: ' + tiers(sd) + '. Grund-, Umzugs- und Baureinigung: ' + tiers(sv) + '. Industrie: ' + tiers(si) + '.'],
       ['Zuschläge', Object.keys(PRICES.extras).map(function (k) { return PRICES.extras[k].label + ' +' + Math.round(PRICES.extras[k].pct * 100) + ' %'; }).join(', ') + '.']
     ];
-    $('rules').innerHTML = items.map(function (it, i) {
-      return '<div class="rule"><span class="rule__no">0' + (i + 1) + '</span><h3>' + it[0] + '</h3><p>' + it[1] + '</p></div>';
+    $('rules').innerHTML = items.map(function (it) {
+      return '<div><dt>' + it[0] + '</dt><dd>' + nb(it[1]) + '</dd></div>';
     }).join('');
   }
 
@@ -466,17 +467,6 @@
       new IntersectionObserver(function (en) { resVisible = en[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe($('result'));
       new IntersectionObserver(function (en) { inCalc = en[0].isIntersecting; upd(); }, { threshold: 0 }).observe($('calc'));
     }
-
-    // feiner Lichtpunkt auf Kacheln (nur Feinzeiger)
-    if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-      $('objects').addEventListener('pointermove', function (e) {
-        var t = e.target.closest('.tile__box');
-        if (!t) return;
-        var b = t.getBoundingClientRect();
-        t.style.setProperty('--mx', ((e.clientX - b.left) / b.width * 100) + '%');
-        t.style.setProperty('--my', ((e.clientY - b.top) / b.height * 100) + '%');
-      });
-    }
   }
 
   function applyStateToForm() {
@@ -490,11 +480,10 @@
     syncArea(false);
     bind();
     render();
-    $('year').textContent = new Date().getFullYear();
   }
 
   // für Tests/Kunde: Rechenlogik von aussen prüfbar
-  window.SwissCleanPreise = { PRICES: PRICES, calc: calc };
+  window.RheinigungPreise = { PRICES: PRICES, calc: calc };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

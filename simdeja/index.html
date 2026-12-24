@@ -60,6 +60,7 @@ h1{font-size:clamp(33px,9.7vw,42px)}
 .lead{margin-top:10px;max-width:42ch;font-size:17px;line-height:1.42}
 .copy .btn{width:100%;margin-top:16px}
 
+h1,.lead{text-shadow:0 0 .6em var(--paint),0 0 .3em var(--paint),0 0 .12em var(--paint)}
 .lead .m{display:none}
 @media (hover:hover) and (pointer:fine){.lead .t{display:none}.lead .m{display:inline}}
 
@@ -71,7 +72,7 @@ h1{font-size:clamp(33px,9.7vw,42px)}
 .farben input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .farben i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 7%,transparent 20%),var(--c);box-shadow:0 0 0 1.5px var(--ring,rgba(255,255,255,.65))}
 .farben input:checked+i{box-shadow:0 0 0 3px var(--paint-bg,var(--paint)),0 0 0 6px var(--tape),0 0 0 7.5px var(--ring,rgba(255,255,255,.65))}
-.farben input:focus-visible+i{outline:3px solid var(--tape);outline-offset:7px}
+.farben input:focus-visible+i{outline:3px solid var(--on-paint);outline-offset:8px}
 
 /* Lackschnitt */
 .schnitt{padding:80px 0 0}
@@ -112,6 +113,7 @@ h1{font-size:clamp(33px,9.7vw,42px)}
 .feld input::placeholder{color:#55645D;opacity:1}
 .angaben .farben{--ring:rgba(16,35,28,.55);--paint-bg:var(--grund);display:block;margin:0}
 .angaben .farben legend{float:none;margin:0}
+.angaben .farben input:focus-visible+i{outline-color:var(--ink)}
 .zettel{margin-top:32px;padding:22px 20px 20px;background:var(--klar);border-radius:3px}
 .zettel h3{font:600 18px/1.3 Barlow,sans-serif}
 .zettel output{display:block;margin-top:8px;white-space:pre-line;min-height:7.5em}
@@ -133,7 +135,8 @@ footer details div{padding:0 0 22px;max-width:68ch;font-size:16px}
 footer details p+p{margin-top:12px}
 footer mark{background:var(--tape);color:var(--ink);padding:0 5px}
 .foot{margin-top:24px;font-size:16px;color:#C5CFCA}
-footer :focus-visible,.foto :focus-visible,.hero :focus-visible{outline-color:#fff}
+footer :focus-visible,.foto :focus-visible{outline-color:#fff}
+.hero :focus-visible{outline-color:var(--on-paint)}
 
 @media (min-width:600px) and (max-width:899px){
   :root{--pad:36px}
@@ -155,6 +158,7 @@ footer :focus-visible,.foto :focus-visible,.hero :focus-visible{outline-color:#f
   .foto{grid-template-columns:7fr 5fr;margin-top:128px;align-items:end}
   .foto img{height:min(86vh,860px);object-fit:cover;object-position:50% 14%}
   .foto__txt{padding:72px var(--pad) 72px 72px}
+  .foto .handle{font-size:clamp(22px,2.65vw,34px)}
   .anfrage{display:grid;grid-template-columns:7fr 5fr;gap:0 72px;padding:128px var(--pad)}
   .anfrage>h2,.anfrage>p{grid-column:1/-1}
   .wahl{margin-top:44px}

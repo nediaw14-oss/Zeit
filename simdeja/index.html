@@ -18,7 +18,7 @@
 <meta property="og:title" content="Simdeja Autoglanz">
 <meta property="og:description" content="Lack, in dem du lesen kannst. Termin anfragen über Instagram.">
 <meta property="og:url" content="https://schnittwunder.eu/simdeja/">
-<meta property="og:image" content="https://schnittwunder.eu/simdeja/assets/og.jpg">
+<meta property="og:image" content="https://schnittwunder.eu/simdeja/assets/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,6 +59,9 @@ h2{font-size:clamp(33px,8.6vw,38px)}
 h1{font-size:clamp(33px,9.7vw,42px)}
 .lead{margin-top:10px;max-width:42ch;font-size:17px;line-height:1.42}
 .copy .btn{width:100%;margin-top:16px}
+
+.lead .m{display:none}
+@media (hover:hover) and (pointer:fine){.lead .t{display:none}.lead .m{display:inline}}
 
 /* Lackfarben */
 .farben{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px;min-width:0}
@@ -176,7 +179,7 @@ footer :focus-visible,.foto :focus-visible,.hero :focus-visible{outline-color:#f
   </div>
   <div class="copy">
     <h1>Lack, in dem du lesen kannst</h1>
-    <p class="lead">Links nach Jahren in der Waschanlage, rechts frisch poliert. Fahr mit der Lampe drüber, dann siehst du den Unterschied.</p>
+    <p class="lead">Links nach Jahren in der Waschanlage, rechts frisch poliert. Zieh das Licht <span class="t">mit dem Finger</span><span class="m">mit der Maus</span> drüber, dann siehst du den Unterschied.</p>
     <a class="btn" href="#anfrage">Termin anfragen</a>
     <fieldset class="farben"><legend>Deine Lackfarbe</legend></fieldset>
   </div>
@@ -203,23 +206,23 @@ footer :focus-visible,.foto :focus-visible,.hero :focus-visible{outline-color:#f
 <section class="foto" aria-labelledby="t-foto">
   <img src="assets/politur-960.jpg" srcset="assets/politur-960.jpg 960w, assets/politur-1800.jpg 1800w" sizes="(min-width:900px) 58vw, 100vw" width="960" height="1100" loading="lazy" decoding="async" alt="Poliermaschine auf einer schwarzen Motorhaube, die Kante ist mit grünem Band abgeklebt">
   <div class="foto__txt">
-    <h2 id="t-foto">Mehr davon auf Instagram</h2>
+    <h2 id="t-foto">Simdeja Autoglanz auf Instagram</h2>
     <p>Schau dir das Profil an oder schreib gleich eine Nachricht.</p>
     <a class="handle" href="https://www.instagram.com/simdeja_autoglanz/" target="_blank" rel="noopener">@simdeja_autoglanz</a>
-    <small>Vor dem Polieren werden Kanten und Kunststoffteile abgeklebt. Symbolbild.</small>
+    <small>Symbolbild. Kanten und Kunststoffteile klebt man vor dem Polieren ab.</small>
   </div>
 </section>
 
 <form class="anfrage" id="anfrage" aria-labelledby="t-anfrage">
   <h2 id="t-anfrage">Was soll gemacht werden?</h2>
-  <p>Tipp an, was dein Auto braucht. Die Nachricht schreibt sich mit, du musst sie nur noch abschicken.</p>
+  <p>Tipp an, was dein Auto braucht. Die Nachricht schreibt sich dabei von selbst<span id="weg">, du fügst sie nur noch auf Instagram ein</span>.</p>
   <fieldset class="wahl"><legend class="sr">Leistungen</legend>
 <label><input type="checkbox" value="Handwäsche"><b>Handwäsche</b><span>Außen von Hand, mit Vorwäsche, damit kein Schmutz über den Lack reibt</span></label>
-<label><input type="checkbox" value="Lack polieren"><b>Lack polieren</b><span>Feine Kratzer und Grauschleier herausarbeiten</span></label>
+<label><input type="checkbox" value="Lack polieren"><b>Lack polieren</b><span>Feine Kratzer und Grauschleier auspolieren</span></label>
 <label><input type="checkbox" value="Versiegeln"><b>Versiegeln</b><span>Schutzschicht auf den Lack, am besten direkt nach der Politur</span></label>
 <label><input type="checkbox" value="Felgen"><b>Felgen</b><span>Bremsstaub und Flugrost lösen</span></label>
 <label><input type="checkbox" value="Scheiben"><b>Scheiben</b><span>Innen und außen, ohne Schlieren</span></label>
-<label><input type="checkbox" value="Innenraum"><b>Innenraum</b><span>Saugen, Kunststoffe, Polster und Leder reinigen</span></label>
+<label><input type="checkbox" value="Innenraum"><b>Innenraum</b><span>Saugen und Kunststoffe, Polster und Leder reinigen</span></label>
   </fieldset>
   <div class="seite">
     <div class="angaben">
@@ -592,7 +595,7 @@ $$('.farben').forEach((fs,j)=>{
 /* ---------- Lackschnitt: alle Schichten im selben Massstab ---------- */
 const svg=$('#schnitt'), TXT={
   kratzer:'Jeder feine Kratzer wirft das Licht in eine andere Richtung. Das Auge sieht statt einer Spiegelung einen grauen Schleier.',
-  politur:'Ein paar tausendstel Millimeter Klarlack sind abgetragen, die feinen Kratzer mit ihnen. Tiefe Kratzer werden flacher, ganz verschwinden sie nicht immer.',
+  politur:'Ein paar tausendstel Millimeter Klarlack sind abgetragen, die feinen Kratzer mit ihnen. Tiefe Kratzer werden flacher, bleiben aber meist sichtbar.',
   schutz:'Obenauf liegt eine dünne Schutzschicht. Wasser perlt ab, Schmutz haftet schlechter und der Glanz hält länger.'};
 let zustand='kratzer', pol=0, schutz=0, raf=0;
 function rnd(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -659,7 +662,7 @@ function text(){
   if(KONTAKT.whatsapp)knopf.href='https://wa.me/'+KONTAKT.whatsapp+'?text='+encodeURIComponent(t);
   return t;
 }
-if(KONTAKT.whatsapp)knopf.textContent='Per WhatsApp schicken';
+if(KONTAKT.whatsapp){knopf.textContent='Per WhatsApp schicken';$('#weg').remove()}
 form.addEventListener('input',e=>{if(!e.target.closest('.farben'))text()});
 form.addEventListener('submit',e=>e.preventDefault());
 knopf.addEventListener('click',()=>{
@@ -667,7 +670,7 @@ knopf.addEventListener('click',()=>{
   const t=text(),h=document.createElement('textarea');h.value=t;h.setAttribute('readonly','');h.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
   document.body.append(h);h.select();h.setSelectionRange(0,t.length);let g=false;try{g=document.execCommand('copy')}catch(x){}h.remove();
   if(!g&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});
-  ok.textContent='Text ist kopiert. Tippe auf Instagram auf „Nachricht“ und füge ihn ein.';
+  ok.textContent='Text ist kopiert. Öffne auf Instagram „Nachricht“ und füge ihn dort ein.';
 });
 text();
 })();

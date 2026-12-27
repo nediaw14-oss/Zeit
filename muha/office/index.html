@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://otumisjdoxjzfyyuuklj.supabase.co wss://otumisjdoxjzfyyuuklj.supabase.co https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#052F3D">
+<style>html{display:none}</style><script>if(self===top)document.documentElement.style.display='block';else top.location=self.location</script>
+<title>Büro – Rheinigung</title>
+<link rel="icon" type="image/svg+xml" href="../assets/img/mark.svg">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url("../assets/fonts/mona-sans.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:light;
+  --ink:#052F3D;--soft:#3F6270;--ocean:#00749E;--ocean-d:#005C7E;--aqua:#2FC3E3;--water:#D3F1F7;--mist:#F0FAFC;--lemon:#FFE04A;
+  --line:#D5E0E4;--warn:#9A3412;--warn-bg:#FFEDE2;--side:232px;--tab:64px}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 "Mona Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ocean)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ocean);outline-offset:2px;border-radius:4px}
+h1{font-size:28px;font-stretch:112%;font-weight:650;letter-spacing:-.025em;line-height:1.1}
+h2{font-size:20px;font-stretch:106%;font-weight:620;letter-spacing:-.012em;line-height:1.2}
+h3{font-size:16px;font-weight:600;line-height:1.3}
+.soft{color:var(--soft)}.small{font-size:14px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Anmeldung */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:24px 20px;background:var(--water)}
+.gate form,.gate .box{width:100%;max-width:380px;background:#fff;border-radius:12px;padding:32px 24px}
+.gate img{width:190px;height:auto;display:block;margin-bottom:24px}
+.gate .btn{width:100%;margin-top:20px}
+.gate p{margin-top:12px}
+
+/* Rahmen */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100dvh}
+.side{background:var(--ink);color:#fff;padding:24px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow:auto}
+.side img{width:150px;height:auto;margin:0 12px 28px}
+.side a,.side button.out{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#D3F1F7;text-decoration:none;font-weight:500;background:none;border:0;width:100%;text-align:left}
+.side a:hover,.side button.out:hover{background:#ffffff14}
+.side a[aria-current]{background:var(--aqua);color:var(--ink);font-weight:600}
+.side a[aria-current] .cnt{background:var(--ink);color:#fff}
+.side .grow{flex:1}
+.cnt{margin-left:auto;min-width:24px;padding:0 6px;border-radius:6px;background:#ffffff1f;font-size:13px;line-height:22px;text-align:center}
+.top,.tabs{display:none}
+main{padding:32px clamp(20px,3vw,48px) 64px;max-width:1240px;width:100%}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:24px}
+.head .sp{flex:1}
+.head p{width:100%;color:var(--soft)}
+
+/* Bedienung */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--ocean);color:#fff;font-weight:560;text-decoration:none;line-height:1.2}
+.btn:hover{background:var(--ocean-d)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.bad{color:var(--warn)}
+.icon{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:none;color:inherit;flex:none}
+.icon:hover{background:var(--mist)}
+.seg{display:inline-flex;background:var(--mist);border-radius:8px;padding:4px}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:6px;background:none;font-weight:540}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+label.f,.f{display:block;margin-top:16px}
+.f>span,.f>legend{display:block;font-size:14px;font-weight:540;margin-bottom:4px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ocean);box-shadow:0 0 0 3px #00749e26}
+textarea{min-height:88px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.three{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0 12px}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ocean);flex:none}
+.check input:checked+span{color:var(--soft)}
+.err{color:var(--warn);margin-top:12px;font-weight:500}
+
+/* Fortschritt: der Abzieher zieht die Scheibe frei */
+.pane{position:relative;overflow:hidden;border-radius:12px;background:var(--water);min-height:148px;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.pane i{position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--aqua);z-index:-1;transition:width .6s cubic-bezier(.3,.7,.1,1)}
+.pane i::after{content:"";position:absolute;top:8px;bottom:8px;right:-4px;width:8px;border-radius:4px;background:var(--ink)}
+.pane.zero i::after,.pane.full i::after{display:none}
+.pane b{font-size:56px;font-stretch:112%;font-weight:680;letter-spacing:-.04em;line-height:1}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin-bottom:32px}
+.figs>*{padding:16px 16px 16px 0;background:none;border:0;text-align:left;color:inherit;text-decoration:none;display:block}
+.figs b{display:block;font-size:28px;font-weight:640;line-height:1.1;letter-spacing:-.02em}
+.figs .hot b{color:var(--warn)}
+.figs.drei{grid-template-columns:repeat(3,1fr)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.sec{margin-bottom:36px}
+.sec>header{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.sec>header a{margin-left:auto;font-size:14px;font-weight:540}
+
+/* Zeilen */
+.rows>li{border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;text-align:left;color:inherit;text-decoration:none}
+button.row:hover h3,a.row:hover h3{color:var(--ocean)}
+.row>div{flex:1}
+.row .r{flex:none;text-align:right}
+.row time{flex:none;width:52px;font-weight:600;line-height:1.3}
+.row time small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:6px;font-size:14px;font-weight:560;line-height:1.35;white-space:nowrap;background:var(--mist);color:var(--ink)}
+.st svg.i{width:16px;height:16px}
+.st.go{background:var(--aqua)}.st.late{background:var(--warn-bg);color:var(--warn)}.st.re{background:var(--lemon)}.st.off{background:none;color:var(--soft);padding-left:0}
+.st.ok{background:var(--water)}
+.bar{height:8px;border-radius:4px;background:var(--water);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ocean);border-radius:4px}
+.bar.over i{background:var(--warn)}
+.empty{padding:24px;border-radius:12px;background:var(--mist)}
+.empty p{margin:4px 0 16px;color:var(--soft);max-width:52ch}
+.empty .acts{display:flex;flex-wrap:wrap;gap:8px}
+.day{margin:20px 0 4px;font-weight:600}
+
+/* Plan */
+.wk{display:flex;align-items:center;gap:4px}
+.wk b{font-weight:600;min-width:150px;text-align:center}
+.strip{display:none}
+.grid{border-top:1px solid var(--line);overflow-x:auto}
+.grid table{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed}
+.grid th,.grid td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top;text-align:left;font-weight:400}
+.grid thead th{font-size:14px;font-weight:560}
+.grid tbody th{width:140px;font-weight:560;padding-top:14px}
+.grid col.n{width:140px}
+.grid .now{background:var(--mist)}
+.chip{display:block;width:100%;border:0;border-left:4px solid var(--ocean);border-radius:4px;background:var(--water);padding:6px 8px;margin-bottom:4px;text-align:left;font-size:14px;line-height:1.3}
+.chip:hover{background:#bfeaf3}
+.chip b{display:block;font-weight:600}
+.chip.late{border-color:var(--warn);background:var(--warn-bg)}.chip.re{border-color:var(--ink);background:var(--lemon)}
+.chip.done{background:var(--mist);border-color:var(--aqua);color:var(--soft)}.chip.off{background:none;border-color:var(--line);color:var(--soft);text-decoration:line-through}
+.chip.go{background:var(--aqua);border-color:var(--ink)}
+.add{width:100%;min-height:32px;border:0;border-radius:4px;background:none;color:var(--soft);display:grid;place-items:center;opacity:0}
+td:hover .add,.add:focus-visible{opacity:1;background:var(--mist)}
+
+/* Dialog */
+dialog{border:0;padding:0;color:var(--ink);background:#fff}
+dialog::backdrop{background:#052f3d8c}
+#dlg{width:min(560px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto}
+#dlg[open]{display:flex;flex-direction:column}
+#dlg>div{display:contents}
+.dh{display:flex;align-items:flex-start;gap:8px;padding:20px 12px 12px 24px}
+.dh>div{flex:1;padding-top:8px}
+.db{flex:1;overflow:auto;padding:0 24px 24px}
+.df{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.df .btn:first-child{flex:1}
+#dlg form{display:flex;flex-direction:column;flex:1;min-height:0}
+.kv{margin:16px 0;border-top:1px solid var(--line)}
+.kv>div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kv dt{width:96px;flex:none;color:var(--soft)}
+.kv dd{flex:1;overflow-wrap:anywhere;white-space:pre-line}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{cursor:pointer}
+.pick span{display:block;padding:9px 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line);font-weight:520}
+.pick span small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.pick input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.pick input:checked+span small{color:#D3F1F7}
+.pick input:focus-visible+span{outline:3px solid var(--ocean);outline-offset:2px}
+.pick .busy small{color:var(--warn)}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:14px;font-weight:540}
+.lnk{border:0;background:none;color:var(--ocean);font-weight:560;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+#ask{width:min(400px,calc(100vw - 40px));border-radius:12px;padding:24px}
+#ask p{margin:8px 0 20px;color:var(--soft)}
+#ask .acts{display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-weight:540;max-width:calc(100vw - 40px);width:max-content;z-index:99;margin:0;border:0}
+.quick{display:flex;gap:8px;margin-bottom:16px;max-width:640px}
+.quick input{flex:1}
+.narrow{max-width:760px}
+
+@media(max-width:899px){
+  .app{display:block}
+  .side{display:none}
+  .top{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px 20px;position:sticky;top:0;z-index:10}
+  .top img{height:30px;width:auto;margin-right:auto}
+  .top .icon:hover{background:#ffffff14}
+  main{padding:20px 20px calc(var(--tab) + 40px + env(safe-area-inset-bottom))}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+  .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tab);color:var(--soft);text-decoration:none;font-size:13px;font-weight:540}
+  .tabs a[aria-current]{color:var(--ink);box-shadow:inset 0 4px 0 var(--aqua)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  .figs{grid-template-columns:1fr 1fr}
+  .figs:not(.drei)>*:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .figs.drei>*{padding-right:8px;font-size:14px}.figs.drei b{font-size:20px}
+  .three{grid-template-columns:1fr 1fr}.three>:first-child{grid-column:1/-1}
+  .head{margin-bottom:20px}
+  .toast{bottom:calc(var(--tab) + 16px + env(safe-area-inset-bottom))}
+  .grid{display:none}
+  .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
+  .strip button{border:0;border-radius:8px;background:none;padding:8px 0;min-height:64px;line-height:1.25;font-size:14px;color:var(--soft)}
+  .strip b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+  .strip em{display:block;height:4px;width:20px;margin:6px auto 0;border-radius:2px;background:transparent}
+  .strip .has em{background:var(--aqua)}.strip .late em{background:var(--warn)}
+  .strip .now b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .strip [aria-pressed=true]{background:var(--ink);color:#D3F1F7}.strip [aria-pressed=true] b{color:#fff}
+  .wk{width:100%;justify-content:space-between}
+  .dh{padding-left:20px}.db{padding:0 20px 20px}.df{padding-left:20px;padding-right:20px}
+}
+@media(min-width:900px){.only-m{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"><div class="box"><img src="../assets/img/logo.svg" alt="Rheinigung"><p style="margin:0" id="gateMsg">Büro wird geladen</p></div></div>
+<div id="app" class="app" hidden>
+  <nav class="side" aria-label="Bereiche" id="side"></nav>
+  <div class="top"><img src="../assets/img/logo-light.svg" alt="Rheinigung"><button class="icon" data-act="logout" aria-label="Abmelden"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h9"/></svg></button></div>
+  <main id="main" tabindex="-1" style="outline:0"></main>
+  <nav class="tabs" aria-label="Bereiche" id="tabs"></nav>
+</div>
+<dialog id="dlg" aria-label="Details"><div id="dlgIn"></div></dialog>
+<dialog id="ask"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script src="../../supa.js"></script>
+<script>
+'use strict';
+/* ---------- Werkzeug ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+ heute:'M4 12l8-8 8 8M6 10v10h12V10',plan:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',objekte:'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3',
+ team:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c3 .6 4 3 4 6',aufgaben:'M9 6h12M9 12h12M9 18h12M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17',
+ abrechnung:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',checklisten:'M6 4h12v17H6zM9 3h6v3H9zM9 12l2 2 4-4',verlauf:'M12 21a9 9 0 1 0-9-9M3 6v6h6M12 7v5l3 2',mehr:'M4 7h16M4 12h16M4 17h16',
+ plus:'M12 5v14M5 12h14',x:'M6 6l12 12M18 6L6 18',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7',ok:'M5 12l5 5 9-10',warn:'M12 4l9 16H3zM12 10v4M12 17v.5',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+ re:'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',play:'M8 5l11 7-11 7z',out:'M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h9'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const plus=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const nowT=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const mon=s=>{const d=D(s);return plus(s,-((d.getDay()+6)%7))};
+const kw=s=>{const d=D(plus(mon(s),3)),j=new Date(d.getFullYear(),0,4);return 1+Math.round((d-D(mon(iso(j)))-3*864e5)/6048e5)};
+const fmt=(s,o)=>D(s).toLocaleDateString('de-CH',o);
+const dLong=s=>s===today()?'Heute':s===plus(today(),1)?'Morgen':s===plus(today(),-1)?'Gestern':fmt(s,{weekday:'long',day:'numeric',month:'long'});
+const dMid=s=>dLong(s).replace(/^(Heute|Morgen|Gestern)$/,x=>x.toLowerCase());
+const dShort=s=>fmt(s,{day:'2-digit',month:'2-digit',year:'numeric'});
+const hm=t=>(t||'').slice(0,5);
+const mins=a=>{const f=t=>+t.slice(0,2)*60+ +t.slice(3,5);return f(a.bis)-f(a.von)};
+const hrs=m=>(Math.round(m/6)/10).toLocaleString('de-CH')+' h';
+const chf=n=>'CHF '+Number(n||0).toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const by=(k,d=1)=>(a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*d;
+const byTime=(a,b)=>(a.datum+a.von).localeCompare(b.datum+b.von);
+let tT;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;/* in den Dialog hängen, sonst liegt er dahinter */($('#dlg').open?$('#dlg'):document.body).append(e);clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,3200)};
+
+/* ---------- Daten ---------- */
+const S={kunden:[],objekte:[],team:[],vorlagen:[],auftraege:[],aufgaben:[],verlauf:[]};
+const V={zeit:'woche',tag:today(),wo:today(),suche:'',monat:today().slice(0,7),alt:false};
+const obj=id=>S.objekte.find(o=>o.id===id);
+const kunde=id=>S.kunden.find(k=>k.id===id);
+const mit=id=>S.team.find(t=>t.id===id);
+const namen=a=>a.team.map(i=>mit(i)?.name).filter(Boolean).join(', ');
+const adr=o=>[o?.strasse,o?.ort].filter(Boolean).join(', ');
+const fertig=a=>a.status==='erledigt'||a.status==='abgenommen';
+const spaet=a=>(a.status==='geplant'||a.status==='laeuft')&&(a.datum+hm(a.bis))<(today()+nowT());
+const zaehlt=a=>a.status!=='abgesagt';
+const q=async p=>{const{data,error}=await p;if(error)throw error;return data};
+async function alle(t,bau){const out=[];for(let i=0;;i+=1000){const d=await q(bau(sb.from('buero_'+t).select('*')).range(i,i+999));out.push(...d);if(d.length<1000)return out}}
+async function laden(){
+ const ab=plus(today(),-200);
+ const[k,o,t,v,a,g,l]=await Promise.all([alle('kunden',x=>x.order('name').order('id')),alle('objekte',x=>x.order('name').order('id')),alle('team',x=>x.order('name').order('id')),
+  alle('vorlagen',x=>x.order('sortierung').order('leistung')),alle('auftraege',x=>x.gte('datum',ab).order('datum').order('von').order('id')),alle('aufgaben',x=>x.order('created_at').order('id')),
+  q(sb.from('buero_verlauf').select('*').order('id',{ascending:false}).limit(200))]);
+ Object.assign(S,{kunden:k,objekte:o,team:t,vorlagen:v,auftraege:a,aufgaben:g,verlauf:l});
+}
+async function verlaufNeu(){try{S.verlauf=await q(sb.from('buero_verlauf').select('*').order('id',{ascending:false}).limit(200))}catch{}}
+const put=(t,r)=>{const i=S[t].findIndex(x=>x.id===r.id);i<0?S[t].push(r):S[t][i]=r};
+async function speichern(t,row,id){
+ const r=await q(id?sb.from('buero_'+t).update(row).eq('id',id).select().single():sb.from('buero_'+t).insert(row).select().single());
+ put(t,r);await verlaufNeu();render();return r}
+async function weg(t,id){await q(sb.from('buero_'+t).delete().eq('id',id));S[t]=S[t].filter(x=>x.id!==id);await verlaufNeu();render()}
+const fehler=e=>{console.error(e);const m=e?.message||'';toast(/fetch|network/i.test(m)?'Keine Verbindung, bitte nochmals versuchen':'Nicht gespeichert: '+(m||'unbekannter Fehler'))};
+
+/* ---------- Status ---------- */
+const ST={geplant:['Geplant','','clock'],laeuft:['Läuft','go','play'],erledigt:['Erledigt','ok','ok'],nacharbeit:['Nacharbeit','re','re'],abgenommen:['Abgenommen','ok','ok'],abgesagt:['Abgesagt','off','x']};
+const st=a=>{const[n,c,i]=spaet(a)?['Verzögert','late','warn']:ST[a.status];return`<span class="st ${c}">${ic(i)}${n}</span>`};
+const chipC=a=>spaet(a)?'late':fertig(a)?'done':{laeuft:'go',nacharbeit:'re',abgesagt:'off'}[a.status]||'';
+function objStatus(l){return l.some(a=>a.status==='nacharbeit')?`<span class="st re">${ic('re')}Nacharbeit</span>`:l.some(spaet)?`<span class="st late">${ic('warn')}Verzögert</span>`:l.length&&l.every(fertig)?`<span class="st ok">${ic('ok')}Fertig</span>`:`<span class="st">${ic('clock')}Im Plan</span>`}
+const kollision=(a,b)=>a.id!==b.id&&a.datum===b.datum&&zaehlt(a)&&zaehlt(b)&&hm(a.von)<hm(b.bis)&&hm(b.von)<hm(a.bis);
+
+/* ---------- Seiten ---------- */
+const NAV=[['heute','Übersicht'],['plan','Plan'],['objekte','Objekte'],['team','Team'],['aufgaben','Aufgaben'],['abrechnung','Abrechnung'],['checklisten','Checklisten'],['verlauf','Verlauf']];
+const seite=()=>{const h=location.hash.slice(1);return SEITEN[h]?h:'heute'};
+const zeile=(a,mitTag)=>`<li><button class="row" data-act="auftrag" data-id="${a.id}"><time>${hm(a.von)}<small>${mitTag?fmt(a.datum,{day:'numeric',month:'numeric'}):hm(a.bis)}</small></time><div><h3 class="clip">${esc(obj(a.objekt_id)?.name)}</h3><p class="small soft clip">${esc([a.leistung,namen(a)||'ohne Team'].join(', '))}</p></div><span class="r">${st(a)}</span></button></li>`;
+function zeitraum(){const t=today();if(V.zeit==='tag')return[t,t,'Heute, '+fmt(t,{day:'numeric',month:'long'})];
+ if(V.zeit==='monat'){const d=D(t);return[iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0)),fmt(t,{month:'long',year:'numeric'})]}
+ const m=mon(t);return[m,plus(m,6),'Woche '+kw(t)]}
+function bedarf(){
+ const L=[],t=today(),bis=plus(t,7),akt=S.auftraege.filter(zaehlt);
+ akt.filter(a=>a.status==='nacharbeit').forEach(a=>L.push(['re','re',obj(a.objekt_id)?.name,'Nacharbeit seit '+dShort(a.datum),'auftrag',a.id]));
+ akt.filter(spaet).forEach(a=>L.push(['late','warn',obj(a.objekt_id)?.name,`${a.status==='laeuft'?'Noch nicht abgeschlossen':'Noch nicht gestartet'}, geplant ${dMid(a.datum)} ${hm(a.von)}`,'auftrag',a.id]));
+ S.aufgaben.filter(a=>!a.erledigt_am&&a.faellig&&a.faellig<t).forEach(a=>L.push(['late','warn',a.titel,'Aufgabe überfällig seit '+dShort(a.faellig),'aufgabe',a.id]));
+ const nah=akt.filter(a=>a.status==='geplant'&&!spaet(a)&&a.datum>=t&&a.datum<=bis);
+ nah.filter(a=>!a.team.length).forEach(a=>L.push(['','team',obj(a.objekt_id)?.name,`Noch kein Team, ${dMid(a.datum)} ${hm(a.von)}`,'auftrag',a.id]));
+ nah.forEach((a,i)=>nah.slice(i+1).forEach(b=>{if(kollision(a,b))a.team.filter(x=>b.team.includes(x)).forEach(x=>L.push(['','clock',mit(x)?.name,`Doppelt eingeteilt, ${dMid(a.datum)} ${hm(b.von)}: ${obj(a.objekt_id)?.name} und ${obj(b.objekt_id)?.name}`,'auftrag',b.id]))}));
+ return L}
+const leer=(t,p,b)=>`<div class="empty"><h2>${t}</h2><p>${p}</p><div class="acts">${b||''}</div></div>`;
+const vzeile=v=>`<li><div class="row"><time>${new Date(v.zeit).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}</time><div><h3 class="clip">${esc(v.titel)}</h3><p class="small soft">${esc(v.text)}</p></div></div></li>`;
+
+const SEITEN={
+heute(){
+ if(!S.objekte.length)return`<div class="head"><h1>Übersicht</h1></div>`+leer('Noch keine Objekte','Lege zuerst ein Objekt an, das ihr reinigt. Danach planst du Einsätze und teilst das Team ein. Mit den Beispieldaten siehst du sofort, wie alles zusammenspielt. Du kannst sie jederzeit wieder entfernen.',`<button class="btn" data-act="objektNeu">${ic('plus')}Objekt anlegen</button><button class="btn line" data-act="beispiel">Beispieldaten laden</button>`);
+ const[von,bis,titel]=zeitraum(),L=S.auftraege.filter(a=>a.datum>=von&&a.datum<=bis&&zaehlt(a)),done=L.filter(fertig).length,p=L.length?Math.round(done/L.length*100):0;
+ const O=S.objekte.map(o=>({o,l:L.filter(a=>a.objekt_id===o.id)})).filter(x=>x.l.length);
+ const rang=x=>x.l.some(a=>a.status==='nacharbeit')?0:x.l.some(spaet)?1:x.l.every(fertig)?3:2;O.sort((a,b)=>rang(a)-rang(b));
+ const verz=O.filter(x=>rang(x)<2).length,B=bedarf(),offen=S.aufgaben.filter(a=>!a.erledigt_am).length;
+ const heute=S.auftraege.filter(a=>a.datum===today()).sort(byTime);
+ return`<div class="head"><h1>${titel}</h1><span class="sp"></span><div class="seg" role="group" aria-label="Zeitraum">${[['tag','Heute'],['woche','Woche'],['monat','Monat']].map(([k,n])=>`<button data-act="zeit" data-v="${k}" aria-pressed="${V.zeit===k}">${n}</button>`).join('')}</div></div>
+ <div class="pane ${p?p===100?'full':'':'zero'}" style="--p:${p}%"><i></i><span>${L.length?`${done} von ${L.length} Einsätzen erledigt`:'Keine Einsätze in diesem Zeitraum'}</span><b class="num">${p} %</b></div>
+ <div class="figs num"><a href="#objekte"><b>${O.length-verz}</b>${O.length-verz===1?'Objekt':'Objekte'} im Plan</a><a href="#objekte" class="${verz?'hot':''}"><b>${verz}</b>mit Verzug</a><a href="#aufgaben"><b>${offen}</b>offene Aufgaben</a><a href="#team"><b>${hrs(L.reduce((s,a)=>s+mins(a)*Math.max(1,a.team.length),0))}</b>eingeplant</a></div>
+ <div class="cols"><div>
+ <section class="sec"><header><h2>Handlungsbedarf</h2></header>${B.length?`<ul class="rows">${B.slice(0,8).map(([c,i,t,x,act,id])=>`<li><button class="row" data-act="${act}" data-id="${id}"><span class="st ${c}">${ic(i)}</span><div><h3 class="clip">${esc(t)}</h3><p class="small soft">${esc(x)}</p></div></button></li>`).join('')}</ul>${B.length>8?`<p class="small soft" style="margin-top:8px">und ${B.length-8} weitere</p>`:''}`:'<p class="soft">Alles läuft nach Plan.</p>'}</section>
+ <section class="sec"><header><h2>Heute</h2><a href="#plan">Zum Plan</a></header>${heute.length?`<ul class="rows">${heute.map(a=>zeile(a)).join('')}</ul>`:`<p class="soft" style="margin-bottom:12px">Heute ist nichts geplant.</p><button class="btn line" data-act="auftragNeu" data-d="${today()}">${ic('plus')}Einsatz planen</button>`}</section>
+ </div><div>
+ <section class="sec"><header><h2>Objekte</h2><a href="#objekte">Alle</a></header>${O.length?`<ul class="rows">${O.slice(0,10).map(({o,l})=>{const f=l.filter(fertig).length;return`<li><button class="row" data-act="objekt" data-id="${o.id}"><div><h3 class="clip">${esc(o.name)}</h3><p class="small soft num">${f} von ${l.length} erledigt</p><div class="bar"><i style="width:${f/l.length*100}%"></i></div></div><span class="r">${objStatus(l)}</span></button></li>`}).join('')}</ul>`:'<p class="soft">In diesem Zeitraum ist nichts geplant.</p>'}</section>
+ <section class="sec"><header><h2>Letzte Änderungen</h2><a href="#verlauf">Verlauf</a></header>${S.verlauf.length?`<ul class="rows">${S.verlauf.slice(0,5).map(vzeile).join('')}</ul>`:'<p class="soft">Noch keine Änderungen.</p>'}</section>
+ ${S.objekte.some(o=>o.beispiel)?`<button class="btn line" data-act="beispielWeg">Beispieldaten entfernen</button>`:''}
+ </div></div>`},
+
+plan(){
+ const m=mon(V.tag),T=[...Array(7)].map((_,i)=>plus(m,i)),W=S.auftraege.filter(a=>a.datum>=m&&a.datum<=T[6]).sort(byTime),t=today();
+ const chip=a=>`<button class="chip ${chipC(a)}" data-act="auftrag" data-id="${a.id}"><b>${hm(a.von)} – ${hm(a.bis)}</b>${esc(obj(a.objekt_id)?.name)}${spaet(a)?'<br>Verzögert':a.status==='nacharbeit'?'<br>Nacharbeit':a.status==='laeuft'?'<br>Läuft':''}</button>`;
+ const R=[...S.team.filter(x=>x.aktiv||W.some(a=>a.team.includes(x.id))).map(x=>[x.id,x.name,W.filter(a=>a.team.includes(x.id))]),['','Ohne Team',W.filter(a=>!a.team.length)]];
+ const tag=W.filter(a=>a.datum===V.tag);
+ return`<div class="head"><h1>Plan</h1><span class="sp"></span><button class="btn" data-act="auftragNeu" data-d="${V.tag}">${ic('plus')}Einsatz planen</button></div>
+ <div class="head"><div class="wk"><button class="icon" data-act="woche" data-n="-7" aria-label="Vorherige Woche">${ic('l')}</button><b class="num">Woche ${kw(m)}, ${fmt(m,{day:'numeric',month:'short'})} – ${fmt(T[6],{day:'numeric',month:'short'})}</b><button class="icon" data-act="woche" data-n="7" aria-label="Nächste Woche">${ic('r')}</button></div>${mon(t)!==m?`<button class="btn line" data-act="woche" data-n="0">Diese Woche</button>`:''}</div>
+ <div class="strip">${T.map(d=>{const l=W.filter(a=>a.datum===d);return`<button data-act="tag" data-d="${d}" aria-pressed="${d===V.tag}" class="${l.some(spaet)?'late':l.length?'has':''} ${d===t?'now':''}" aria-label="${fmt(d,{weekday:'long',day:'numeric',month:'long'})}, ${l.length} Einsätze">${fmt(d,{weekday:'short'}).replace('.','')}<b>${D(d).getDate()}</b><em></em></button>`}).join('')}</div>
+ <div class="only-m"><h2 style="margin-bottom:8px">${dLong(V.tag)}</h2>${tag.length?`<ul class="rows">${tag.map(a=>zeile(a)).join('')}</ul>`:'<p class="soft">An diesem Tag ist nichts geplant.</p>'}</div>
+ <div class="grid"><table><colgroup><col class="n">${T.map(()=>'<col>').join('')}</colgroup><thead><tr><th>Team</th>${T.map(d=>`<th class="${d===t?'now':''}">${fmt(d,{weekday:'short',day:'numeric',month:'numeric'})}</th>`).join('')}</tr></thead>
+ <tbody>${R.map(([id,n,l])=>`<tr><th>${esc(n)}${id?`<br><span class="small soft num">${hrs(l.filter(zaehlt).reduce((s,a)=>s+mins(a),0))}</span>`:''}</th>${T.map(d=>`<td class="${d===t?'now':''}">${l.filter(a=>a.datum===d).map(chip).join('')}<button class="add" data-act="auftragNeu" data-d="${d}" data-t="${id}" aria-label="Einsatz am ${fmt(d,{day:'numeric',month:'long'})} planen">${ic('plus')}</button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`},
+
+objekte(){
+ return`<div class="head"><h1>Objekte</h1><span class="sp"></span><button class="btn" data-act="objektNeu">${ic('plus')}Objekt anlegen</button></div>
+ ${S.objekte.length?`<div class="quick"><input type="search" id="suche" placeholder="Name, Ort oder Kunde" aria-label="Objekte suchen" value="${esc(V.suche)}"></div><div id="oliste" class="narrow">${oListe()}</div>`:leer('Noch keine Objekte','Ein Objekt ist alles, was ihr reinigt: Wohnung, Büro, Praxis oder Treppenhaus.')}`},
+
+team(){
+ const m=mon(today()),e=plus(m,6);
+ const L=S.team.filter(t=>t.aktiv||V.alt);
+ return`<div class="head"><h1>Team</h1><span class="sp"></span><button class="btn" data-act="teamNeu">${ic('plus')}Person anlegen</button></div>
+ ${S.team.length?`<ul class="rows narrow">${L.map(t=>{const l=S.auftraege.filter(a=>zaehlt(a)&&a.datum>=m&&a.datum<=e&&a.team.includes(t.id)),h=l.reduce((s,a)=>s+mins(a),0),p=+t.pensum?h/60/t.pensum*100:0;return`<li><button class="row" data-act="person" data-id="${t.id}"><div><h3>${esc(t.name)}${t.aktiv?'':' <span class="soft small">inaktiv</span>'}</h3><p class="small soft num">Diese Woche ${hrs(h)} von ${hrs(t.pensum*60)}, ${l.length} ${l.length===1?'Einsatz':'Einsätze'}${p>100?', über Pensum':''}</p><div class="bar ${p>100?'over':''}"><i style="width:${Math.min(100,p)}%"></i></div></div></button></li>`}).join('')}</ul>${S.team.some(t=>!t.aktiv)?`<button class="lnk" data-act="alt">${V.alt?'Inaktive ausblenden':'Inaktive anzeigen'}</button>`:''}`:leer('Noch niemand im Team','Lege alle an, die reinigen. Danach kannst du sie auf Einsätze einteilen und siehst ihre Stunden.')}`},
+
+aufgaben(){
+ const o=S.aufgaben.filter(a=>!a.erledigt_am).sort((a,b)=>(a.faellig||'9999').localeCompare(b.faellig||'9999')),f=S.aufgaben.filter(a=>a.erledigt_am).sort(by('erledigt_am',-1)).slice(0,20),t=today();
+ const z=a=>`<li style="display:flex;gap:12px;align-items:center"><label class="check" style="padding:18px 0"><input type="checkbox" data-chg="aufgabeOk" data-id="${a.id}" ${a.erledigt_am?'checked':''} aria-label="${esc(a.titel)} erledigt"><span></span></label><button class="row" data-act="aufgabe" data-id="${a.id}"><div><h3 class="${a.erledigt_am?'soft':''}">${esc(a.titel)}</h3><p class="small soft">${esc([a.faellig&&'bis '+dMid(a.faellig),mit(a.team_id)?.name,obj(a.objekt_id)?.name].filter(Boolean).join(', ')||'ohne Termin')}</p></div>${!a.erledigt_am&&a.faellig&&a.faellig<t?`<span class="st late">${ic('warn')}Überfällig</span>`:''}</button></li>`;
+ return`<div class="head"><h1>Aufgaben</h1></div><form class="quick" data-form="aufgabeSchnell"><input name="titel" maxlength="200" required placeholder="z. B. Mikrofasertücher bestellen" aria-label="Neue Aufgabe"><button class="btn">Hinzufügen</button></form>
+ <div class="narrow">${o.length?`<ul class="rows">${o.map(z).join('')}</ul>`:'<p class="soft">Keine offenen Aufgaben.</p>'}${f.length?`<h2 style="margin:32px 0 8px">Erledigt</h2><ul class="rows">${f.map(z).join('')}</ul>`:''}</div>`},
+
+abrechnung(){
+ const L=S.auftraege.filter(a=>a.datum.startsWith(V.monat)&&fertig(a)).sort(byTime),sum=l=>l.reduce((s,a)=>s+Number(a.preis||0),0);
+ const G={};L.forEach(a=>{const k=kunde(obj(a.objekt_id)?.kunde_id);(G[k?.id||'']??={n:k?.name||'Ohne Kunde',l:[]}).l.push(a)});
+ const M=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);return iso(d)}),ohne=L.filter(a=>a.preis==null).length;
+ return`<div class="head"><h1>Abrechnung</h1><span class="sp"></span><select data-chg="monat" aria-label="Monat" style="width:auto">${M.map(d=>`<option value="${d.slice(0,7)}" ${d.startsWith(V.monat)?'selected':''}>${fmt(d,{month:'long',year:'numeric'})}</option>`).join('')}</select>${L.length?`<button class="btn line" data-act="csv">Als CSV</button>`:''}</div>
+ ${L.length?`<div class="figs drei narrow"><div><b>${chf(sum(L.filter(a=>!a.verrechnet))).slice(4)}</b>CHF offen</div><div><b>${chf(sum(L.filter(a=>a.verrechnet))).slice(4)}</b>CHF verrechnet</div><div class="${ohne?'hot':''}"><b>${ohne}</b>ohne Preis</div></div>
+ <div class="narrow">${Object.values(G).sort(by('n')).map(g=>`<section class="sec"><header><h2>${esc(g.n)}</h2><span class="num" style="margin-left:auto">${chf(sum(g.l))}</span></header><ul class="rows">${g.l.map(a=>`<li style="display:flex;gap:12px;align-items:center"><label class="check" style="padding:18px 0"><input type="checkbox" data-chg="verrechnet" data-id="${a.id}" ${a.verrechnet?'checked':''} aria-label="Verrechnet"><span></span></label><button class="row" data-act="auftrag" data-id="${a.id}"><div><h3 class="clip">${esc(obj(a.objekt_id)?.name)}</h3><p class="small soft clip">${dShort(a.datum)}, ${esc(a.leistung)}</p></div><span class="r num">${a.preis==null?'<span class="st late">Preis fehlt</span>':chf(a.preis)}</span></button></li>`).join('')}</ul></section>`).join('')}<p class="small soft">Haken setzen, sobald die Rechnung verschickt ist. Beträge so, wie sie beim Einsatz eingetragen wurden.</p></div>`:leer('Nichts abzurechnen','Hier erscheinen alle erledigten Einsätze des Monats, sortiert nach Kunde.')}`},
+
+checklisten(){return`<div class="head"><h1>Checklisten</h1><span class="sp"></span><button class="btn" data-act="vorlageNeu">${ic('plus')}Leistung anlegen</button><p>Jeder neue Einsatz bekommt automatisch die Liste seiner Leistung.</p></div><ul class="rows narrow">${S.vorlagen.map(v=>`<li><button class="row" data-act="vorlage" data-id="${esc(v.leistung)}"><div><h3>${esc(v.leistung)}</h3><p class="small soft clip">${esc(v.punkte.join(', '))}</p></div><span class="r soft num small">${v.punkte.length} Punkte</span></button></li>`).join('')}</ul>`},
+
+verlauf(){
+ let t='';return`<div class="head"><h1>Verlauf</h1><p>Jede Änderung wird automatisch festgehalten.</p></div><div class="narrow">${S.verlauf.length?S.verlauf.map(v=>{const d=iso(new Date(v.zeit)),k=d!==t?(t&&'</ul>')+`<p class="day">${dLong(d)}</p><ul class="rows">`:'';t=d;return k+vzeile(v)}).join('')+'</ul>':'<p class="soft">Noch keine Änderungen.</p>'}</div>`},
+
+mehr(){return`<div class="head"><h1>Mehr</h1></div><ul class="rows">${NAV.slice(4).map(([k,n])=>`<li><a class="row" href="#${k}">${ic(k)}<div><h3>${n}</h3></div>${k==='aufgaben'&&S.aufgaben.some(a=>!a.erledigt_am)?`<span class="r soft num">${S.aufgaben.filter(a=>!a.erledigt_am).length} offen</span>`:''}</a></li>`).join('')}<li><a class="row" href="../" target="_blank" rel="noopener">${ic('objekte')}<div><h3>Website ansehen</h3></div></a></li><li><button class="row" data-act="logout">${ic('out')}<div><h3>Abmelden</h3><p class="small soft">${esc(U?.email)}</p></div></button></li></ul>`}
+};
+function oListe(){
+ const s=V.suche.trim().toLowerCase(),t=today();
+ const L=S.objekte.filter(o=>(o.aktiv||V.alt||s)&&(!s||[o.name,o.strasse,o.ort,kunde(o.kunde_id)?.name].join(' ').toLowerCase().includes(s)));
+ return(L.length?`<ul class="rows">${L.map(o=>{const a=S.auftraege.filter(x=>x.objekt_id===o.id&&zaehlt(x)),n=a.filter(x=>x.datum>=t&&!fertig(x)).sort(byTime)[0],b=a.some(x=>x.status==='nacharbeit'||spaet(x));
+  return`<li><button class="row" data-act="objekt" data-id="${o.id}"><div><h3 class="clip">${esc(o.name)}</h3><p class="small soft clip">${esc([o.ort,kunde(o.kunde_id)?.name].filter(Boolean).join(', ')||'Ohne Adresse')}</p></div><span class="r">${!o.aktiv?'<span class="soft small">stillgelegt</span>':b?objStatus(a.filter(x=>x.status==='nacharbeit'||spaet(x))):n?`<span class="small soft num">${dLong(n.datum).split(',')[0]} ${hm(n.von)}</span>`:'<span class="small soft">nichts geplant</span>'}</span></button></li>`}).join('')}</ul>`:'<p class="soft">Nichts gefunden.</p>')+(S.objekte.some(o=>!o.aktiv)&&!s?`<button class="lnk" data-act="alt">${V.alt?'Stillgelegte ausblenden':'Stillgelegte anzeigen'}</button>`:'')}
+
+/* ---------- Anzeige ---------- */
+let U=null,wartet=false,letzte='';
+function render(){
+ const f=document.activeElement;if(f&&$('#main').contains(f)&&/^(INPUT|TEXTAREA)$/.test(f.tagName)&&f.type!=='checkbox'&&f.value&&letzte===seite()){wartet=true}
+ else{wartet=false;$('#main').innerHTML=SEITEN[seite()]()}
+ const s=seite(),off=S.aufgaben.filter(a=>!a.erledigt_am).length;
+ $('#side').innerHTML=`<img src="../assets/img/logo-light.svg" alt="Rheinigung">`+NAV.map(([k,n])=>`<a href="#${k}" ${s===k?'aria-current="page"':''}>${ic(k)}${n}${k==='aufgaben'&&off?`<span class="cnt">${off}</span>`:''}</a>`).join('')+`<span class="grow"></span><button class="out" data-act="logout">${ic('out')}Abmelden</button>`;
+ const mehr=!NAV.slice(0,4).some(n=>n[0]===s);
+ $('#tabs').innerHTML=[...NAV.slice(0,4),['mehr','Mehr']].map(([k,n])=>`<a href="#${k}" ${s===k||k==='mehr'&&mehr?'aria-current="page"':''}>${ic(k)}${n}</a>`).join('');
+ document.title=(NAV.find(n=>n[0]===s)?.[1]||'Mehr')+' – Rheinigung Büro';
+ if(DL.sicht)DL.sicht();
+ letzte=s;
+}
+const DL={sicht:null};
+function dlg(html,sicht){DL.sicht=sicht||null;const y=$('#dlgIn .db')?.scrollTop;$('#dlgIn').innerHTML=html;if(!$('#dlg').open)$('#dlg').showModal();else if(sicht&&y)$('#dlgIn .db').scrollTop=y}
+const zu=()=>{DL.sicht=null;$('#dlg').close()};
+const kopf=(t,s)=>`<div class="dh"><div><h2>${t}</h2>${s?`<p class="soft">${s}</p>`:''}</div><button class="icon" type="button" data-act="zu" aria-label="Schliessen">${ic('x')}</button></div>`;
+function ask(titel,text,opts){return new Promise(r=>{const d=$('#ask');d.innerHTML=`<h2>${esc(titel)}</h2><p>${esc(text)}</p><div class="acts">${opts.map(([k,n,c])=>`<button class="btn ${c||''}" data-k="${k}">${esc(n)}</button>`).join('')}<button class="btn line" data-k="">Abbrechen</button></div>`;
+ d.onclick=e=>{const b=e.target.closest('[data-k]');if(b){d.close();r(b.dataset.k)}};d.oncancel=()=>r('');d.showModal()})}
+
+/* Einsatz ansehen */
+function zeigAuftrag(id){
+ const a=S.auftraege.find(x=>x.id===id);if(!a)return $('#dlg').open&&zu();
+ const o=obj(a.objekt_id),k=kunde(o?.kunde_id),n=a.checkliste.filter(c=>c.ok).length;
+ const B={geplant:[['laeuft','Einsatz starten']],laeuft:[['erledigt','Als erledigt melden']],erledigt:[['abgenommen','Abgenommen'],['nacharbeit','Nacharbeit nötig','line']],nacharbeit:[['erledigt','Nacharbeit erledigt']],abgenommen:[],abgesagt:[['geplant','Wieder einplanen']]}[a.status];
+ const z=t=>new Date(t).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});
+ dlg(kopf(esc(o?.name),`${esc(a.leistung)}`)+`<div class="db">${st(a)}
+ <dl class="kv"><div><dt>Wann</dt><dd class="num">${dLong(a.datum)}, ${hm(a.von)} – ${hm(a.bis)}${a.serie_id?' (Serie)':''}${a.begonnen_am?`\nGestartet ${z(a.begonnen_am)}${a.beendet_am?`, fertig ${z(a.beendet_am)}`:''}`:''}</dd></div>
+ <div><dt>Team</dt><dd>${esc(namen(a))||'Noch niemand eingeteilt'}</dd></div>
+ ${adr(o)?`<div><dt>Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr(o))}" target="_blank" rel="noopener">${esc(adr(o))}</a></dd></div>`:''}
+ ${o?.schluessel?`<div><dt>Schlüssel</dt><dd>${esc(o.schluessel)}</dd></div>`:''}
+ ${k?`<div><dt>Kunde</dt><dd>${esc([k.name,k.kontakt].filter(Boolean).join(', '))}${k.telefon?`\n<a href="tel:${esc(k.telefon.replace(/[^\d+]/g,''))}">${esc(k.telefon)}</a>`:''}</dd></div>`:''}
+ <div><dt>Preis</dt><dd class="num">${a.preis==null?'Nicht eingetragen':chf(a.preis)}${a.verrechnet?', verrechnet':''}</dd></div>
+ ${o?.notiz?`<div><dt>Zum Objekt</dt><dd>${esc(o.notiz)}</dd></div>`:''}${a.notiz?`<div><dt>Notiz</dt><dd>${esc(a.notiz)}</dd></div>`:''}</dl>
+ ${a.checkliste.length?`<h3>Checkliste <span class="soft num">${n} von ${a.checkliste.length}</span></h3><div class="bar"><i style="width:${n/a.checkliste.length*100}%"></i></div><div>${a.checkliste.map((c,i)=>`<label class="check"><input type="checkbox" data-chg="punkt" data-id="${a.id}" data-i="${i}" ${c.ok?'checked':''}><span>${esc(c.t)}</span></label>`).join('')}</div>`:''}
+ <p style="display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px"><button class="lnk" data-act="protokoll" data-id="${a.id}">Protokoll teilen</button>${a.status==='geplant'?`<button class="lnk" data-act="status" data-id="${a.id}" data-v="abgesagt">Absagen</button>`:''}${a.status==='abgenommen'||a.status==='laeuft'?`<button class="lnk" data-act="status" data-id="${a.id}" data-v="${a.status==='laeuft'?'geplant':'erledigt'}">Schritt zurück</button>`:''}<button class="lnk" style="color:var(--warn)" data-act="auftragWeg" data-id="${a.id}">Löschen</button></p></div>
+ <div class="df">${B.map(([v,t,c])=>`<button class="btn ${c||''}" data-act="status" data-id="${a.id}" data-v="${v}">${t}</button>`).join('')}<button class="btn line" data-act="auftragBearb" data-id="${a.id}">Bearbeiten</button></div>`,()=>zeigAuftrag(id))}
+
+/* Einsatz planen */
+function formAuftrag(a){
+ const neu=!a.id;if(!S.objekte.length){toast('Lege zuerst ein Objekt an');return formObjekt({})}
+ const opt=S.objekte.filter(o=>o.aktiv||o.id===a.objekt_id);
+ const leist=S.vorlagen.map(v=>v.leistung);if(a.leistung&&!leist.includes(a.leistung))leist.push(a.leistung);
+ dlg(`<form data-form="auftrag" data-id="${a.id||''}">`+kopf(neu?'Einsatz planen':'Einsatz bearbeiten')+`<div class="db">
+ <label class="f" style="margin-top:0"><span>Objekt</span><select name="objekt_id" required><option value="">Bitte wählen</option>${opt.map(o=>`<option value="${o.id}" ${o.id===a.objekt_id?'selected':''}>${esc(o.name)}${o.ort?', '+esc(o.ort):''}</option>`).join('')}</select></label>
+ <label class="f"><span>Leistung</span><select name="leistung">${leist.map(l=>`<option ${l===a.leistung?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+ <div class="three"><label class="f"><span>Datum</span><input type="date" name="datum" required value="${a.datum||today()}"></label><label class="f"><span>Von</span><input type="time" name="von" required value="${hm(a.von)||'08:00'}"></label><label class="f"><span>Bis</span><input type="time" name="bis" required value="${hm(a.bis)||'11:00'}"></label></div>
+ ${neu?`<div class="two"><label class="f"><span>Wiederholen</span><select name="rhythmus"><option value="">Einmalig</option><option value="w1">Jede Woche</option><option value="w2">Alle zwei Wochen</option><option value="m">Jeden Monat</option><option value="wt">Montag bis Freitag</option></select></label><label class="f" id="serieBis" hidden><span>Bis und mit</span><input type="date" name="serie_bis" value="${plus(a.datum||today(),91)}"></label></div>`:''}
+ <fieldset class="f"><div class="fh"><span>Team</span>${S.team.length?`<button type="button" class="lnk" data-act="vorschlag">Vorschlagen</button>`:''}</div><div class="pick" id="pick"></div></fieldset>
+ <label class="f"><span>Preis in CHF, ohne MWST</span><input name="preis" type="number" inputmode="decimal" min="0" step="0.05" value="${a.preis??''}"></label>
+ <label class="f"><span>Notiz</span><textarea name="notiz" maxlength="4000">${esc(a.notiz)}</textarea></label>
+ ${a.serie_id?`<label class="check" style="margin-top:12px"><input type="checkbox" name="folge"><span style="color:inherit">Zeit, Team, Leistung, Preis und Notiz auch für alle folgenden Einsätze dieser Serie übernehmen</span></label>`:''}
+ <p class="err" hidden></p></div><div class="df"><button class="btn">${neu?'Einplanen':'Speichern'}</button><button type="button" class="btn line" data-act="zu">Abbrechen</button></div></form>`);
+ const f=$('#dlg form');f.addEventListener('input',()=>f.querySelector('.err').hidden=true);f._team=new Set(a.team||[]);pickTeam(f);
+ f.addEventListener('change',e=>{const n=e.target.name;
+  if(n==='team'){e.target.checked?f._team.add(e.target.value):f._team.delete(e.target.value);return}
+  if(n==='rhythmus')$('#serieBis').hidden=!e.target.value;
+  if(['datum','von','bis'].includes(n))pickTeam(f);
+  if(n==='objekt_id'&&neu){const l=S.auftraege.filter(x=>x.objekt_id===f.objekt_id.value&&zaehlt(x)).sort(byTime).pop();if(l){f.leistung.value=l.leistung;if(!f.preis.value&&l.preis!=null)f.preis.value=l.preis;f.von.value=hm(l.von);f.bis.value=hm(l.bis);pickTeam(f)}}});
+}
+const belegt=(f,id)=>S.auftraege.find(x=>x.team.includes(id)&&kollision(x,{id:f.dataset.id,datum:f.datum.value,von:f.von.value,bis:f.bis.value,status:'geplant'}));
+const wochenMin=(id,tag,ausser)=>{const m=mon(tag),e=plus(m,6);return S.auftraege.filter(a=>a.id!==ausser&&zaehlt(a)&&a.datum>=m&&a.datum<=e&&a.team.includes(id)).reduce((s,a)=>s+mins(a),0)};
+function pickTeam(f){const T=S.team.filter(t=>t.aktiv||f._team.has(t.id));
+ $('#pick').innerHTML=T.length?T.map(t=>{const b=f.datum.value&&belegt(f,t.id);return`<label class="${b?'busy':''}"><input type="checkbox" name="team" value="${t.id}" ${f._team.has(t.id)?'checked':''}><span>${esc(t.name)}<small>${b?'besetzt '+hm(b.von)+' – '+hm(b.bis):f.datum.value?hrs(wochenMin(t.id,f.datum.value,f.dataset.id))+' diese Woche':''}</small></span></label>`}).join(''):'<p class="soft small">Noch niemand im Team angelegt.</p>'}
+/* Vorschlag: wer das Objekt kennt und frei ist, sonst wer am wenigsten Stunden hat */
+function vorschlag(){const f=$('#dlg form'),l=S.auftraege.filter(x=>x.objekt_id===f.objekt_id.value&&zaehlt(x)&&x.team.length&&x.id!==f.dataset.id).sort(byTime).pop(),n=l?l.team.length:1;
+ const frei=S.team.filter(t=>t.aktiv&&!belegt(f,t.id)).map(t=>({t,k:l?.team.includes(t.id)?0:1,h:wochenMin(t.id,f.datum.value,f.dataset.id)/((+t.pensum||1)*60)})).sort((a,b)=>a.k-b.k||a.h-b.h);
+ if(!frei.length)return toast('Zu dieser Zeit ist niemand frei');
+ f._team=new Set(frei.slice(0,n).map(x=>x.t.id));pickTeam(f);toast(frei[0].k===0?'Kennt das Objekt und ist frei':'Frei und am wenigsten ausgelastet')}
+function termine(start,r,bis){const out=[];if(!r)return[start];let i=0;const s=D(start);
+ while(out.length<200){let d;if(r==='wt'){d=plus(start,i);if([0,6].includes(D(d).getDay())){i++;if(d>bis)break;continue}}
+  else if(r==='m'){const e=new Date(s.getFullYear(),s.getMonth()+i+1,0).getDate();d=iso(new Date(s.getFullYear(),s.getMonth()+i,Math.min(s.getDate(),e)))}
+  else d=plus(start,i*(r==='w2'?14:7));
+  if(d>bis)break;out.push(d);i++}
+ return out}
+const punkte=l=>(S.vorlagen.find(v=>v.leistung===l)?.punkte||[]).map(t=>({t,ok:false}));
+
+/* Objekt */
+function zeigObjekt(id){
+ const o=obj(id);if(!o)return $('#dlg').open&&zu();
+ const k=kunde(o.kunde_id),L=S.auftraege.filter(a=>a.objekt_id===id).sort(byTime),t=today(),n=L.filter(a=>a.datum>=t&&!fertig(a)).slice(0,6),v=L.filter(a=>a.datum<t||fertig(a)).reverse().slice(0,6);
+ dlg(kopf(esc(o.name),esc([o.flaeche&&o.flaeche.toLocaleString('de-CH')+' m²',!o.aktiv&&'stillgelegt'].filter(Boolean).join(', ')))+`<div class="db"><dl class="kv" style="margin-top:0">
+ ${adr(o)?`<div><dt>Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr(o))}" target="_blank" rel="noopener">${esc(adr(o))}</a></dd></div>`:''}
+ ${k?`<div><dt>Kunde</dt><dd>${esc([k.name,k.kontakt].filter(Boolean).join(', '))}${k.telefon?`\n<a href="tel:${esc(k.telefon.replace(/[^\d+]/g,''))}">${esc(k.telefon)}</a>`:''}${k.email?`\n<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`:''}</dd></div>`:''}
+ <div><dt>Schlüssel</dt><dd>${esc(o.schluessel)||'Nichts eingetragen'}</dd></div>${o.notiz?`<div><dt>Notiz</dt><dd>${esc(o.notiz)}</dd></div>`:''}</dl>
+ <h3 style="margin:24px 0 8px">Als Nächstes</h3>${n.length?`<ul class="rows">${n.map(a=>zeile(a,1)).join('')}</ul>`:'<p class="soft">Nichts geplant.</p>'}
+ ${v.length?`<h3 style="margin:24px 0 8px">Bisher</h3><ul class="rows">${v.map(a=>zeile(a,1)).join('')}</ul>`:''}
+ <p style="display:flex;gap:20px;margin-top:12px"><button class="lnk" data-act="objektAktiv" data-id="${id}">${o.aktiv?'Stilllegen':'Wieder aktivieren'}</button>${L.length?'':`<button class="lnk" style="color:var(--warn)" data-act="objektWeg" data-id="${id}">Löschen</button>`}</p></div>
+ <div class="df"><button class="btn" data-act="auftragNeu" data-o="${id}" data-d="${t}">${ic('plus')}Einsatz planen</button><button class="btn line" data-act="objektBearb" data-id="${id}">Bearbeiten</button></div>`,()=>zeigObjekt(id))}
+function formObjekt(o){const k=kunde(o.kunde_id)||{};
+ dlg(`<form data-form="objekt" data-id="${o.id||''}">`+kopf(o.id?'Objekt bearbeiten':'Objekt anlegen')+`<div class="db">
+ <label class="f" style="margin-top:0"><span>Bezeichnung</span><input name="name" required maxlength="120" placeholder="z. B. Treppenhaus Bahnhofstrasse 12" value="${esc(o.name)}"></label>
+ <label class="f"><span>Strasse und Nummer</span><input name="strasse" maxlength="160" value="${esc(o.strasse)}"></label>
+ <div class="two"><label class="f"><span>PLZ und Ort</span><input name="ort" maxlength="120" value="${esc(o.ort)}"></label><label class="f"><span>Fläche in m²</span><input name="flaeche" type="number" inputmode="numeric" min="1" max="1000000" value="${o.flaeche??''}"></label></div>
+ <label class="f"><span>Schlüssel</span><input name="schluessel" maxlength="200" placeholder="z. B. Nr. 14, im Büro" value="${esc(o.schluessel)}"></label>
+ <label class="f"><span>Notiz zum Objekt</span><textarea name="notiz" maxlength="4000" placeholder="z. B. Alarm, Parkplatz, heikle Böden">${esc(o.notiz)}</textarea></label>
+ <h3 style="margin-top:28px">Kunde</h3><p class="small soft">Derselbe Name verbindet mehrere Objekte mit einem Kunden.</p>
+ <label class="f"><span>Name oder Firma</span><input name="k_name" list="kl" maxlength="120" autocomplete="off" value="${esc(k.name)}"><datalist id="kl">${S.kunden.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist></label>
+ <label class="f"><span>Ansprechperson</span><input name="k_kontakt" maxlength="120" value="${esc(k.kontakt)}"></label>
+ <div class="two"><label class="f"><span>Telefon</span><input name="k_telefon" type="tel" maxlength="60" value="${esc(k.telefon)}"></label><label class="f"><span>E-Mail</span><input name="k_email" type="email" maxlength="160" value="${esc(k.email)}"></label></div>
+ <p class="err" hidden></p></div><div class="df"><button class="btn">Speichern</button><button type="button" class="btn line" data-act="zu">Abbrechen</button></div></form>`);
+ const f=$('#dlg form');f.k_name.addEventListener('change',()=>{const x=S.kunden.find(x=>x.name.toLowerCase()===f.k_name.value.trim().toLowerCase());if(x)['kontakt','telefon','email'].forEach(n=>f['k_'+n].value=x[n]||'')})}
+
+/* Team */
+function zeigPerson(id){
+ const t=mit(id);if(!t)return $('#dlg').open&&zu();
+ const h=today(),L=S.auftraege.filter(a=>zaehlt(a)&&a.team.includes(id)&&a.datum>=h&&a.datum<=plus(h,13)).sort(byTime),m=h.slice(0,7),mo=S.auftraege.filter(a=>fertig(a)&&a.team.includes(id)&&a.datum.startsWith(m)).reduce((s,a)=>s+mins(a),0);
+ dlg(kopf(esc(t.name),t.aktiv?'':'inaktiv')+`<div class="db"><dl class="kv" style="margin-top:0"><div><dt>Telefon</dt><dd>${t.telefon?`<a href="tel:${esc(t.telefon.replace(/[^\d+]/g,''))}">${esc(t.telefon)}</a>`:'Nichts eingetragen'}</dd></div><div><dt>Pensum</dt><dd class="num">${hrs(t.pensum*60)} pro Woche</dd></div><div><dt>${fmt(h,{month:'long'})}</dt><dd class="num">${hrs(mo)} erledigt (nach Plan)</dd></div></dl>
+ <h3 style="margin:24px 0 8px">Nächste zwei Wochen</h3>${L.length?`<ul class="rows">${L.map(a=>zeile(a,1)).join('')}</ul>`:'<p class="soft">Nicht eingeteilt.</p>'}
+ <p style="display:flex;gap:20px;margin-top:12px"><button class="lnk" data-act="personAktiv" data-id="${id}">${t.aktiv?'Auf inaktiv setzen':'Wieder aktivieren'}</button></p></div>
+ <div class="df"><button class="btn" data-act="planTeilen" data-id="${id}" ${L.length?'':'disabled'}>Einsatzplan teilen</button><button class="btn line" data-act="personBearb" data-id="${id}">Bearbeiten</button></div>`,()=>zeigPerson(id))}
+const formPerson=t=>dlg(`<form data-form="person" data-id="${t.id||''}">`+kopf(t.id?'Person bearbeiten':'Person anlegen')+`<div class="db"><label class="f" style="margin-top:0"><span>Name</span><input name="name" required maxlength="80" value="${esc(t.name)}"></label><label class="f"><span>Telefon</span><input name="telefon" type="tel" maxlength="60" value="${esc(t.telefon)}"></label><label class="f"><span>Pensum in Stunden pro Woche</span><input name="pensum" type="number" inputmode="decimal" min="0" max="80" step="0.5" required value="${t.pensum??42}"></label><p class="err" hidden></p></div><div class="df"><button class="btn">Speichern</button><button type="button" class="btn line" data-act="zu">Abbrechen</button></div></form>`);
+const formAufgabe=a=>dlg(`<form data-form="aufgabe" data-id="${a.id}">`+kopf('Aufgabe')+`<div class="db"><label class="f" style="margin-top:0"><span>Was ist zu tun</span><input name="titel" required maxlength="200" value="${esc(a.titel)}"></label><label class="f"><span>Bis wann</span><input name="faellig" type="date" value="${a.faellig||''}"></label><label class="f"><span>Wer</span><select name="team_id"><option value="">Offen</option>${S.team.filter(t=>t.aktiv||t.id===a.team_id).map(t=>`<option value="${t.id}" ${t.id===a.team_id?'selected':''}>${esc(t.name)}</option>`).join('')}</select></label><label class="f"><span>Objekt</span><select name="objekt_id"><option value="">Keines</option>${S.objekte.filter(o=>o.aktiv||o.id===a.objekt_id).map(o=>`<option value="${o.id}" ${o.id===a.objekt_id?'selected':''}>${esc(o.name)}</option>`).join('')}</select></label><button type="button" class="lnk" style="color:var(--warn);margin-top:12px" data-act="aufgabeWeg" data-id="${a.id}">Löschen</button><p class="err" hidden></p></div><div class="df"><button class="btn">Speichern</button><button type="button" class="btn line" data-act="zu">Abbrechen</button></div></form>`);
+const formVorlage=v=>dlg(`<form data-form="vorlage" data-id="${esc(v.leistung||'')}">`+kopf(v.leistung?esc(v.leistung):'Leistung anlegen')+`<div class="db">${v.leistung?'':`<label class="f" style="margin-top:0"><span>Leistung</span><input name="leistung" required maxlength="80"></label>`}<label class="f"><span>Punkte, einer pro Zeile</span><textarea name="punkte" style="min-height:300px">${esc((v.punkte||[]).join('\n'))}</textarea></label><p class="small soft" style="margin-top:8px">Gilt für neue Einsätze. Bereits geplante behalten ihre Liste.</p>${v.leistung?`<button type="button" class="lnk" style="color:var(--warn)" data-act="vorlageWeg" data-id="${esc(v.leistung)}">Leistung löschen</button>`:''}<p class="err" hidden></p></div><div class="df"><button class="btn">Speichern</button><button type="button" class="btn line" data-act="zu">Abbrechen</button></div></form>`);
+
+/* ---------- Aktionen ---------- */
+async function teilen(titel,text){if(navigator.share){try{await navigator.share({title:titel,text})}catch(e){if(e.name!=='AbortError')throw e}}else{await navigator.clipboard.writeText(text);toast('Kopiert')}}
+const f0=v=>{v=String(v??'').trim();return v||null};
+const AK={
+ zu,logout:async()=>{await sb.auth.signOut({scope:'local'});location.reload()},
+ zeit:e=>{V.zeit=e.dataset.v;render()},alt:()=>{V.alt=!V.alt;render()},
+ woche:e=>{const n=+e.dataset.n;V.tag=n?plus(V.tag,n):today();render()},tag:e=>{V.tag=e.dataset.d;render()},
+ auftrag:e=>zeigAuftrag(e.dataset.id),auftragNeu:e=>formAuftrag({datum:e.dataset.d,objekt_id:e.dataset.o,team:e.dataset.t?[e.dataset.t]:[]}),auftragBearb:e=>formAuftrag(S.auftraege.find(a=>a.id===e.dataset.id)),
+ vorschlag,
+ async status(e){const a=S.auftraege.find(x=>x.id===e.dataset.id),v=e.dataset.v,r={status:v};
+  if(v==='erledigt'&&a.status!=='abgenommen'){const o=a.checkliste.filter(c=>!c.ok).length;if(o&&!await ask('Checkliste noch offen',`${o} ${o===1?'Punkt ist':'Punkte sind'} nicht abgehakt.`,[['ja','Trotzdem erledigt melden']]))return}
+  if(v==='laeuft')r.begonnen_am=new Date().toISOString();if(v==='geplant'){r.begonnen_am=null;r.beendet_am=null}if(v==='erledigt'&&a.status==='laeuft')r.beendet_am=new Date().toISOString();
+  await speichern('auftraege',r,a.id)},
+ async auftragWeg(e){const a=S.auftraege.find(x=>x.id===e.dataset.id),n=a.serie_id?S.auftraege.filter(x=>x.serie_id===a.serie_id&&x.datum>a.datum&&x.status==='geplant').length:0;
+  const k=await ask('Einsatz löschen?','Das lässt sich nicht rückgängig machen.',[['1','Nur diesen löschen','line bad'],...(n?[['n',`Diesen und ${n} folgende löschen`,'line bad']]:[])]);if(!k)return;
+  if(k==='n'){await q(sb.from('buero_auftraege').delete().eq('serie_id',a.serie_id).gt('datum',a.datum).eq('status','geplant'));S.auftraege=S.auftraege.filter(x=>!(x.serie_id===a.serie_id&&x.datum>a.datum&&x.status==='geplant'))}
+  zu();await weg('auftraege',a.id);toast('Gelöscht')},
+ async protokoll(e){const a=S.auftraege.find(x=>x.id===e.dataset.id),o=obj(a.objekt_id);await teilen('Reinigungsprotokoll',`Reinigungsprotokoll Rheinigung\n${o.name}${adr(o)?'\n'+adr(o):''}\n${a.leistung}, ${dShort(a.datum)}, ${hm(a.von)} – ${hm(a.bis)}\nStatus: ${ST[a.status][0]}\n\n${a.checkliste.map(c=>(c.ok?'[x] ':'[ ] ')+c.t).join('\n')}`)},
+ objekt:e=>zeigObjekt(e.dataset.id),objektNeu:()=>formObjekt({}),objektBearb:e=>formObjekt(obj(e.dataset.id)),
+ async objektAktiv(e){const o=obj(e.dataset.id);await speichern('objekte',{aktiv:!o.aktiv},o.id)},
+ async objektWeg(e){if(await ask('Objekt löschen?',obj(e.dataset.id).name,[['1','Löschen','line bad']])){zu();await weg('objekte',e.dataset.id)}},
+ person:e=>zeigPerson(e.dataset.id),teamNeu:()=>formPerson({}),personBearb:e=>formPerson(mit(e.dataset.id)),
+ async personAktiv(e){const t=mit(e.dataset.id);await speichern('team',{aktiv:!t.aktiv},t.id)},
+ async planTeilen(e){const t=mit(e.dataset.id),h=today(),L=S.auftraege.filter(a=>zaehlt(a)&&!fertig(a)&&a.team.includes(t.id)&&a.datum>=h&&a.datum<=plus(h,13)).sort(byTime);let d='';
+  await teilen('Einsatzplan '+t.name,'Einsatzplan '+t.name+'\n'+L.map(a=>{const o=obj(a.objekt_id),k=a.datum!==d?`\n${fmt(a.datum,{weekday:'long',day:'numeric',month:'long'})}\n`:'';d=a.datum;return`${k}${hm(a.von)} – ${hm(a.bis)} ${o.name}, ${a.leistung}${adr(o)?'\n'+adr(o):''}`}).join('\n'))},
+ aufgabe:e=>formAufgabe(S.aufgaben.find(a=>a.id===e.dataset.id)),async aufgabeWeg(e){if(await ask('Aufgabe löschen?','Das lässt sich nicht rückgängig machen.',[['1','Löschen','line bad']])){zu();await weg('aufgaben',e.dataset.id)}},
+ vorlageNeu:()=>formVorlage({}),vorlage:e=>formVorlage(S.vorlagen.find(v=>v.leistung===e.dataset.id)),
+ async vorlageWeg(e){const l=e.dataset.id;if(await ask('Leistung löschen?','Geplante Einsätze behalten ihre Checkliste.',[['1','Löschen','line bad']])){await q(sb.from('buero_vorlagen').delete().eq('leistung',l));S.vorlagen=S.vorlagen.filter(v=>v.leistung!==l);zu();render()}},
+ csv(){const c=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  const L=S.auftraege.filter(a=>a.datum.startsWith(V.monat)&&fertig(a)).sort(byTime),r=[['Datum','Kunde','Objekt','Leistung','Von','Bis','Preis CHF','Verrechnet'],...L.map(a=>[dShort(a.datum),kunde(obj(a.objekt_id)?.kunde_id)?.name,obj(a.objekt_id)?.name,a.leistung,hm(a.von),hm(a.bis),a.preis==null?'':Number(a.preis).toFixed(2),a.verrechnet?'ja':'nein'])];
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(z=>z.map(c).join(';')).join('\r\n')],{type:'text/csv'}));l.download=`Abrechnung ${V.monat}.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5e3)},
+ beispiel,async beispielWeg(){if(!await ask('Beispieldaten entfernen?','Alle mitgelieferten Beispiele verschwinden. Deine eigenen Einträge bleiben.',[['1','Entfernen','line bad']]))return;
+  const echt=S.auftraege.some(a=>!a.beispiel&&obj(a.objekt_id)?.beispiel);if(echt)return toast('Du hast eigene Einsätze auf Beispiel-Objekten. Lösche zuerst diese.');
+  for(const t of['aufgaben','auftraege','objekte','team','kunden','verlauf'])await q(sb.from('buero_'+t).delete().eq('beispiel',true));await laden();render();toast('Beispieldaten entfernt')}
+};
+const CH={
+ async punkt(e){const a=S.auftraege.find(x=>x.id===e.dataset.id),c=a.checkliste.map((p,i)=>i===+e.dataset.i?{...p,ok:e.checked}:p);a.checkliste=c;render();
+  try{await q(sb.from('buero_auftraege').update({checkliste:c}).eq('id',a.id))}catch(x){fehler(x);await laden();render()}},
+ async aufgabeOk(e){await speichern('aufgaben',{erledigt_am:e.checked?new Date().toISOString():null},e.dataset.id)},
+ async verrechnet(e){await speichern('auftraege',{verrechnet:e.checked},e.dataset.id)},
+ monat(e){V.monat=e.value;render()}
+};
+const FO={
+ async auftrag(f,id){
+  if(f.bis.value<=f.von.value)throw{hint:'Das Ende muss nach dem Beginn liegen.'};
+  const team=[...f._team],r={objekt_id:f.objekt_id.value,leistung:f.leistung.value,datum:f.datum.value,von:f.von.value,bis:f.bis.value,team,preis:f.preis.value===''?null:+f.preis.value,notiz:f0(f.notiz.value)};
+  if(id){const a=S.auftraege.find(x=>x.id===id),neuL=a.leistung!==r.leistung;if(neuL)r.checkliste=punkte(r.leistung);
+   if(f.folge?.checked){const{datum,objekt_id,...rest}=r;await q(sb.from('buero_auftraege').update(rest).eq('serie_id',a.serie_id).gt('datum',a.datum).eq('status','geplant'));S.auftraege.forEach(x=>{if(x.serie_id===a.serie_id&&x.datum>a.datum&&x.status==='geplant')Object.assign(x,rest)})}
+   await speichern('auftraege',r,id);zeigAuftrag(id);toast('Gespeichert');return}
+  const rh=f.rhythmus.value,T=termine(r.datum,rh,f.serie_bis.value||r.datum);if(!T.length)throw{hint:'In diesem Zeitraum liegt kein Termin.'};
+  const sid=T.length>1?crypto.randomUUID():null;
+  const d=await q(sb.from('buero_auftraege').insert(T.map((x,i)=>({...r,datum:x,checkliste:punkte(r.leistung),serie_id:sid,serie_nr:sid?i+1:null}))).select());
+  d.forEach(x=>put('auftraege',x));V.tag=T[0];await verlaufNeu();zu();render();toast(d.length>1?d.length+' Einsätze eingeplant':'Einsatz eingeplant')},
+ async objekt(f,id){
+  let kid=null;const n=f.k_name.value.trim();
+  if(n){const k={name:n,kontakt:f0(f.k_kontakt.value),telefon:f0(f.k_telefon.value),email:f0(f.k_email.value)},x=S.kunden.find(x=>x.name.toLowerCase()===n.toLowerCase());
+   kid=x&&['name','kontakt','telefon','email'].every(y=>(x[y]||null)===k[y])?x.id:(await speichern('kunden',k,x?.id)).id}
+  const o=await speichern('objekte',{name:f.name.value.trim(),strasse:f0(f.strasse.value),ort:f0(f.ort.value),flaeche:f.flaeche.value?+f.flaeche.value:null,schluessel:f0(f.schluessel.value),notiz:f0(f.notiz.value),kunde_id:kid},id);S.objekte.sort(by('name'));zeigObjekt(o.id);toast('Gespeichert')},
+ async person(f,id){const t=await speichern('team',{name:f.name.value.trim(),telefon:f0(f.telefon.value),pensum:+f.pensum.value},id);S.team.sort(by('name'));render();id?zeigPerson(t.id):zu();toast('Gespeichert')},
+ async aufgabe(f,id){await speichern('aufgaben',{titel:f.titel.value.trim(),faellig:f.faellig.value||null,team_id:f.team_id.value||null,objekt_id:f.objekt_id.value||null},id);zu();toast('Gespeichert')},
+ async aufgabeSchnell(f){const t=f.titel.value.trim();if(!t)return;f.titel.value='';await speichern('aufgaben',{titel:t});$('[data-form=aufgabeSchnell] input')?.focus()},
+ async vorlage(f,id){const p=f.punkte.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,60);
+  if(id){const r=await q(sb.from('buero_vorlagen').update({punkte:p}).eq('leistung',id).select().single());S.vorlagen=S.vorlagen.map(v=>v.leistung===id?r:v)}
+  else{const l=f.leistung.value.trim();if(S.vorlagen.some(v=>v.leistung.toLowerCase()===l.toLowerCase()))throw{hint:'Diese Leistung gibt es schon.'};S.vorlagen.push(await q(sb.from('buero_vorlagen').insert({leistung:l,punkte:p,sortierung:99}).select().single()))}
+  zu();render();toast('Gespeichert')}
+};
+
+/* Beispieldaten: erfunden, alle Zeilen mit beispiel=true markiert */
+async function beispiel(){
+ const b={beispiel:true},ins=(t,r)=>q(sb.from('buero_'+t).insert(r.map(x=>({...x,...b}))).select());
+ const K=await ins('kunden',[{name:'Muster Verwaltung AG',kontakt:'Frau Beispiel'},{name:'Praxis Musterhof',kontakt:null},{name:'Familie Muster',kontakt:null}]),k=n=>K.find(x=>x.name.includes(n)).id;
+ const O=await ins('objekte',[{name:'Treppenhaus Musterweg 4',strasse:null,ort:'Altstätten',flaeche:180,schluessel:'Nr. 4',kunde_id:k('Verwaltung')},{name:'Treppenhaus Musterweg 6',strasse:null,ort:'Altstätten',flaeche:180,schluessel:'Nr. 6',kunde_id:k('Verwaltung')},{name:'Praxis Musterhof',strasse:null,ort:'Heerbrugg',flaeche:240,schluessel:'Nr. 11, Alarm beachten',kunde_id:k('Praxis')},{name:'4½-Zimmer-Wohnung Muster',strasse:null,ort:'Widnau',flaeche:112,schluessel:null,kunde_id:k('Familie')}]),o=n=>O.find(x=>x.name.includes(n)).id;
+ const T=await ins('team',[{name:'Anna B.',telefon:null,pensum:42},{name:'Boris B.',telefon:null,pensum:30},{name:'Clara B.',telefon:null,pensum:20}]),t=n=>T.find(x=>x.name.startsWith(n)).id;
+ const m=mon(today()),h=today(),A=[];
+ const a=(ob,l,d,v,bi,te,pr)=>{const s=d<h?'abgenommen':'geplant',c=punkte(l).map(x=>({...x,ok:s!=='geplant'}));A.push({objekt_id:o(ob),leistung:l,datum:d,von:v,bis:bi,team:te.map(t),preis:pr,status:s,checkliste:c})};
+ for(const w of[-7,0,7]){for(let i=0;i<5;i++)a('Praxis','Büro- & Praxisreinigung',plus(m,w+i),'18:00','20:00',[i%2?'Boris':'Anna'],120);a('Musterweg 4','Treppenhausreinigung',plus(m,w+1),'08:00','10:00',['Clara'],95);a('Musterweg 6','Treppenhausreinigung',plus(m,w+1),'10:15','12:15',['Clara'],95)}
+ a('Wohnung','Umzugsreinigung',plus(h,2),'08:00','15:00',['Anna','Boris'],890);a('Musterweg 4','Fensterreinigung',plus(h,3),'13:00','16:00',[],240);
+ const g=A.filter(x=>x.datum<h).sort(byTime);if(g.length){const x=g.at(-1);x.status='geplant';x.checkliste.forEach(c=>c.ok=false)}if(g.length>2)g.at(-3).status='nacharbeit';
+ await ins('auftraege',A);await ins('aufgaben',[{titel:'Mikrofasertücher bestellen',faellig:plus(h,1),team_id:t('Anna'),objekt_id:null},{titel:'Offerte Fensterreinigung nachfassen',faellig:plus(h,-1),team_id:null,objekt_id:null},{titel:'Schlüssel Nr. 6 nachmachen',faellig:null,team_id:null,objekt_id:o('Musterweg 6')}]);
+ await laden();render();toast('Beispieldaten geladen')}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=AK[b.dataset.act];if(!f)return;b.disabled=true;try{await f(b)}catch(x){fehler(x)}finally{b.disabled=false}});
+document.addEventListener('change',async e=>{const f=CH[e.target.dataset?.chg];if(f)try{await f(e.target)}catch(x){fehler(x);render()}});
+document.addEventListener('input',e=>{if(e.target.id==='suche'){V.suche=e.target.value;$('#oliste').innerHTML=oListe()}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(wartet)render()},150));
+document.addEventListener('submit',async e=>{const f=e.target,h=FO[f.dataset.form];if(!h)return;e.preventDefault();const b=f.querySelector('.btn:not([type=button])'),er=f.querySelector('.err');b.disabled=true;if(er)er.hidden=true;
+ try{await h(f,f.dataset.id||undefined)}catch(x){if(er&&x.hint&&!x.message){er.textContent=x.hint;er.hidden=false;er.scrollIntoView({block:'nearest'})}else fehler(x)}finally{b.disabled=false}});
+$('#dlg').addEventListener('close',()=>DL.sicht=null);
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')&&!$('#dlg form'))zu()});
+addEventListener('hashchange',()=>{if(!U)return;letzte='';if($('#dlg').open)zu();render();scrollTo(0,0);$('#main').focus({preventScroll:true})});
+
+/* ---------- Anmeldung ---------- */
+const logo='<img src="../assets/img/logo.svg" alt="Rheinigung">';
+function login(){$('#app').hidden=true;$('#gate').hidden=false;$('#gate').innerHTML=`<form id="lf">${logo}<h1>Büro</h1><label class="f"><span>E-Mail</span><input type="email" name="em" autocomplete="username" required></label><label class="f"><span>Passwort</span><input type="password" name="pw" autocomplete="current-password" required></label><button class="btn">Anmelden</button><p class="err" hidden></p><p class="small"><a href="../../login.html">Passwort vergessen</a></p></form>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.btn'),er=f.querySelector('.err');b.disabled=true;er.hidden=true;
+  const{error}=await sb.auth.signInWithPassword({email:f.em.value.trim(),password:f.pw.value});b.disabled=false;
+  if(error){er.textContent=/invalid/i.test(error.message)?'E-Mail oder Passwort stimmt nicht.':'Anmeldung nicht möglich: '+error.message;er.hidden=false}else start()}}
+function info(t,p,b){$('#app').hidden=true;$('#gate').hidden=false;$('#gate').innerHTML=`<div class="box">${logo}<h2>${t}</h2><p class="soft">${p}</p>${b}</div>`}
+async function start(){
+ if(!window.sb)return info('Keine Verbindung','Der Server ist gerade nicht erreichbar.','<button class="btn" onclick="location.reload()">Nochmals versuchen</button>');
+ try{
+  const{data:{session}}=await sb.auth.getSession();if(!session)return login();U=session.user;
+  const z=await q(sb.from('buero_zugang').select('user_id'));
+  if(!z.length)return info('Kein Zugang',esc(U.email)+' ist für dieses Büro nicht freigeschaltet.','<button class="btn" data-act="logout">Mit anderem Konto anmelden</button>');
+  await laden();$('#gate').hidden=true;$('#app').hidden=false;render();live();
+ }catch(e){console.error(e);info('Keine Verbindung','Die Daten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung.','<button class="btn" onclick="location.reload()">Nochmals versuchen</button>')}}
+let rT,an=false;const neu=()=>{clearTimeout(rT);rT=setTimeout(async()=>{try{await laden();render()}catch(e){console.error(e)}},700)};
+function live(){if(an)return;an=true;let c=sb.channel('buero');['kunden','objekte','team','vorlagen','auftraege','aufgaben'].forEach(t=>c=c.on('postgres_changes',{event:'*',schema:'public',table:'buero_'+t},neu));c.subscribe();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&U)neu()});setInterval(()=>{if(!document.hidden&&U&&!$('#dlg').open)render()},60000)}
+start();
+</script>
+</body>
+</html>

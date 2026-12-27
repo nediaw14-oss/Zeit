@@ -62,3 +62,7 @@ Eingaben werden lokal im Browser gespeichert (localStorage).
 `https://nediaw14-oss.github.io/Zeit/plattenzuschnitt/` (Tool: `…/plattenzuschnitt/app.html`)
 
 Oder `index.html` herunterladen und im Browser öffnen (Internet nötig für die PDF-/QR-Bibliotheken).
+
+## Rheinigung Büro
+
+`muha/office/` ist das Backoffice der Rheinigung (Einsätze, Objekte, Team, Aufgaben, Abrechnung, Checklisten, Verlauf), online unter schnittwunder.eu/muha/office (Weiterleitung von /mucha/office). Tabellen und Zugriffsschutz stehen in `supabase/buero.sql`; Zugang haben nur Konten in `buero_zugang`. Im Repo liegen keine Kundendaten.

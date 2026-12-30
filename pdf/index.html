@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>PDF-Editor – SchnittWundeR</title>
+<meta name="description" content="PDF im Browser bearbeiten: Text ändern, verschieben, abdecken. Die Datei bleibt auf deinem Gerät.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17463b">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body class="start">
+<header id="top">
+  <button class="ib" id="bClose" aria-label="Andere Datei öffnen"></button>
+  <span id="docName"></span>
+  <button class="ib" id="bUndo" aria-label="Rückgängig" disabled></button>
+  <button class="ib" id="bRedo" aria-label="Wiederholen" disabled></button>
+  <button class="ib" id="bPages" aria-label="Seiten"></button>
+  <button class="pri" id="bSave">Speichern</button>
+</header>
+<main id="desk">
+  <section id="home">
+    <div class="sheet0">
+      <h1>PDF bearbeiten</h1>
+      <p>Text ändern und verschieben, Stellen weiß abdecken, Formen setzen. Die Datei bleibt auf deinem Gerät, nichts wird hochgeladen.</p>
+      <button class="pri big" id="hOpen">PDF öffnen</button>
+      <button class="sec big" id="hResume" hidden></button>
+      <button class="sec" id="hBlank">Leeres Blatt</button>
+    </div>
+    <p class="legal"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="lizenzen.html">Lizenzen</a></p>
+  </section>
+  <div id="pages" aria-label="Dokument"></div>
+</main>
+<div id="dock">
+  <div id="opts" hidden></div>
+  <nav id="tools" aria-label="Werkzeuge"></nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><div><i></i><span></span></div></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="fPdf" accept="application/pdf,.pdf" hidden>
+<input type="file" id="fImg" accept="image/*" hidden>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
